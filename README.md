@@ -24,6 +24,8 @@ Rechner plant, Handy spielt ab.
 | `examples/` | Beispielpaket `paket-arbeit.json` (8 Workouts); `examples/out/` wird erzeugt |
 | `docs/archiv/` | Ältere Konzeptstände inkl. Prüfbericht |
 | `data/quellen/` | Unveränderte Kopien der Übungsdaten (Stand 16.12.2026) |
+| `data/uebungen/` | Übungskatalog `uebungen.json` (erzeugt) und die Pflegedateien Auswahl, eigene Übungen, Korrekturen; siehe `data/uebungen/README.md` |
+| `tools/build-exercises.ts` | Erzeugt den Übungskatalog (`pnpm build:uebungen`) |
 | `data/analyse/uebungen-orte.csv` | Alle 697 movekit-Übungen mit deutschem Namen, Muster, Equipment und Eignung für Zuhause/Arbeit (Excel-tauglich, `;`-getrennt) |
 | `CREDITS.md` | Pflicht-Namensnennungen |
 
@@ -46,6 +48,7 @@ pnpm dev:player      # Player lokal (ohne CSP und Service Worker)
 pnpm build:player    # player/dist mit CSP und sw.js
 pnpm studio          # Studio bauen und unter http://localhost:5180 starten (in Edge öffnen)
 pnpm dev:studio      # Studio im Entwicklungsmodus, gleiche Adresse
+pnpm build:uebungen  # Übungskatalog aus data/quellen und den Pflegedateien neu erzeugen
 pnpm make-link -- --base https://seb-nsu.github.io/<repo>/
 ```
 
