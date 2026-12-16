@@ -46,7 +46,7 @@ pnpm test            # Vitest in shared/, player/ und studio/
 pnpm typecheck
 pnpm dev:player      # Player lokal (ohne CSP und Service Worker)
 pnpm build:player    # player/dist mit CSP und sw.js
-pnpm studio          # Studio bauen und unter http://localhost:5180 starten (in Edge öffnen)
+pnpm studio          # Studio bauen und unter http://localhost:5180 starten (in Edge öffnen; bequemer: "Studio starten.cmd")
 pnpm dev:studio      # Studio im Entwicklungsmodus, gleiche Adresse
 pnpm build:uebungen  # Übungskatalog aus data/quellen und den Pflegedateien neu erzeugen
 pnpm make-link -- --base https://seb-nsu.github.io/<repo>/
@@ -57,7 +57,7 @@ pnpm make-link -- --base https://seb-nsu.github.io/<repo>/
 1. **OneDrive am iPhone:** OneDrive-App installieren und anmelden. In OneDrive den Ordner `FITCORE-Eingang` anlegen.
 2. **Ergebnis senden:** Im Player „Ergebnis teilen“ → „In Dateien sichern“ → OneDrive → `FITCORE-Eingang`. iOS merkt sich den Ordner.
 3. **Datenordner am PC:** einen leeren Ordner anlegen, z. B. `E:\Claude\Fitcore-Daten`. Nicht im Code-Repo, nicht im OneDrive-Eingang.
-4. `pnpm studio` starten, `http://localhost:5180` in **Edge** öffnen.
+4. Studio starten: Doppelklick auf `Studio starten.cmd` im Repo-Ordner. Der Starter findet pnpm, beendet ein noch laufendes Studio, baut neu und öffnet `http://localhost:5180` in **Edge**. Das schwarze Fenster offen lassen. Einmalig eine Desktop-Verknüpfung anlegen: `powershell -ExecutionPolicy Bypass -File tools\studio-starten.ps1 -Verknuepfung`. (Von Hand geht weiter `pnpm studio`.)
 5. Datenordner wählen → „Als FITCORE-Datenordner einrichten“. Eingangsordner wählen: `OneDrive\FITCORE-Eingang`.
 6. Unter „Orte“ einmal „Orte aus Vorlage anlegen“ und die Gewichte eintragen (Kurzhanteln zuhause und Arbeit, Kettlebell Arbeit). Speichern nicht vergessen.
 7. Unter „Einstellungen“ stehen Paket-Mix, Ziel-Mix, Zeitfenster, Formate, Sicherheitsregeln, Design und Player-Adresse. Startwerte sind die Vorschläge aus dem Konzept; „Speichern“ legt `einstellungen.json` an.
