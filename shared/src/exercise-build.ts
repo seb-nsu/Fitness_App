@@ -152,10 +152,10 @@ const loaded = (e: RuleInput) => e.equipment.some((q) => q === "dumbbell" || q =
 
 const IMPACT =
   /\b(jump|hop|bound|burpee|jacks?\b|skip|high-knees|running|run\b|sprint|snap-down|landing|double-under|single-under|skater)/;
-const NO_IMPACT = /\b(no-jump|step-back|swim|squat-thrust|seated)/;
+const NO_IMPACT = /\b(no-jump|step-back|swim|squat-thrust|seated|rowing|cycling|ride|bike|ski-erg|treadmill-walk)/;
 const FLOOR =
   /push-up|push-ups|plank|crunch|sit-up|situp|v-up|bridge|hip-thrust|frog-pump|lying|supine|prone|bird-dog|dead-bug|quadruped|kneeling|mountain-climber|bear-crawl|hollow|superman|leg-raise|floor-press|burpee|squat-thrust|man-maker|devil-press|renegade|get-up|russian-twist|clamshell|fire-hydrant|hip-abduction|cat-camel|frog-rock|90-90|body-saw|pike|pilates|nordic|spiderman|worlds-greatest|open-book|leg-curl|abdominals-stretch-variation-one|adductor-groin|inchworm|slider-mountain|knee-tuck|gorilla-row/;
-const LARGE = /\b(walking|walk\b|crawl|running|run\b|sprint|shuttle|bound|broad-jump|skater|lunge-sprint|monster-walk|heel-and-toe|carry|rower|row-erg|treadmill)/;
+const LARGE = /\b(sled|battle-ropes|walking|walk\b|crawl|running|run\b|sprint|shuttle|bound|broad-jump|skater|lunge-sprint|monster-walk|heel-and-toe|carry|rower|row-erg|treadmill)/;
 const EXPLOSIVE = /\b(swing|clean|snatch|thruster|devil-press|man-maker|push-press|burpee)/;
 const TIMED = /\b(hold|plank|wall-sit|isometric|balance|carry|stretch)/;
 
@@ -164,7 +164,11 @@ export function deriveImpact(e: RuleInput): boolean {
   return e.patterns.includes("Plyometric") || has(e, IMPACT);
 }
 
+const ON_DEVICE = new Set<EquipmentKey>(["bench", "machine", "cable-machine", "stability-ball", "dip-bars", "pull-up-bar", "suspension-straps", "bicycle", "box"]);
+
 export function deriveFloor(e: RuleInput): boolean {
+  // "lying" or "seated" on a bench or machine is not floor work
+  if (e.equipment.some((q) => ON_DEVICE.has(q))) return false;
   return has(e, FLOOR);
 }
 
@@ -195,8 +199,8 @@ export function deriveLoad(e: RuleInput): Exercise["load"] {
 
 export function deriveMeasure(e: RuleInput): Exercise["measure"] {
   const weight = loaded(e) ? (["weight"] as const) : [];
-  if (has(e, /rower|row-erg/)) return ["distance", "calories", "time"];
-  if (has(e, /treadmill|running|run\b|trail-run|shuttle/)) return ["time", "distance"];
+  if (has(e, /rower|row-erg|\browing|ski-erg|assault-bike/)) return ["distance", "calories", "time"];
+  if (has(e, /treadmill|running|run\b|trail-run|shuttle|cycling|ride|hill-climb/)) return ["time", "distance"];
   if (e.patterns.includes("Carry")) return ["distance", "time", ...weight];
   if (e.forceType === "static" || has(e, TIMED) || e.patterns.every((p) => p === "Stretch")) return ["time", ...weight];
   if (e.patterns.includes("Cardio") && !has(e, /burpee|squat-thrust|mountain-climber|jumping-jack|bear-crawl/))

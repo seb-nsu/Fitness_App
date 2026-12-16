@@ -14,12 +14,12 @@ pnpm build:uebungen -- --check   # nur prüfen, ob die Datei aktuell ist
 | Datei | Inhalt |
 |---|---|
 | `auswahl.json` | Welche movekit-Übungen übernommen werden: erlaubtes Equipment, Ausschlüsse mit Grund, Ausnahmen (`include`) |
-| `eigene.json` | Eigene Übungen (`own-…`), z. B. Rudergerät, Laufband, Double Unders, Slider, Burpee-Varianten |
+| `eigene.json` | Eigene Übungen (`own-…`), z. B. Double Unders, Slider, Burpee-Varianten, Kettlebell-Varianten |
 | `korrekturen.json` | Pro Übungs-ID Felder, die die Regelwerte überschreiben (z. B. `"floor": true`, `"cueDe": "…"`, `"reviewed": true`) |
 
 ## Wie der Katalog entsteht
 
-1. **Auswahl:** movekit-Übungen, deren Equipment vollständig in `auswahl.json` steht (Körpergewicht, Kurzhantel, Kettlebell, Band, Gleitpads, Stuhl, Wand, Handtuch), ohne die Ausschlüsse (Schwimmen, Messtests, Doppelte, Partnerübungen).
+1. **Auswahl:** movekit-Übungen, deren Equipment vollständig in `auswahl.json` steht (seit 16.12.2026 alle movekit-Geräte, auch fürs Fitnessstudio), ohne die Ausschlüsse (Schwimmen, Messtests, Doppelte, Partnerübungen). Welche Übungen an einem Ort möglich sind, entscheidet später das Ortsprofil (Phase 3).
 2. **Grunddaten aus movekit** (CC BY 4.0): deutscher Name und Beschreibung, Muster, Equipment, Stufe, einseitig, Muskeln, MET.
 3. **Free Exercise DB** (Unlicense): englische Anleitung und Bildpfade, über den movekit-Crosswalk (Treffer „exact“, „alias“, „close“).
 4. **Eigene Übungen** aus `eigene.json`.

@@ -1,14 +1,35 @@
 {
   "v": 1,
   "equipment": [
-    "Bodyweight",
-    "Dumbbell",
-    "Kettlebell",
+    "Backpack",
     "Band",
-    "Slider",
+    "Barbell",
+    "Battle Ropes",
+    "Bench",
+    "Bicycle",
+    "Bodyweight",
+    "Box",
+    "Cable Machine",
     "Chair",
+    "Dip Bars",
+    "Dowel",
+    "Dumbbell",
+    "Foam Roller",
+    "Kettlebell",
+    "Landmine",
+    "Machine",
+    "Medicine Ball",
+    "Pole",
+    "Pull-up Bar",
+    "Sled",
+    "Slider",
+    "Squat Rack",
+    "Stability Ball",
+    "Suspension Straps",
+    "Towel",
     "Wall",
-    "Towel"
+    "Weight Plate",
+    "Wrist Roller"
   ],
   "include": [],
   "exclude": {
@@ -29,6 +50,7 @@
     "wide-push-ups": "Doppelt zu wide-push-up",
     "open-book-rotations": "Doppelt zu open-book-rotation",
     "turkish-get-up": "Doppelt zu kettlebell-turkish-get-up",
-    "eccentric-nordic-assisted": "Braucht eine zweite Person"
+    "eccentric-nordic-assisted": "Braucht eine zweite Person",
+    "thomas-test-hip-extension": "Messtest, keine Trainingsübung"
   }
 }

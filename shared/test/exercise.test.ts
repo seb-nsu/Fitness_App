@@ -52,6 +52,8 @@ describe("Regeln für die Zusatzfelder", () => {
     expect(deriveFloor(rule("push-up", { patterns: ["Push"] }))).toBe(true);
     expect(deriveFloor(rule("glute-bridge", { patterns: ["Hinge"] }))).toBe(true);
     expect(deriveFloor(rule("dumbbell-goblet-squat", { patterns: ["Squat"] }))).toBe(false);
+    expect(deriveFloor(rule("lying-leg-curl", { equipment: ["machine"] }))).toBe(false);
+    expect(deriveFloor(rule("dumbbell-bench-press-lying", { equipment: ["dumbbell", "bench"] }))).toBe(false);
   });
 
   it("Platzbedarf", () => {
@@ -164,7 +166,7 @@ describe("Übungskatalog data/uebungen/uebungen.json", () => {
 
   it("hat einen sinnvollen Umfang", () => {
     expect(built.exercises.length).toBeGreaterThanOrEqual(150);
-    expect(built.exercises.length).toBeLessThanOrEqual(300);
+    expect(built.exercises.length).toBeLessThanOrEqual(800);
   });
 
   it("jede Übung nennt ihre Quelle samt Lizenz, movekit mit CC BY", () => {

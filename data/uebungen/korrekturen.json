@@ -1,6 +1,13 @@
 {
   "v": 1,
   "corrections": {
+    "rowing-machine-steady-state": {"equipment": ["rower"], "cueDe": "Beine – Hüfte – Arme, zurück in umgekehrter Reihenfolge"},
+    "rowing-intervals": {"equipment": ["rower"], "cueDe": "Arbeitsphasen hart, Pausen locker weiterrudern"},
+    "rowing-sprint": {"equipment": ["rower"], "cueDe": "Kräftig mit den Beinen abdrücken, hohe Schlagzahl"},
+    "treadmill-run": {"equipment": ["treadmill"], "cueDe": "Aufrecht, kurze Schritte, ruhig atmen"},
+    "incline-treadmill-walk": {"equipment": ["treadmill"], "cueDe": "Nicht am Geländer festhalten"},
+    "tempo-run": {"equipment": ["treadmill"], "note": "movekit: Machine = Laufband"},
+    "long-run": {"equipment": ["treadmill"], "note": "movekit: Machine = Laufband"},
     "jump-rope": { "equipment": ["jump-rope"], "measure": ["reps", "time"], "secondsPerRep": 0.5, "cueDe": "Flach springen, Seil aus den Handgelenken drehen", "note": "movekit führt kein Springseil als Equipment" },
     "burpee": { "impact": false, "noise": "medium", "cueDe": "Hände flach, Füße zurück, Liegestütz, Füße vor, Zehenstand", "note": "movekit-Burpee endet ohne Sprung" },
     "hamstring-curl": { "floor": true },
