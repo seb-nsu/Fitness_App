@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import type { ExercisePref, LocationsFile, PreferencesFile } from "@fitcore/shared/profile";
 import type { HistoryEntry } from "@fitcore/shared";
 import { HandleFolder } from "./folder.ts";
 import {
@@ -24,6 +25,17 @@ import {
   type FolderRole,
 } from "./handles.ts";
 import { ExerciseBrowser } from "./ExerciseBrowser.tsx";
+import { LocationsView } from "./LocationsView.tsx";
+import { loadCatalog, type CatalogLoad } from "./exercises.ts";
+import {
+  EMPTY_PREFERENCES,
+  loadLocations,
+  loadPreferences,
+  saveLocations,
+  savePreferences,
+  withPreference,
+  type FileLoad,
+} from "./profile.ts";
 import { formatDateTime, formatScore, kindLabel, swapCount, trainingMinutes } from "./format.ts";
 
 interface FolderSlot {
@@ -69,7 +81,15 @@ function Studio() {
   const [report, setReport] = useState<ImportReport | null>(null);
   const [history, setHistory] = useState<HistoryLoad | null>(null);
   const [packageCount, setPackageCount] = useState(0);
-  const [view, setView] = useState<"training" | "exercises">("training");
+  const [view, setView] = useState<"training" | "exercises" | "locations">("training");
+  const [catalog, setCatalog] = useState<CatalogLoad | null>(null);
+  const [locations, setLocations] = useState<FileLoad<LocationsFile> | null>(null);
+  const [prefs, setPrefs] = useState<PreferencesFile>(EMPTY_PREFERENCES);
+  const [prefsProblem, setPrefsProblem] = useState<string | null>(null);
+
+  useEffect(() => {
+    loadCatalog().then(setCatalog, (e: unknown) => setCatalog({ ok: false, error: errorText(e) }));
+  }, []);
 
   const ready = data.granted && dataState === "ready";
   const canImport = ready && inbox.granted;
@@ -81,9 +101,16 @@ function Studio() {
     if (state === "ready") {
       setHistory(await loadHistory(folder));
       setPackageCount(await countPackages(folder));
+      setLocations(await loadLocations(folder));
+      const p = await loadPreferences(folder);
+      setPrefs(p.state === "ok" ? p.data : EMPTY_PREFERENCES);
+      setPrefsProblem(p.state === "invalid" ? p.reason : null);
     } else {
       setHistory(null);
       setPackageCount(0);
+      setLocations(null);
+      setPrefs(EMPTY_PREFERENCES);
+      setPrefsProblem(null);
     }
     return state;
   }, []);
@@ -189,6 +216,30 @@ function Studio() {
     }
   }
 
+  async function storeLocations(file: LocationsFile) {
+    if (!data.handle) return;
+    setError(null);
+    try {
+      await saveLocations(new HandleFolder(data.handle), file);
+      setLocations({ state: "ok", data: file });
+      setNotice("Orte gespeichert.");
+    } catch (e) {
+      setError(`Orte speichern fehlgeschlagen: ${errorText(e)}`);
+    }
+  }
+
+  async function storePreference(id: string, pref: ExercisePref) {
+    if (!data.handle) return;
+    setError(null);
+    const next = withPreference(prefs, id, pref);
+    try {
+      await savePreferences(new HandleFolder(data.handle), next);
+      setPrefs(next);
+    } catch (e) {
+      setError(`Vorliebe speichern fehlgeschlagen: ${errorText(e)}`);
+    }
+  }
+
   async function setUpDataFolder() {
     if (!data.handle) return;
     setError(null);
@@ -243,19 +294,6 @@ function Studio() {
         <p className="muted">Rechner plant, Handy spielt ab.</p>
       </header>
 
-      <nav className="tabs">
-        <button aria-current={view === "training" ? "page" : undefined} onClick={() => setView("training")}>
-          Training
-        </button>
-        <button aria-current={view === "exercises" ? "page" : undefined} onClick={() => setView("exercises")}>
-          Übungen
-        </button>
-      </nav>
-
-      {view === "exercises" && <ExerciseBrowser />}
-
-      <div className="stack" hidden={view !== "training"}>
-
       {error && (
         <p className="banner error" role="alert">
           {error}
@@ -266,6 +304,46 @@ function Studio() {
           {notice}
         </p>
       )}
+
+      <nav className="tabs">
+        <button aria-current={view === "training" ? "page" : undefined} onClick={() => setView("training")}>
+          Training
+        </button>
+        <button aria-current={view === "exercises" ? "page" : undefined} onClick={() => setView("exercises")}>
+          Übungen
+        </button>
+        <button aria-current={view === "locations" ? "page" : undefined} onClick={() => setView("locations")}>
+          Orte
+        </button>
+      </nav>
+
+      {ready && prefsProblem && (
+        <p className="banner error" role="alert">
+          <code>vorlieben.json</code> ist ungültig ({prefsProblem}). Änderungen an Vorlieben würden sie überschreiben.
+        </p>
+      )}
+
+      {view === "exercises" && (
+        <ExerciseBrowser
+          catalog={catalog}
+          locations={locations?.state === "ok" ? locations.data.locations : []}
+          prefs={prefs}
+          onPref={ready && !prefsProblem ? storePreference : null}
+        />
+      )}
+
+      {view === "locations" && (
+        <LocationsView
+          canWrite={ready}
+          locations={locations}
+          prefs={prefs}
+          exercises={catalog?.ok ? catalog.catalog.exercises : null}
+          onSave={storeLocations}
+        />
+      )}
+
+      <div className="stack" hidden={view !== "training"}>
+
 
       <section className="card">
         <h2>Ordner</h2>

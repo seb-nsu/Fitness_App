@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import {
   difficulties,
   difficultyLabels,
@@ -13,19 +13,32 @@ import {
   type Exercise,
   type ExerciseCatalog,
 } from "@fitcore/shared/exercise";
-import { EMPTY_FILTER, filterExercises, loadCatalog, sortByGermanName, type CatalogLoad, type ExerciseFilter } from "./exercises.ts";
+import {
+  checkExercise,
+  exercisePreferences,
+  preferenceLabels,
+  type ExercisePref,
+  type ExercisePreference,
+  type Location,
+  type PreferencesFile,
+  type Unavailable,
+} from "@fitcore/shared/profile";
+import { EMPTY_FILTER, filterExercises, sortByGermanName, type CatalogLoad, type ExerciseFilter } from "./exercises.ts";
 
 // Read-only view of the exercise catalogue. Corrections go into data/uebungen/korrekturen.json
 // (then `pnpm build:uebungen`), see data/uebungen/README.md.
 
-export function ExerciseBrowser() {
-  const [load, setLoad] = useState<CatalogLoad | null>(null);
+interface ProfileProps {
+  locations: readonly Location[];
+  prefs: PreferencesFile;
+  /** null when no data folder is ready: preferences can then not be changed. */
+  onPref: ((id: string, pref: ExercisePref) => Promise<void>) | null;
+}
+
+export function ExerciseBrowser(props: { catalog: CatalogLoad | null } & ProfileProps) {
   const [filter, setFilter] = useState<ExerciseFilter>(EMPTY_FILTER);
   const [selected, setSelected] = useState<string | null>(null);
-
-  useEffect(() => {
-    loadCatalog().then(setLoad, (e: unknown) => setLoad({ ok: false, error: String(e) }));
-  }, []);
+  const load = props.catalog;
 
   if (!load) return <section className="card muted">Lade Übungen …</section>;
   if (!load.ok)
@@ -34,20 +47,20 @@ export function ExerciseBrowser() {
         {load.error}
       </p>
     );
-  return <Browser catalog={load.catalog} filter={filter} setFilter={setFilter} selected={selected} setSelected={setSelected} />;
+  return <Browser {...props} catalog={load.catalog} filter={filter} setFilter={setFilter} selected={selected} setSelected={setSelected} />;
 }
 
-function Browser(props: {
+function Browser(props: ProfileProps & {
   catalog: ExerciseCatalog;
   filter: ExerciseFilter;
   setFilter: (f: ExerciseFilter) => void;
   selected: string | null;
   setSelected: (id: string | null) => void;
 }) {
-  const { catalog, filter, setFilter, selected, setSelected } = props;
+  const { catalog, filter, setFilter, selected, setSelected, locations, prefs, onPref } = props;
   const all = useMemo(() => sortByGermanName(catalog.exercises), [catalog]);
   const byId = useMemo(() => new Map(all.map((e) => [e.id, e])), [all]);
-  const shown = useMemo(() => filterExercises(all, filter), [all, filter]);
+  const shown = useMemo(() => filterExercises(all, filter, { locations, prefs: prefs.exercises }), [all, filter, locations, prefs]);
   const usedEquipment = useMemo(
     () => (Object.keys(equipmentLabels) as EquipmentKey[]).filter((k) => all.some((e) => e.equipment.includes(k))),
     [all],
@@ -96,6 +109,25 @@ function Browser(props: {
               </option>
             ))}
           </select>
+          {locations.length > 0 && (
+            <select value={filter.location} onChange={(e) => set({ location: e.target.value })} aria-label="Ort">
+              <option value="">Alle Orte</option>
+              {locations.map((l) => (
+                <option key={l.id} value={l.id}>
+                  möglich: {l.name}
+                </option>
+              ))}
+            </select>
+          )}
+          <select value={filter.preference} onChange={(e) => set({ preference: e.target.value as ExerciseFilter["preference"] })} aria-label="Vorliebe">
+            <option value="">Alle Vorlieben</option>
+            {exercisePreferences.map((p) => (
+              <option key={p} value={p}>
+                {preferenceLabels[p]}
+              </option>
+            ))}
+            <option value="mastered">beherrscht</option>
+          </select>
           <label>
             <input type="checkbox" checked={filter.noFloor} onChange={(e) => set({ noFloor: e.target.checked })} /> ohne Boden
           </label>
@@ -128,6 +160,7 @@ function Browser(props: {
                 <tr key={e.id} className={e.id === selected ? "selected" : undefined} onClick={() => setSelected(e.id)}>
                   <td>
                     {e.nameDe}
+                    {prefs.exercises[e.id]?.preference === "favorite" && " ⭐"}
                     {e.id.startsWith("own-") && <span className="tag">eigen</span>}
                   </td>
                   <td>{e.patterns.map((p) => patternLabels[p]).join(", ")}</td>
@@ -139,7 +172,11 @@ function Browser(props: {
           </table>
         </section>
         <section className="card detail">
-          {current ? <Detail e={current} byId={byId} onSelect={setSelected} /> : <p className="muted">Übung links anklicken.</p>}
+          {current ? (
+            <Detail e={current} byId={byId} onSelect={setSelected} locations={locations} pref={prefs.exercises[current.id] ?? {}} onPref={onPref} />
+          ) : (
+            <p className="muted">Übung links anklicken.</p>
+          )}
         </section>
       </div>
 
@@ -161,7 +198,28 @@ function equipmentText(e: Exercise): string {
   return e.implements === 2 ? `${names} (Paar)` : names;
 }
 
-function Detail({ e, byId, onSelect }: { e: Exercise; byId: Map<string, Exercise>; onSelect: (id: string) => void }) {
+function reasonText(r: Unavailable): string {
+  switch (r.kind) {
+    case "equipment":
+      return `fehlt: ${r.missing.map((k) => equipmentLabels[k]).join(", ")}`;
+    case "pair":
+      return `braucht zwei ${equipmentLabels[r.key]}`;
+    case "option":
+      return { quiet: "zu laut", noJumping: "Springen", noFloor: "Boden", smallSpace: "zu wenig Platz" }[r.option];
+    case "excluded":
+      return "ausgeschlossen";
+  }
+}
+
+function Detail(props: {
+  e: Exercise;
+  byId: Map<string, Exercise>;
+  onSelect: (id: string) => void;
+  locations: readonly Location[];
+  pref: ExercisePref;
+  onPref: ProfileProps["onPref"];
+}) {
+  const { e, byId, onSelect, locations, pref, onPref } = props;
   const links = (ids: string[]) =>
     ids.length === 0 ? (
       <span className="muted">–</span>
@@ -180,6 +238,38 @@ function Detail({ e, byId, onSelect }: { e: Exercise; byId: Map<string, Exercise
         {e.aliases.length > 0 && ` · ${e.aliases.slice(0, 4).join(" · ")}`}
       </p>
       {e.cueDe && <p className="cue">{e.cueDe}</p>}
+
+      <div className="pref">
+        <select
+          aria-label="Vorliebe"
+          value={pref.preference ?? "normal"}
+          disabled={!onPref}
+          onChange={(ev) => onPref?.(e.id, { ...pref, preference: ev.target.value as ExercisePreference })}
+        >
+          {exercisePreferences.map((p) => (
+            <option key={p} value={p}>
+              {preferenceLabels[p]}
+            </option>
+          ))}
+        </select>
+        <label>
+          <input type="checkbox" checked={pref.mastered === true} disabled={!onPref} onChange={(ev) => onPref?.(e.id, { ...pref, mastered: ev.target.checked })} /> beherrscht
+        </label>
+        {!onPref && <span className="muted small">Zum Ändern Datenordner einrichten.</span>}
+      </div>
+      {locations.length > 0 && (
+        <p className="small">
+          {locations.map((l) => {
+            const a = checkExercise(e, l, pref);
+            return (
+              <span key={l.id} className={a.ok ? "loc ok" : "loc no"}>
+                {a.ok ? "✓" : "✗"} {l.name}
+                {!a.ok && <span className="muted"> ({a.reasons.map(reasonText).join(", ")})</span>}
+              </span>
+            );
+          })}
+        </p>
+      )}
       {e.descriptionDe && <p>{e.descriptionDe}</p>}
 
       <dl>

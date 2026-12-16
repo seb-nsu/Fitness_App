@@ -37,3 +37,22 @@ describe("Übungskatalog im Studio", () => {
     expect(office.length).toBeGreaterThan(50);
   });
 });
+
+describe("Filter nach Ort und Vorliebe", () => {
+  const load = parseCatalog(text);
+  if (!load.ok) throw new Error(load.error);
+  const list = load.catalog.exercises;
+  const locations = [{ id: "zuhause", name: "Zuhause", equipment: [{ key: "kettlebell" as const, weightsKg: [8] }], options: { noJumping: true } }];
+
+  it("zeigt nur, was am Ort geht", () => {
+    const hits = filterExercises(list, { ...EMPTY_FILTER, location: "zuhause" }, { locations });
+    expect(hits.map((e) => e.id)).toContain("kettlebell-swing");
+    expect(hits.some((e) => e.equipment.includes("dumbbell") || e.impact)).toBe(false);
+  });
+
+  it("filtert Vorlieben und „beherrscht“", () => {
+    const prefs = { "push-up": { preference: "favorite" as const }, burpee: { mastered: true } };
+    expect(filterExercises(list, { ...EMPTY_FILTER, preference: "favorite" }, { prefs }).map((e) => e.id)).toEqual(["push-up"]);
+    expect(filterExercises(list, { ...EMPTY_FILTER, preference: "mastered" }, { prefs }).map((e) => e.id)).toEqual(["burpee"]);
+  });
+});

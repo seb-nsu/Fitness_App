@@ -129,6 +129,7 @@ describe("Verknüpfungen", () => {
     ex("goblet-squat", { equipment: ["kettlebell"] }),
     ex("pistol-squat", { difficulty: "advanced" }),
     ex("push-up", { patterns: ["Push"], primaryMuscles: ["Chest"] }),
+    ex("barbell-back-squat", { equipment: ["barbell"], difficulty: "advanced" }),
   ]);
   const get = (id: string) => list.find((e) => e.id === id)!;
 
@@ -136,10 +137,13 @@ describe("Verknüpfungen", () => {
     expect(get("goblet-squat").easier).toEqual(["air-squat"]);
     expect(get("goblet-squat").harder).toEqual(["pistol-squat"]);
     expect(get("air-squat").easier).toEqual([]);
+    // no barbell progression for a kettlebell or bodyweight squat
+    expect(get("goblet-squat").harder).not.toContain("barbell-back-squat");
   });
 
   it("Alternativen: gleiches Muster, nie die Übung selbst, anderes Gerät zuerst", () => {
-    expect(get("air-squat").alternatives[0]).toBe("goblet-squat");
+    expect(get("air-squat").alternatives).toEqual(expect.arrayContaining(["goblet-squat", "barbell-back-squat"]));
+    expect(get("air-squat").alternatives.at(-1)).toBe("pistol-squat");
     expect(get("push-up").alternatives).toEqual([]);
     for (const e of list) expect(e.alternatives).not.toContain(e.id);
   });

@@ -273,10 +273,10 @@ Phase 0 zuerst: Sie prüft die riskanten iPhone-Punkte mit wenig Aufwand, bevor 
 |---|---|---|
 | 1 | ~~Browser am Rechner~~ → geklärt: Edge (Entscheidung 16) | File System Access API |
 | 2 | ~~iCloud Drive oder OneDrive~~ → geklärt: OneDrive (Entscheidung 17) | Eingangsordner am Rechner |
-| 3 | Kurzhantelgewichte zuhause und Arbeit, Kettlebell-Gewicht Arbeit | Lastberechnung |
-| 4 | Studioausstattung | Studioprofil (später pflegbar) |
+| 3 | Kurzhantelgewichte zuhause und Arbeit, Kettlebell-Gewicht Arbeit → im Studio unter „Orte“ eintragen (seit Phase 3) | Lastberechnung |
+| 4 | Studioausstattung (ab Januar 2027) → im Studio unter „Orte“ eintragen | Studioprofil |
 | 5 | Standard-Mix im Paket (z. B. 3 Metcon, 2 Kraft, 2 Bodyweight, 1 locker)? | Paketplan |
-| 6 | Beherrschte Skills (Double Unders, Pull-ups, Thruster …) | Generator-Startwerte |
+| 6 | Beherrschte Skills (Double Unders, Pull-ups, Thruster …) → im Studio je Übung „beherrscht“ ankreuzen | Generator-Startwerte |
 | 7 | Design: sportlich, modern, minimalistisch, CrossFit | Player und Studio |
 
 ---
