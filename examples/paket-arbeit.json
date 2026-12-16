@@ -1,0 +1,180 @@
+{
+  "v": 1,
+  "id": "5fb50fe0-ab4e-47b2-8f9b-e2d5abebe4cc",
+  "created": "2026-12-16",
+  "loc": "Arbeit",
+  "win": [30, 45],
+  "w": [
+    {
+      "id": "9c4c98b4-87cf-4597-a673-e8847ad84613",
+      "name": "Row & Swing",
+      "kind": "metcon",
+      "min": 35,
+      "load": 3,
+      "best": "6 Runden + 12 Wdh",
+      "b": [
+        { "t": "warmup", "x": [
+          { "n": "Rudern locker", "s": 180 },
+          { "n": "Hüftbeuger-Mobilisation", "r": 10 },
+          { "n": "Kettlebell-Halo", "r": 8, "kg": 12 }
+        ] },
+        { "t": "metcon", "fmt": "amrap", "cap": 20, "x": [
+          { "n": "Rudern", "m": 250, "cue": "Beine, Rumpf, Arme – zurück umgekehrt",
+            "alt": [{ "n": "Burpees über Linie", "r": 10 }, { "n": "Kniebeugensprünge", "r": 15 }] },
+          { "n": "Kettlebell-Swing", "r": 15, "kg": 12, "cue": "Hüfte schiebt, Arme sind nur Seile",
+            "alt": [{ "n": "Kurzhantel-Swing", "r": 15, "kg": 10 }] },
+          { "n": "Liegestütz", "r": 10, "alt": [{ "n": "Liegestütz erhöht", "r": 12 }] }
+        ] },
+        { "t": "cooldown", "x": [
+          { "n": "Brustdehnung an der Wand", "s": 60 },
+          { "n": "Hüftbeuger-Dehnung", "s": 60 }
+        ] }
+      ]
+    },
+    {
+      "id": "a84c5990-dff4-46a6-a6ed-7b099404a559",
+      "name": "Lunch Chipper",
+      "kind": "metcon",
+      "min": 30,
+      "load": 3,
+      "b": [
+        { "t": "warmup", "x": [
+          { "n": "Hampelmann", "r": 30 },
+          { "n": "Ausfallschritt mit Rotation", "r": 10 },
+          { "n": "Inchworm", "r": 5 }
+        ] },
+        { "t": "metcon", "fmt": "fortime", "cap": 18, "x": [
+          { "n": "Rudern", "cal": 30, "alt": [{ "n": "Burpees", "r": 20 }] },
+          { "n": "Goblet Squat", "r": 40, "kg": 12, "cue": "Ellbogen zwischen die Knie" },
+          { "n": "Kurzhantel-Push-Press", "r": 30, "kg": 10, "alt": [{ "n": "Pike-Liegestütz", "r": 20 }] },
+          { "n": "Ausfallschritte im Wechsel", "r": 40 },
+          { "n": "Rudern", "cal": 30, "alt": [{ "n": "Burpees", "r": 20 }] }
+        ] },
+        { "t": "cooldown", "x": [{ "n": "Gehen und Atmen", "s": 120 }] }
+      ]
+    },
+    {
+      "id": "36771874-a3b6-41c1-88b3-790dc6fd6aba",
+      "name": "KB Strength",
+      "kind": "strength",
+      "min": 40,
+      "load": 2,
+      "best": "Goblet Squat 5×5 mit 12 kg",
+      "b": [
+        { "t": "warmup", "x": [
+          { "n": "Rudern locker", "s": 300 },
+          { "n": "Goblet Squat leicht", "r": 10, "kg": 8 }
+        ] },
+        { "t": "strength", "fmt": "sets", "rounds": 5, "x": [
+          { "n": "Goblet Squat", "r": 5, "kg": 12, "cue": "3 Sekunden absenken" },
+          { "n": "Einarmiges Kurzhantelrudern", "r": 8, "kg": 10, "alt": [{ "n": "Tischrudern", "r": 10 }] }
+        ] },
+        { "t": "metcon", "fmt": "emom", "cap": 8, "x": [
+          { "n": "Kettlebell-Swing", "r": 12, "kg": 12 }
+        ] },
+        { "t": "cooldown", "x": [{ "n": "Taubenhaltung", "s": 60 }] }
+      ]
+    },
+    {
+      "id": "a6fa62cd-4cb5-49a0-8723-fc694d12ac59",
+      "name": "Bodyweight EMOM",
+      "kind": "bodyweight",
+      "min": 30,
+      "load": 2,
+      "b": [
+        { "t": "warmup", "x": [
+          { "n": "Armkreisen", "s": 30 },
+          { "n": "Kniebeuge", "r": 15 },
+          { "n": "Bergsteiger", "s": 30 }
+        ] },
+        { "t": "metcon", "fmt": "emom", "cap": 20, "x": [
+          { "n": "Kniebeuge", "r": 15 },
+          { "n": "Liegestütz", "r": 10, "alt": [{ "n": "Liegestütz erhöht", "r": 12 }] },
+          { "n": "Sit-up", "r": 15 },
+          { "n": "Burpees", "r": 8, "alt": [{ "n": "Burpees ohne Sprung", "r": 8 }] }
+        ] },
+        { "t": "cooldown", "x": [{ "n": "Kindhaltung", "s": 60 }] }
+      ]
+    },
+    {
+      "id": "ae8c27a6-ee95-4519-9bf9-df14616b5721",
+      "name": "Ruder-Intervalle",
+      "kind": "metcon",
+      "min": 35,
+      "load": 3,
+      "best": "Schnitt 1:52 /500 m",
+      "b": [
+        { "t": "warmup", "x": [{ "n": "Rudern locker", "s": 300 }] },
+        { "t": "metcon", "fmt": "intervals", "rounds": 6, "x": [
+          { "n": "Rudern", "m": 500, "cue": "Gleichmäßig, letzte zwei Intervalle schneller",
+            "alt": [{ "n": "Laufband", "m": 400 }, { "n": "Burpees", "r": 15 }] },
+          { "n": "Pause", "s": 90 }
+        ] },
+        { "t": "cooldown", "x": [{ "n": "Rudern locker", "s": 180 }] }
+      ]
+    },
+    {
+      "id": "b090c820-597c-4907-87c9-381421cf04c4",
+      "name": "Dumbbell Hybrid",
+      "kind": "hybrid",
+      "min": 35,
+      "load": 2,
+      "b": [
+        { "t": "warmup", "x": [
+          { "n": "Hampelmann", "r": 30 },
+          { "n": "Kurzhantel-Rumänisches Kreuzheben leicht", "r": 10, "kg": 6 }
+        ] },
+        { "t": "strength", "fmt": "sets", "rounds": 4, "x": [
+          { "n": "Kurzhantel-Rumänisches Kreuzheben", "r": 10, "kg": 10 },
+          { "n": "Kurzhantel-Schulterdrücken", "r": 10, "kg": 8 }
+        ] },
+        { "t": "metcon", "fmt": "tabata", "rounds": 8, "x": [
+          { "n": "Thruster", "s": 20, "kg": 6, "alt": [{ "n": "Kniebeuge mit Armstrecken", "s": 20 }] }
+        ] },
+        { "t": "cooldown", "x": [{ "n": "Oberschenkel-Rückseite dehnen", "s": 60 }] }
+      ]
+    },
+    {
+      "id": "6a89e9ce-bb29-4e87-afa3-61d4526eb68d",
+      "name": "Strength Ladder",
+      "kind": "strength",
+      "min": 45,
+      "load": 2,
+      "b": [
+        { "t": "warmup", "x": [
+          { "n": "Rudern locker", "s": 240 },
+          { "n": "Kettlebell-Kreuzheben", "r": 10, "kg": 12 }
+        ] },
+        { "t": "strength", "fmt": "sets", "rounds": 5, "x": [
+          { "n": "Bulgarische Split-Kniebeuge", "r": 8, "kg": 8, "cue": "Pro Seite" },
+          { "n": "Kurzhantel-Bankdrücken am Boden", "r": 10, "kg": 10, "alt": [{ "n": "Liegestütz", "r": 12 }] },
+          { "n": "Plank", "s": 45 }
+        ] },
+        { "t": "metcon", "fmt": "fortime", "cap": 6, "x": [
+          { "n": "Kettlebell-Swing", "r": 50, "kg": 12 }
+        ] },
+        { "t": "cooldown", "x": [{ "n": "Hüftbeuger-Dehnung", "s": 60 }] }
+      ]
+    },
+    {
+      "id": "8d1b9cfd-cbff-46bd-8b90-299fdcc70159",
+      "name": "Mobility & Core",
+      "kind": "easy",
+      "min": 30,
+      "load": 1,
+      "b": [
+        { "t": "warmup", "x": [{ "n": "Gehen", "s": 180 }] },
+        { "t": "metcon", "fmt": "amrap", "cap": 15, "x": [
+          { "n": "Cat-Cow", "r": 10 },
+          { "n": "World's Greatest Stretch", "r": 5, "cue": "Pro Seite" },
+          { "n": "Dead Bug", "r": 10 },
+          { "n": "Seitstütz", "s": 30 }
+        ] },
+        { "t": "cooldown", "x": [
+          { "n": "Brustwirbelsäulen-Rotation", "r": 8 },
+          { "n": "Box Breathing", "s": 120 }
+        ] }
+      ]
+    }
+  ]
+}
