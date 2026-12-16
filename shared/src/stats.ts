@@ -128,6 +128,8 @@ export interface Performed {
   reps?: number[];
   /** Name of the planned exercise if an alternative was used. */
   swappedFrom?: string;
+  /** Planned reps (for progression). */
+  plannedReps?: number;
   block: Block["t"];
 }
 
@@ -156,6 +158,7 @@ export function performedExercises(input: StatsInput): Performed[] {
           ...(kg !== undefined ? { kg } : {}),
           ...(done?.reps?.length ? { reps: done.reps } : {}),
           ...(alt ? { swappedFrom: item.n } : {}),
+          ...(shown.r !== undefined ? { plannedReps: shown.r } : {}),
           block: b.t,
         });
       });

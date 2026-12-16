@@ -172,6 +172,7 @@ type SettingsFile = {
     mix: Record<Kind, number>;           // Anteile je Art, Standard metcon 3, strength 2, bodyweight 2, hybrid 0, easy 1
     targetMix: Record<Kind, number>;     // Prozent über historyDays, Standard 40 Kraft / 35 Metcon / 15 Bodyweight / 10 Locker
     balanceWithHistory: boolean;         // Paket Richtung Ziel-Mix verschieben
+    progression?: boolean;               // seit v1.1, fehlt = an: Last/Wdh. aus dem letzten Ergebnis
     maxShift: number;                    // höchstens so viele Plätze (Standard 2)
     historyDays: number;                 // Standard 14
     windows: [number, number][];         // Zeitfenster in Minuten, Standard [30,45], [45,60]
