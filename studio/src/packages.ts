@@ -8,6 +8,8 @@ import {
   type PackageDetails,
 } from "@fitcore/shared/generator";
 import { PACKAGES_DIR, type HistoryEntry, type Package } from "@fitcore/shared";
+import { lastPerformances, type LastPerformance } from "@fitcore/shared/progression";
+import { performedExercises } from "@fitcore/shared/stats";
 import type { Folder } from "./folder.ts";
 import { MAX_PACKAGE_FILE_BYTES, checkPackageText, savePackage } from "./data.ts";
 
@@ -67,4 +69,20 @@ export async function loadPackages(data: Folder, packageIds: Iterable<string>): 
     }
   }
   return out;
+}
+
+/** History facts (for the generator) and last performance per exercise (for progression). */
+export async function loadGeneratorHistory(
+  data: Folder,
+  entries: readonly HistoryEntry[],
+  catalog: readonly Exercise[],
+  days: number,
+  now: Date,
+): Promise<{ facts: HistoryFact[]; progression: Map<string, LastPerformance> }> {
+  const facts = await loadFacts(data, entries, catalog, days, now);
+  const recent = entries.filter((e) => Date.parse(e.result.finished) >= now.getTime() - 120 * 86_400_000);
+  const ids = recent.map((e) => e.result.packageId);
+  const [packages, details] = await Promise.all([loadPackages(data, ids), loadDetails(data, ids)]);
+  const performed = performedExercises({ entries: recent, packages, details, catalog: new Map(catalog.map((e) => [e.id, e])) });
+  return { facts, progression: lastPerformances(performed) };
 }

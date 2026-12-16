@@ -118,6 +118,10 @@ function Editor(props: { saved: SettingsFile; isNew: boolean; onSave: (file: Set
         <h2>Ziel-Mix über die Historie</h2>
         <p className="muted small">Verteilung, die über die letzten Tage erreicht werden soll. Fehlt eine Art, verschiebt der Generator bis zu der eingestellten Zahl von Plätzen dorthin.</p>
         <label className="check">
+          <input type="checkbox" checked={g.progression !== false} onChange={(e) => setG({ progression: e.target.checked })} /> Progression: Gewicht und Wdh. aus dem letzten
+          Ergebnis derselben Übung ableiten (Doppelprogression)
+        </label>
+        <label className="check">
           <input type="checkbox" checked={g.balanceWithHistory} onChange={(e) => setG({ balanceWithHistory: e.target.checked })} /> Paket an die Historie anpassen
         </label>
         <div className="grid-form">

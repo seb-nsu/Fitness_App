@@ -67,7 +67,13 @@ Beim Start liest das Studio den Eingang automatisch ein. Übernommene Dateien la
 
 ## Stand
 
-Phase 0 (Player) abgeschlossen und auf GitHub Pages. Phase 1 (Studio-Gerüst, Datenordner, Ergebnis-Import aus OneDrive) gebaut. Phase 2 (Übungskatalog, 710 Übungen, Reiter „Übungen“) gemergt. Phase 3 (Orte, Equipment, Gewichte, Vorlieben, Reiter „Orte“) gemergt. Phase 4 (Generator, Reiter „Paket“ und „Einstellungen“) gemergt. Phase 5 (QR-Code im Studio, Player: Kraftsätze mit Pausen-Timer, Zeit-Übungen mit Countdown, kg und Wdh. im Ergebnis) gebaut. Phase 6 (Reiter „Statistik“: Kalender, Ziel-Mix Ist/Soll, Gewichtsverlauf mit geschätztem 1RM, Rekorde, Volumen je Muskel, genutzte Alternativen; Bestwert im Paket) gebaut.
+Phase 0 (Player) abgeschlossen und auf GitHub Pages. Phase 1 (Studio-Gerüst, Datenordner, Ergebnis-Import aus OneDrive) gebaut. Phase 2 (Übungskatalog, 710 Übungen, Reiter „Übungen“) gemergt. Phase 3 (Orte, Equipment, Gewichte, Vorlieben, Reiter „Orte“) gemergt. Phase 4 (Generator, Reiter „Paket“ und „Einstellungen“) gemergt. Phase 5 (QR-Code im Studio, Player: Kraftsätze mit Pausen-Timer, Zeit-Übungen mit Countdown, kg und Wdh. im Ergebnis) gebaut. Phase 6 (Reiter „Statistik“: Kalender, Ziel-Mix Ist/Soll, Gewichtsverlauf mit geschätztem 1RM, Rekorde, Volumen je Muskel, genutzte Alternativen; Bestwert im Paket) gebaut. v1.1 (Workout-Editor, Doppelprogression, KI-Brücke im Reiter „Paket“) gebaut.
+
+### v1.1 im Reiter „Paket“
+
+- **Bearbeiten** je Workout: Name, Art, Dauer, Blöcke, Formate, Mengen, kg aus den vorhandenen Gewichten; Übungen ersetzen oder hinzufügen (nur was am Ort geht). „+ Eigenes Workout“ baut eins von Hand, „✕“ nimmt eins aus dem Paket.
+- **Progression:** Kraftübungen übernehmen Gewicht und Wdh. aus dem letzten Ergebnis (alle Sätze geschafft → nächstes Gewicht). Unter „Einstellungen“ abschaltbar.
+- **KI-Brücke:** „Prompt kopieren“, in Claude/ChatGPT/Gemini einfügen, Antwort zurück einfügen, „Antwort prüfen“. Übernommen wird nur, was Format, Ort, Gewichte und Sicherheitsregeln erfüllt. Beschwerden und Notizen kommen nie in den Prompt.
 
 ### Paket erzeugen (seit Phase 4)
 

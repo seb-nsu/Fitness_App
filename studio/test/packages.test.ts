@@ -5,7 +5,7 @@ import { generatePackage, toDetails, toPackage } from "@fitcore/shared/generator
 import { defaultLocations } from "@fitcore/shared/profile";
 import { defaultSettings } from "@fitcore/shared/settings";
 import type { HistoryEntry } from "@fitcore/shared";
-import { loadDetails, loadFacts, saveGenerated } from "../src/packages.ts";
+import { loadDetails, loadFacts, loadGeneratorHistory, saveGenerated } from "../src/packages.ts";
 import { loadSettings, saveSettings } from "../src/settings.ts";
 import { blockTitle, localDate, withBest } from "../src/PackageView.tsx";
 import { MemoryFolder } from "./memoryFolder.ts";
@@ -102,5 +102,26 @@ describe("Bestwert im Paket", () => {
     const out = withBest(pkg, [entry]);
     expect(out.w[0]!.best).toBe("7 Runden + 4");
     expect(out.w[1]!.best).toBeUndefined();
+  });
+});
+
+describe("Progression aus der Historie", () => {
+  it("liefert die letzte Leistung je Übung aus Paket, Details und Ergebnis", async () => {
+    const folder = new MemoryFolder();
+    const { gen, pkg, details } = generated();
+    await saveGenerated(folder, pkg, details);
+    const wi = pkg.w.findIndex((w) => w.kind === "strength");
+    const bi = pkg.w[wi]!.b.findIndex((b) => b.t === "strength");
+    const ref = gen.workouts[wi]!.refs.find((r) => r.block === bi && r.item === 0)!;
+    const entry: HistoryEntry = {
+      v: 1,
+      importedAt: "2026-12-15T12:00:00Z",
+      sourceFile: "x.json",
+      workout: { name: pkg.w[wi]!.name, kind: "strength", loc: "Arbeit" },
+      result: makeResult({ packageId: PKG_ID, workoutId: `w${wi + 1}`, finished: "2026-12-15T12:40:00+01:00", items: [{ block: bi, item: 0, kg: 12, reps: [8, 8, 8] }] }),
+    };
+    const h = await loadGeneratorHistory(folder, [entry], catalog, 28, new Date("2026-12-16T18:00:00Z"));
+    expect(h.facts).toHaveLength(1);
+    expect(h.progression.get(ref.id)).toMatchObject({ kg: 12, reps: [8, 8, 8] });
   });
 });

@@ -3,6 +3,8 @@ import { drawQr, planQr } from "./qr.ts";
 import { buildLink, type Block, type HistoryEntry, type Item, type Package } from "@fitcore/shared";
 import type { Exercise } from "@fitcore/shared/exercise";
 import {
+  analyzeHistory,
+  usableExercises,
   generatePackage,
   kindLabels,
   newSeed,
@@ -17,7 +19,11 @@ import type { Location, PreferencesFile } from "@fitcore/shared/profile";
 import { formatLabels, type SettingsFile } from "@fitcore/shared/settings";
 import { workoutRecords } from "@fitcore/shared/stats";
 import type { Folder } from "./folder.ts";
-import { loadFacts, saveGenerated } from "./packages.ts";
+import { loadGeneratorHistory, saveGenerated } from "./packages.ts";
+import { WorkoutEditor } from "./WorkoutEditor.tsx";
+import { AiBridge } from "./AiBridge.tsx";
+import { emptyWorkout, toEditable } from "@fitcore/shared/editor";
+import type { LastPerformance } from "@fitcore/shared/progression";
 
 // Konzept-v3 3.1: choose location and time window, generate, curate (lock, regenerate), save and send.
 
@@ -96,6 +102,8 @@ export function PackageView(props: {
   const [size, setSize] = useState(g.packageSize);
   const [seed, setSeed] = useState(() => newSeed());
   const [gen, setGen] = useState<GeneratedPackage | null>(null);
+  const [editing, setEditing] = useState<number | "new" | null>(null);
+  const [progression, setProgression] = useState<Map<string, LastPerformance>>(new Map());
   const [locked, setLocked] = useState<Set<number>>(new Set());
   const [facts, setFacts] = useState<HistoryFact[] | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -113,8 +121,12 @@ export function PackageView(props: {
   useEffect(() => {
     let cancelled = false;
     if (!props.data || !props.exercises) return;
-    loadFacts(props.data, props.history, props.exercises, Math.max(g.historyDays, 28), new Date()).then(
-      (f) => !cancelled && setFacts(f),
+    loadGeneratorHistory(props.data, props.history, props.exercises, Math.max(g.historyDays, 28), new Date()).then(
+      (h) => {
+        if (cancelled) return;
+        setFacts(h.facts);
+        setProgression(h.progression);
+      },
       () => !cancelled && setFacts([]),
     );
     return () => {
@@ -135,10 +147,13 @@ export function PackageView(props: {
       size,
       settings: g,
       history: facts,
+      progression,
       now: new Date(),
       seed,
     };
-  }, [location, props.exercises, props.prefs, win, size, g, facts, seed]);
+  }, [location, props.exercises, props.prefs, win, size, g, facts, seed, progression]);
+  const catalogMap = useMemo(() => new Map((props.exercises ?? []).map((e) => [e.id, e])), [props.exercises]);
+  const usable = useMemo(() => (input ? usableExercises(input) : []), [input]);
 
   if (!props.canWrite) return <section className="card">Erst im Reiter „Training“ den Datenordner wählen und einrichten.</section>;
   if (!props.exercises) return <section className="card muted">Lade Übungskatalog …</section>;
@@ -156,6 +171,27 @@ export function PackageView(props: {
     } catch (e) {
       setError(e instanceof Error ? e.message : String(e));
     }
+  }
+
+  function basePackage(): GeneratedPackage | null {
+    if (gen) return gen;
+    if (!input || !location) return null;
+    return { seed, window: [win[0], win[1]], locationId: location.id, workouts: [], warnings: [], history: analyzeHistory(input.history, g, input.now) };
+  }
+
+  function putWorkout(index: number | "new", w: GeneratedPackage["workouts"][number]) {
+    const base = basePackage();
+    if (!base) return;
+    setSaved(null);
+    setGen({ ...base, workouts: index === "new" ? [...base.workouts, w] : base.workouts.map((x, i) => (i === index ? w : x)) });
+    setEditing(null);
+  }
+
+  function removeWorkout(i: number) {
+    if (!gen) return;
+    setSaved(null);
+    setGen({ ...gen, workouts: gen.workouts.filter((_, j) => j !== i) });
+    setLocked((s) => new Set([...s].filter((x) => x !== i).map((x) => (x > i ? x - 1 : x))));
   }
 
   function regenerate(i: number) {
@@ -198,6 +234,8 @@ export function PackageView(props: {
   }
 
   const tooSmall = gen && gen.workouts.length < 6;
+  const count = gen?.workouts.length ?? 0;
+  const recent = facts && input ? analyzeHistory(facts, g, input.now).kindCounts : {};
 
   return (
     <div className="stack">
@@ -260,6 +298,26 @@ export function PackageView(props: {
         </p>
       )}
 
+      {input && (
+        <AiBridge
+          env={input}
+          window={[win[0], win[1]]}
+          recent={recent}
+          recentDays={g.historyDays}
+          room={12 - count}
+          onTake={(ws) => {
+            const base = basePackage();
+            if (!base) return;
+            setSaved(null);
+            setGen({ ...base, workouts: [...base.workouts, ...ws].slice(0, 12) });
+          }}
+        />
+      )}
+
+      {editing === "new" && input && (
+        <WorkoutEditor initial={emptyWorkout()} reasons={["Eigenes Workout"]} env={input} catalog={catalogMap} usable={usable} onSave={(w) => putWorkout("new", w)} onCancel={() => setEditing(null)} />
+      )}
+
       {gen && (
         <>
           {gen.warnings.map((w) => (
@@ -272,9 +330,15 @@ export function PackageView(props: {
               <p>
                 <strong>{location?.name}</strong> · {gen.window[0]}–{gen.window[1]} Min. · {gen.workouts.length} Workouts · Seed <code>{gen.seed}</code>
               </p>
-              <button className="primary" disabled={!!tooSmall || !!saved} onClick={save}>
+              <span className="actions">
+              {tooSmall && <span className="warn small">mindestens 6 Workouts nötig</span>}
+              <button disabled={count >= 12 || editing !== null || !!saved} onClick={() => setEditing("new")}>
+                + Eigenes Workout
+              </button>
+              <button className="primary" disabled={!!tooSmall || !!saved || editing !== null} onClick={save}>
                 {saved ? "Gespeichert" : "Paket speichern und Link kopieren"}
               </button>
+              </span>
             </div>
             {saved && (
               <div className="saved">
@@ -287,7 +351,10 @@ export function PackageView(props: {
             )}
           </section>
           <div className="workouts">
-            {gen.workouts.map((w, i) => (
+            {gen.workouts.map((w, i) =>
+              editing === i && input ? (
+                <WorkoutEditor key={i} initial={toEditable(w)} reasons={w.reasons} env={input} catalog={catalogMap} usable={usable} onSave={(nw) => putWorkout(i, nw)} onCancel={() => setEditing(null)} />
+              ) : (
               <section key={i} className={`card workout${locked.has(i) ? " locked" : ""}`}>
                 <div className="workout-head">
                   <div>
@@ -304,6 +371,12 @@ export function PackageView(props: {
                     </button>
                     <button disabled={locked.has(i) || !!saved} onClick={() => regenerate(i)}>
                       Tauschen
+                    </button>
+                    <button disabled={!!saved || editing !== null} onClick={() => setEditing(i)}>
+                      Bearbeiten
+                    </button>
+                    <button disabled={locked.has(i) || !!saved} onClick={() => removeWorkout(i)} title="Aus dem Paket nehmen">
+                      ✕
                     </button>
                   </div>
                 </div>
@@ -326,7 +399,8 @@ export function PackageView(props: {
                   </ul>
                 </details>
               </section>
-            ))}
+              ),
+            )}
           </div>
         </>
       )}

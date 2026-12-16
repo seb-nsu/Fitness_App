@@ -52,6 +52,8 @@ export const generatorSettingsSchema = z.object({
   historyDays: z.number().int().min(3).max(42),
   /** Time windows offered when generating, in minutes. */
   windows: z.array(windowSchema).min(1).max(8),
+  /** Take loads and reps from the last result (double progression). Missing = on. */
+  progression: z.boolean().optional(),
   /** Formats allowed for Metcon, Bodyweight and Hybrid main blocks. */
   formats: z.array(z.enum(generatorFormats)).min(1),
   safety: z.object({
@@ -111,6 +113,7 @@ export function defaultSettings(): SettingsFile {
         [30, 45],
         [45, 60],
       ],
+      progression: true,
       formats: ["amrap", "emom", "fortime"],
       safety: {
         maxJumpExercises: 2,

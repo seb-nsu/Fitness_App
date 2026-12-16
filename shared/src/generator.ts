@@ -3,6 +3,7 @@ import { EXERCISE_ID, patternLabels, patterns, type Exercise, type Pattern } fro
 import { WEIGHTED_EQUIPMENT, availableExercises, weightsFor, type Location, type PreferencesFile } from "./profile.ts";
 import { packageSchema, workoutKinds, type Block, type Item, type Package, type PackageWorkout } from "./schema.ts";
 import { formatLabels, scaleMix, type GeneratorFormat, type GeneratorSettings, type WorkoutKind } from "./settings.ts";
+import { nextStep, type LastPerformance } from "./progression.ts";
 
 // Rule-based workout generator (Konzept-v3 Kap. 6). No AI, reproducible with a seed:
 //   location → available exercises → history → package plan (kinds, formats) → per workout: patterns,
@@ -236,6 +237,8 @@ export interface GeneratorInput {
   history: readonly HistoryFact[];
   now: Date;
   seed: string;
+  /** Last performance per exercise id, for progression (optional). */
+  progression?: ReadonlyMap<string, LastPerformance>;
 }
 
 /** One item of a generated workout with its catalogue ids (for the details file). */
@@ -484,20 +487,34 @@ function timedBlock(ctx: Ctx, exercises: Exercise[], fmt: GeneratorFormat, minut
   const kgShare = intensity === "easy" ? 0 : 0.35;
   if (fmt === "emom") {
     const work = intensity === "easy" ? 30 : 40;
-    const x = exercises.map((ex) => doseFor(ex, loc, work, kgShare, hingeCap(ctx, ex)).item);
+    const x = exercises.map((ex) => withLastKg(ctx, ex, doseFor(ex, loc, work, kgShare, hingeCap(ctx, ex))).item);
     // Whole rounds through all exercises.
     const per = x.length;
     const mins = Math.max(per, Math.round(minutes / per) * per);
     return { block: { t: "metcon", fmt: "emom", cap: mins, x }, minutes: mins };
   }
   const work = intensity === "easy" ? 30 : 35;
-  const doses = exercises.map((ex) => doseFor(ex, loc, work, kgShare, hingeCap(ctx, ex)));
+  const doses = exercises.map((ex) => withLastKg(ctx, ex, doseFor(ex, loc, work, kgShare, hingeCap(ctx, ex))));
   const x = doses.map((d) => d.item);
   if (fmt === "amrap") return { block: { t: "metcon", fmt: "amrap", cap: minutes, x }, minutes };
   // For Time: rounds so that the estimate is about 85 % of the cap.
   const roundSec = doses.reduce((s, d) => s + d.seconds + TRANSITION_SEC, 0);
   const rounds = Math.max(2, Math.min(10, Math.round((minutes * 60 * 0.85) / roundSec)));
   return { block: { t: "metcon", fmt: "fortime", cap: minutes, rounds, x }, minutes };
+}
+
+function progressionFor(ctx: Ctx, ex: Exercise): LastPerformance | undefined {
+  if (ctx.input.settings.progression === false) return undefined;
+  return ctx.input.progression?.get(ex.id);
+}
+
+/** Metcon: the load used last time (nearest available weight), if there is one. */
+function withLastKg(ctx: Ctx, ex: Exercise, dose: Dose): Dose {
+  const last = progressionFor(ctx, ex);
+  if (!last?.kg || dose.item.kg === undefined) return dose;
+  const weights = weightsFor(ex, ctx.input.location);
+  const kg = weights.reduce((b, w) => (Math.abs(w - last.kg!) < Math.abs(b - last.kg!) ? w : b), dose.item.kg);
+  return { ...dose, item: { ...dose.item, kg } };
 }
 
 function metconMain(ctx: Ctx, kind: WorkoutKind, fmt: GeneratorFormat, minutes: number, rng: Rng): MainPart {
@@ -560,13 +577,23 @@ function strengthMain(ctx: Ctx, minutes: number, rng: Rng): MainPart {
       extra = "3 Sek. absenken";
     } else if (heaviest <= 20) reps = 10;
     else reps = 6;
+    const last = progressionFor(ctx, ex);
+    let progressedKg: number | undefined;
+    if (last && reps > 0) {
+      const step = nextStep(last, weights, reps);
+      reps = step.reps;
+      progressedKg = step.kg;
+      extra = undefined;
+      notes.push(`Progression ${itemName(ex)}: ${step.note}`);
+    }
     const cap = hingeCap(ctx, ex);
     if (cap !== undefined) reps = Math.min(reps, cap);
+    reps = reps === 0 ? 0 : Math.max(5, reps);
     if (reps === 0) {
       items.push({ n: itemName(ex), s: 40, cue: itemCue(ex, extra) });
       setSec += 40 + TRANSITION_SEC;
     } else {
-      const kg = isLoaded(ex) ? pickKg(weights, ex.patterns.includes("Isolation") || isOverhead(ex) ? 0.5 : 1) : undefined;
+      const kg = progressedKg ?? (isLoaded(ex) ? pickKg(weights, ex.patterns.includes("Isolation") || isOverhead(ex) ? 0.5 : 1) : undefined);
       items.push({ n: itemName(ex), r: reps, ...(kg ? { kg } : {}), cue: itemCue(ex, extra) });
       setSec += reps * secPerRep(ex) * (ex.unilateral ? 2 : 1) + TRANSITION_SEC;
     }
@@ -916,4 +943,52 @@ export function historyFacts(
       complaint: e.result.complaint?.area,
     };
   });
+}
+
+// ---------- Single items (workout editor, AI bridge) ----------
+
+export type ItemEnv = Pick<GeneratorInput, "catalog" | "location" | "prefs" | "settings">;
+
+const EMPTY_HISTORY: HistoryAnalysis = {
+  kindCounts: { metcon: 0, strength: 0, bodyweight: 0, hybrid: 0, easy: 0 },
+  total: 0,
+  complaints: [],
+  neglected: [],
+};
+
+/** Exercises usable at the location (location, preferences, "beherrscht"). */
+export function usableExercises(env: ItemEnv): Exercise[] {
+  return buildPool({ ...env, window: [30, 45], size: 6, history: [], now: new Date(0), seed: "-" }).pool.all;
+}
+
+/**
+ * An item for one exercise with a default dose (about workSec of work) and 1–2 alternatives.
+ * `amounts` overrides the dose; kg is snapped to an available weight.
+ */
+export function itemFor(env: ItemEnv, ex: Exercise, amounts: Partial<Pick<Item, "r" | "s" | "m" | "cal" | "kg">> = {}, workSec = 35): { item: Item; alt: string[] } {
+  const input: GeneratorInput = { ...env, window: [30, 45], size: 6, history: [], now: new Date(0), seed: ex.id };
+  const { pool } = buildPool(input);
+  const ctx = makeCtx(input, pool, EMPTY_HISTORY, []);
+  const base = doseFor(ex, env.location, workSec, 0.35).item;
+  const weights = weightsFor(ex, env.location);
+  const has = (k: keyof typeof amounts) => amounts[k] !== undefined;
+  const item: Item = { n: base.n, ...(base.cue ? { cue: base.cue } : {}) };
+  if (has("r") || has("s") || has("m") || has("cal")) {
+    for (const k of ["r", "s", "m", "cal"] as const) if (amounts[k] !== undefined) item[k] = amounts[k];
+  } else {
+    for (const k of ["r", "s", "m", "cal"] as const) if (base[k] !== undefined) item[k] = base[k];
+  }
+  const wantKg = amounts.kg ?? base.kg;
+  if (wantKg !== undefined && isLoaded(ex)) {
+    item.kg = weights.length ? weights.reduce((b, w) => (Math.abs(w - wantKg) < Math.abs(b - wantKg) ? w : b), weights[0]!) : wantKg;
+  }
+  const alts = alternativesFor(ex, ctx, [ex], seededRng(ex.id));
+  const seconds = item.s ?? (item.m ? item.m / metresPerSec(ex) : (item.r ?? 10) * secPerRep(ex) * (ex.unilateral ? 2 : 1));
+  if (alts.length) {
+    item.alt = alts.map((a) => {
+      const d = doseFor(a, env.location, seconds, 0.35).item;
+      return { n: d.n, ...(d.r !== undefined ? { r: d.r } : {}), ...(d.s !== undefined ? { s: d.s } : {}), ...(d.m !== undefined ? { m: d.m } : {}), ...(d.kg !== undefined ? { kg: d.kg } : {}) };
+    });
+  }
+  return { item, alt: alts.map((a) => a.id) };
 }

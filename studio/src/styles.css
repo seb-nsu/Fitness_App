@@ -181,3 +181,20 @@ svg.chart .axis { fill: var(--muted); font-size: 11px; }
 svg.chart .series { fill: none; stroke: var(--accent); stroke-width: 2; }
 svg.chart .dot { fill: var(--accent); stroke: var(--card); stroke-width: 2; pointer-events: none; }
 svg.chart .hit { fill: transparent; cursor: default; }
+
+/* v1.1: Workout-Editor, KI-Brücke */
+.editor { border-color: var(--accent); grid-column: 1 / -1; }
+.editor-head, .edit-row { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: flex-end; }
+label.mini { display: flex; flex-direction: column; gap: 2px; font-size: 0.75rem; color: var(--muted); }
+label.mini.grow { flex: 1; min-width: 220px; }
+label.mini input[type="number"] { width: 72px; }
+.edit-block { border-top: 1px solid var(--line); padding-top: 10px; }
+ul.edit-items { list-style: none; padding: 0; margin: 8px 0; display: flex; flex-direction: column; gap: 6px; }
+ul.edit-items li { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: flex-end; }
+.edit-name { flex: 1 1 220px; font-weight: 600; padding-bottom: 6px; }
+.picker { border: 1px solid var(--line); border-radius: 8px; padding: 8px; margin: 6px 0; }
+.picker ul { list-style: none; padding: 0; margin: 6px 0 0; }
+button.pick { color: var(--text); text-align: left; white-space: normal; padding: 4px 6px; }
+details.ai summary { cursor: pointer; }
+textarea.answer { width: 100%; font: 0.85rem Consolas, monospace; color: var(--text); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 8px; margin: 8px 0; }
+.report .ok { color: var(--ok); }
