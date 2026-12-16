@@ -11,6 +11,9 @@
     "typecheck": "pnpm -r typecheck && tsc -p tools",
     "build:player": "pnpm --filter @fitcore/player build",
     "dev:player": "pnpm --filter @fitcore/player dev",
+    "studio": "pnpm --filter @fitcore/studio start",
+    "dev:studio": "pnpm --filter @fitcore/studio dev",
+    "build:studio": "pnpm --filter @fitcore/studio build",
     "make-link": "node tools/make-link.ts"
   },
   "devDependencies": {

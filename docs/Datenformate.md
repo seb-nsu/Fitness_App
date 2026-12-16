@@ -96,4 +96,27 @@ type Result = {
 };
 ```
 
-Import am Rechner: Schema prüfen → Duplikat über `id` erkennen → in `data/historie/<jahr>/<id>.json` ablegen → Datei im Eingangsordner nach `erledigt/` verschieben.
+Import am Rechner: Schema prüfen → Duplikat über `id` erkennen → in `historie/<jahr>/<id>.json` im Datenordner ablegen → Datei im Eingangsordner nach `erledigt/` verschieben. Ungültige Dateien (kein JSON, falsches Schema, größer als 256 KB, Ende vor Start) wandern nach `fehlerhaft/`. Andere Dateien und Unterordner im Eingang werden ignoriert. `<jahr>` ist das Jahr von `finished`.
+
+## Datenordner des Studios (seit Phase 1)
+
+Eigener Ordner, getrennt vom öffentlichen Code-Repo (Entscheidung 18). Schemata in `shared/src/studio.ts`.
+
+```text
+<Datenordner>/
+  fitcore-daten.json          { v: 1, app: "fitcore-studio", created }  – Kennung, dass der Ordner richtig ist
+  pakete/<paketId>.json       Paket wie im Link (Package), zum Zuordnen der Ergebnisse
+  historie/<jahr>/<id>.json   HistoryEntry, ein Training pro Datei
+```
+
+```ts
+type HistoryEntry = {
+  v: 1;
+  importedAt: string;         // ISO
+  sourceFile: string;         // Dateiname im Eingang
+  workout?: { name: string; kind: PackageWorkout["kind"]; loc: string };  // aus dem Paket, falls vorhanden
+  result: Result;             // unverändert
+};
+```
+
+Grenzen beim Lesen: Ergebnis 256 KB, Paket 512 KB, Historien-Datei 512 KB.

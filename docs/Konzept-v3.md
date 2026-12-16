@@ -271,8 +271,8 @@ Phase 0 zuerst: Sie prüft die riskanten iPhone-Punkte mit wenig Aufwand, bevor 
 
 | Nr. | Frage | Wofür |
 |---|---|---|
-| 1 | Browser am Rechner: Chrome oder Edge? (Windows ist geklärt) | File System Access API |
-| 2 | iCloud Drive oder OneDrive als Rückweg? | Eingangsordner am Rechner |
+| 1 | ~~Browser am Rechner~~ → geklärt: Edge (Entscheidung 16) | File System Access API |
+| 2 | ~~iCloud Drive oder OneDrive~~ → geklärt: OneDrive (Entscheidung 17) | Eingangsordner am Rechner |
 | 3 | Kurzhantelgewichte zuhause und Arbeit, Kettlebell-Gewicht Arbeit | Lastberechnung |
 | 4 | Studioausstattung | Studioprofil (später pflegbar) |
 | 5 | Standard-Mix im Paket (z. B. 3 Metcon, 2 Kraft, 2 Bodyweight, 1 locker)? | Paketplan |

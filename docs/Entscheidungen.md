@@ -1,6 +1,6 @@
 # Entscheidungen
 
-Stand 16.12.2026. Neue Entscheidungen unten anhängen, alte nicht löschen, sondern als „ersetzt durch Nr. X“ markieren.
+Stand 16.12.2026 (Nr. 16–18 aus Phase 1). Neue Entscheidungen unten anhängen, alte nicht löschen, sondern als „ersetzt durch Nr. X“ markieren.
 
 | Nr. | Entscheidung | Begründung | Verworfen |
 |---|---|---|---|
@@ -19,3 +19,6 @@ Stand 16.12.2026. Neue Entscheidungen unten anhängen, alte nicht löschen, sond
 | 13 | Statistik unterwegs nur bei Bedarf über Cloudflare Pages + Access | Kostenlos bis 50 Nutzer, aber eigene Domain nötig | – |
 | 14 | Übungsdaten: movekit als Stamm, Free Exercise DB für Bilder/Anleitungen, Rest selbst | Lizenz und Bewegungsmuster | ExerciseDB (Speicherverbot), Gym-visual-Medien |
 | 15 | Rechner: Windows (x64) | Bestand | – |
+| 16 | Studio läuft in **Microsoft Edge**; sonst nutzt Sebastian Firefox | Firefox kann die File System Access API nicht; Edge ist unter Windows vorhanden | Firefox mit Upload/Download, lokaler Node-Server |
+| 17 | Rückweg der Ergebnisse über **OneDrive** (Ordner `FITCORE-Eingang`); ersetzt die Wahl in Nr. 9 | Am PC schon eingebaut; am iPhone über die OneDrive-App im Teilen-Menü | iCloud Drive |
+| 18 | Studio-Daten in einem **eigenen Datenordner**, getrennt vom öffentlichen Code-Repo (später privates Git-Repo, Nr. 11) | Code-Repo `seb-nsu/Fitness_App` ist öffentlich; Historie und Beschwerden gehören nicht hinein | Daten im Code-Repo |

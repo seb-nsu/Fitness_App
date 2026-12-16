@@ -2,8 +2,8 @@
 
 Rechner plant, Handy spielt ab.
 
-- **Studio (Rechner, Windows):** lokale Web-App im Browser. Übungsdatenbank, Orte und Equipment, Generator, Historie, Statistik. Daten als JSON-Dateien in diesem Ordner (privates Git-Repo).
-- **Player (iPhone):** eine statische Seite auf GitHub Pages. Empfängt ein Workout-Paket (6–12 Workouts für einen Ort und ein Zeitfenster) per Link oder QR-Code, läuft offline, gibt Ergebnisse als Datei über iCloud/OneDrive zurück.
+- **Studio (Rechner, Windows, Microsoft Edge):** lokale Web-App im Browser. Übungsdatenbank, Orte und Equipment, Generator, Historie, Statistik. Daten als JSON-Dateien in einem eigenen Datenordner (nicht in diesem öffentlichen Repo; später privates Git-Repo).
+- **Player (iPhone):** eine statische Seite auf GitHub Pages. Empfängt ein Workout-Paket (6–12 Workouts für einen Ort und ein Zeitfenster) per Link oder QR-Code, läuft offline, gibt Ergebnisse als Datei über OneDrive zurück.
 
 ## Ordner
 
@@ -17,8 +17,9 @@ Rechner plant, Handy spielt ab.
 | `docs/Phase-0-Prompt.md` | Startprompt für die erste Claude-Code-Sitzung |
 | `docs/abnahme-phase-0.md` | Abnahme des Players auf dem iPhone (zum Ankreuzen) |
 | `docs/backlog.md` | Vorschläge, die noch nicht beauftragt sind |
-| `shared/` | Typen und Zod-Schemata (Paket, Ergebnis), Paket-Kodierung, Tests |
+| `shared/` | Typen und Zod-Schemata (Paket, Ergebnis, Studio-Dateien), Paket-Kodierung, Tests |
 | `player/` | iPhone-Player (Vite + React + TS), Service Worker, CSP |
+| `studio/` | Studio am Rechner (Vite + React + TS), Ordnerzugriff, Ergebnis-Import, Tests |
 | `tools/make-link.ts` | Link und QR-Code aus einer Paketdatei |
 | `examples/` | Beispielpaket `paket-arbeit.json` (8 Workouts); `examples/out/` wird erzeugt |
 | `docs/archiv/` | Ältere Konzeptstände inkl. Prüfbericht |
@@ -39,13 +40,26 @@ Voraussetzung: Node ≥ 22.18 und pnpm (`corepack enable`).
 
 ```
 pnpm install
-pnpm test            # Vitest in shared/ und player/
+pnpm test            # Vitest in shared/, player/ und studio/
 pnpm typecheck
 pnpm dev:player      # Player lokal (ohne CSP und Service Worker)
 pnpm build:player    # player/dist mit CSP und sw.js
+pnpm studio          # Studio bauen und unter http://localhost:5180 starten (in Edge öffnen)
+pnpm dev:studio      # Studio im Entwicklungsmodus, gleiche Adresse
 pnpm make-link -- --base https://seb-nsu.github.io/<repo>/
 ```
 
+## Studio einrichten (einmalig)
+
+1. **OneDrive am iPhone:** OneDrive-App installieren und anmelden. In OneDrive den Ordner `FITCORE-Eingang` anlegen.
+2. **Ergebnis senden:** Im Player „Ergebnis teilen“ → „In Dateien sichern“ → OneDrive → `FITCORE-Eingang`. iOS merkt sich den Ordner.
+3. **Datenordner am PC:** einen leeren Ordner anlegen, z. B. `E:\Claude\Fitcore-Daten`. Nicht im Code-Repo, nicht im OneDrive-Eingang.
+4. `pnpm studio` starten, `http://localhost:5180` in **Edge** öffnen.
+5. Datenordner wählen → „Als FITCORE-Datenordner einrichten“. Eingangsordner wählen: `OneDrive\FITCORE-Eingang`.
+6. Edge fragt beim ersten Mal, ob der Zugriff dauerhaft gelten soll: „Bei jedem Besuch zulassen“ wählen, sonst kommt nach jedem Neustart der Knopf „Zugriff erlauben“.
+
+Beim Start liest das Studio den Eingang automatisch ein. Übernommene Dateien landen in `FITCORE-Eingang\erledigt`, ungültige in `FITCORE-Eingang\fehlerhaft`. Damit Ergebnisse einem Workout-Namen zugeordnet werden, die Paketdatei (z. B. `examples/paket-arbeit.json`) einmal über „Paketdatei hinzufügen“ übernehmen; ab Phase 5 legt das Studio Pakete selbst dort ab.
+
 ## Stand
 
-Phase 0 (Player-Prototyp) gebaut, Branch `phase-0`. Offen: Abnahme auf dem iPhone nach `docs/abnahme-phase-0.md`.
+Phase 0 (Player) abgeschlossen und auf GitHub Pages. Phase 1 (Studio-Gerüst, Datenordner, Ergebnis-Import aus OneDrive) gebaut.

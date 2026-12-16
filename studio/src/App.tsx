@@ -1,0 +1,467 @@
+import { useCallback, useEffect, useRef, useState } from "react";
+import type { HistoryEntry } from "@fitcore/shared";
+import { HandleFolder } from "./folder.ts";
+import {
+  checkPackageText,
+  countPackages,
+  initDataFolder,
+  inspectDataFolder,
+  loadHistory,
+  savePackage,
+  MAX_PACKAGE_FILE_BYTES,
+  type DataFolderState,
+  type HistoryLoad,
+} from "./data.ts";
+import { importResults, DONE_DIR, REJECTED_DIR, type ImportReport } from "./importer.ts";
+import {
+  forgetHandle,
+  hasPermission,
+  isFileSystemAccessSupported,
+  loadHandle,
+  pickFolder,
+  requestPermission,
+  saveHandle,
+  type FolderRole,
+} from "./handles.ts";
+import { formatDateTime, formatScore, kindLabel, swapCount, trainingMinutes } from "./format.ts";
+
+interface FolderSlot {
+  handle: FileSystemDirectoryHandle | null;
+  granted: boolean;
+}
+
+const EMPTY: FolderSlot = { handle: null, granted: false };
+
+function errorText(error: unknown): string {
+  return error instanceof Error ? error.message : String(error);
+}
+
+export function App() {
+  if (!isFileSystemAccessSupported()) return <Unsupported />;
+  return <Studio />;
+}
+
+function Unsupported() {
+  return (
+    <div className="app">
+      <h1>FITCORE Studio</h1>
+      <section className="card">
+        <h2>Bitte in Microsoft Edge öffnen</h2>
+        <p>
+          Das Studio liest und schreibt seine Daten direkt in Ordnern auf diesem Rechner. Das kann nur ein
+          Chromium-Browser (Edge oder Chrome). Firefox unterstützt das nicht.
+        </p>
+        <p className="muted">Adresse kopieren und in Edge einfügen: {location.href}</p>
+      </section>
+    </div>
+  );
+}
+
+function Studio() {
+  const [data, setData] = useState<FolderSlot>(EMPTY);
+  const [inbox, setInbox] = useState<FolderSlot>(EMPTY);
+  const [dataState, setDataState] = useState<DataFolderState | null>(null);
+  const [loaded, setLoaded] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [notice, setNotice] = useState<string | null>(null);
+  const [report, setReport] = useState<ImportReport | null>(null);
+  const [history, setHistory] = useState<HistoryLoad | null>(null);
+  const [packageCount, setPackageCount] = useState(0);
+
+  const ready = data.granted && dataState === "ready";
+  const canImport = ready && inbox.granted;
+
+  const refreshData = useCallback(async (handle: FileSystemDirectoryHandle) => {
+    const folder = new HandleFolder(handle);
+    const state = await inspectDataFolder(folder);
+    setDataState(state);
+    if (state === "ready") {
+      setHistory(await loadHistory(folder));
+      setPackageCount(await countPackages(folder));
+    } else {
+      setHistory(null);
+      setPackageCount(0);
+    }
+    return state;
+  }, []);
+
+  const importing = useRef(false);
+  const runImport = useCallback(
+    async (dataHandle: FileSystemDirectoryHandle, inboxHandle: FileSystemDirectoryHandle) => {
+      // Never two imports at once (start-up and a click, or React's double effect in development).
+      if (importing.current) return;
+      importing.current = true;
+      setBusy(true);
+      setError(null);
+      try {
+        const dataFolder = new HandleFolder(dataHandle);
+        setReport(await importResults(new HandleFolder(inboxHandle), dataFolder));
+        setHistory(await loadHistory(dataFolder));
+      } catch (e) {
+        setError(`Einlesen fehlgeschlagen: ${errorText(e)}`);
+      } finally {
+        importing.current = false;
+        setBusy(false);
+      }
+    },
+    [],
+  );
+
+  // On start: restore folders; if both are still allowed, read the inbox right away (Konzept-v3 3.5).
+  useEffect(() => {
+    let cancelled = false;
+    (async () => {
+      try {
+        const [d, i] = await Promise.all([loadHandle("data"), loadHandle("inbox")]);
+        const dSlot = { handle: d, granted: d ? await hasPermission(d) : false };
+        const iSlot = { handle: i, granted: i ? await hasPermission(i) : false };
+        if (cancelled) return;
+        setData(dSlot);
+        setInbox(iSlot);
+        const state = dSlot.granted && d ? await refreshData(d) : null;
+        if (!cancelled && state === "ready" && iSlot.granted && d && i) await runImport(d, i);
+      } catch (e) {
+        if (!cancelled) setError(errorText(e));
+      } finally {
+        if (!cancelled) setLoaded(true);
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [refreshData, runImport]);
+
+  async function choose(role: FolderRole) {
+    setError(null);
+    setNotice(null);
+    try {
+      const handle = await pickFolder(role);
+      if (!handle) return;
+      const other = role === "data" ? inbox.handle : data.handle;
+      if (other && (await handle.isSameEntry(other))) {
+        setError("Datenordner und Eingangsordner müssen verschiedene Ordner sein.");
+        return;
+      }
+      if (other && ((await handle.resolve(other)) !== null || (await other.resolve(handle)) !== null)) {
+        setError("Der eine Ordner liegt im anderen. Bitte zwei getrennte Ordner wählen.");
+        return;
+      }
+      await saveHandle(role, handle);
+      const slot = { handle, granted: await hasPermission(handle) };
+      if (role === "data") {
+        setData(slot);
+        if (slot.granted) await refreshData(handle);
+      } else {
+        setInbox(slot);
+        setReport(null);
+      }
+    } catch (e) {
+      setError(errorText(e));
+    }
+  }
+
+  async function allowAccess() {
+    setError(null);
+    try {
+      const d = data.handle && !data.granted ? await requestPermission(data.handle) : data.granted;
+      const i = inbox.handle && !inbox.granted ? await requestPermission(inbox.handle) : inbox.granted;
+      setData((s) => ({ ...s, granted: d }));
+      setInbox((s) => ({ ...s, granted: i }));
+      const state = d && data.handle ? await refreshData(data.handle) : null;
+      if (state === "ready" && i && data.handle && inbox.handle) await runImport(data.handle, inbox.handle);
+    } catch (e) {
+      setError(errorText(e));
+    }
+  }
+
+  async function forget(role: FolderRole) {
+    await forgetHandle(role);
+    if (role === "data") {
+      setData(EMPTY);
+      setDataState(null);
+      setHistory(null);
+    } else {
+      setInbox(EMPTY);
+      setReport(null);
+    }
+  }
+
+  async function setUpDataFolder() {
+    if (!data.handle) return;
+    setError(null);
+    try {
+      await initDataFolder(new HandleFolder(data.handle));
+      await refreshData(data.handle);
+    } catch (e) {
+      setError(errorText(e));
+    }
+  }
+
+  async function addPackage() {
+    if (!data.handle) return;
+    setError(null);
+    setNotice(null);
+    try {
+      const [fileHandle] = await window.showOpenFilePicker!({
+        id: "fitcore-package",
+        types: [{ description: "FITCORE-Paket", accept: { "application/json": [".json"] } }],
+      });
+      if (!fileHandle) return;
+      const file = await fileHandle.getFile();
+      if (file.size > MAX_PACKAGE_FILE_BYTES) {
+        setError(`Paketdatei zu groß (${Math.ceil(file.size / 1024)} KB).`);
+        return;
+      }
+      const check = checkPackageText(await file.text());
+      if (!check.ok) {
+        setError(`${file.name}: ${check.reason}`);
+        return;
+      }
+      const folder = new HandleFolder(data.handle);
+      const outcome = await savePackage(folder, check.pkg);
+      setPackageCount(await countPackages(folder));
+      setNotice(
+        outcome === "saved"
+          ? `Paket „${check.pkg.loc}“ mit ${check.pkg.w.length} Workouts übernommen.`
+          : "Dieses Paket ist schon vorhanden.",
+      );
+    } catch (e) {
+      if (e instanceof DOMException && e.name === "AbortError") return;
+      setError(errorText(e));
+    }
+  }
+
+  const needsPermission = (data.handle && !data.granted) || (inbox.handle && !inbox.granted);
+
+  return (
+    <div className="app">
+      <header>
+        <h1>FITCORE Studio</h1>
+        <p className="muted">Rechner plant, Handy spielt ab.</p>
+      </header>
+
+      {error && (
+        <p className="banner error" role="alert">
+          {error}
+        </p>
+      )}
+      {notice && (
+        <p className="banner ok" role="status">
+          {notice}
+        </p>
+      )}
+
+      <section className="card">
+        <h2>Ordner</h2>
+        <FolderRow
+          label="Datenordner"
+          hint="Historie und Pakete als JSON-Dateien. Am besten ein eigener, privater Ordner (später privates Git-Repo)."
+          slot={data}
+          onChoose={() => choose("data")}
+          onForget={() => forget("data")}
+        />
+        <FolderRow
+          label="Eingangsordner"
+          hint="Der OneDrive-Ordner, in den das iPhone die Ergebnisdateien legt, z. B. OneDrive\FITCORE-Eingang."
+          slot={inbox}
+          onChoose={() => choose("inbox")}
+          onForget={() => forget("inbox")}
+        />
+        {needsPermission && loaded && (
+          <div className="row">
+            <p>Edge fragt nach einem Neustart erneut nach dem Zugriff.</p>
+            <button className="primary" onClick={allowAccess}>
+              Zugriff erlauben
+            </button>
+          </div>
+        )}
+        {data.granted && dataState === "empty" && (
+          <div className="row">
+            <p>Der Datenordner ist leer.</p>
+            <button className="primary" onClick={setUpDataFolder}>
+              Als FITCORE-Datenordner einrichten
+            </button>
+          </div>
+        )}
+        {data.granted && dataState === "foreign" && (
+          <div className="row">
+            <p className="warn">
+              Dieser Ordner enthält schon Dateien, aber keine <code>fitcore-daten.json</code>. Ist es der richtige
+              Ordner?
+            </p>
+            <button onClick={setUpDataFolder}>Trotzdem einrichten</button>
+          </div>
+        )}
+        {data.granted && dataState === "invalid-marker" && (
+          <p className="warn">
+            <code>fitcore-daten.json</code> ist beschädigt oder stammt von einer neueren Version.
+          </p>
+        )}
+      </section>
+
+      {ready && (
+        <section className="card">
+          <h2>Eingang</h2>
+          <div className="row">
+            <p>
+              {inbox.granted
+                ? "Ergebnisse werden beim Start automatisch eingelesen."
+                : "Erst den Eingangsordner wählen."}
+            </p>
+            <button className="primary" disabled={!canImport || busy} onClick={() => runImport(data.handle!, inbox.handle!)}>
+              {busy ? "Lese ein …" : "Jetzt einlesen"}
+            </button>
+          </div>
+          {report && <ImportSummary report={report} />}
+        </section>
+      )}
+
+      {ready && (
+        <section className="card">
+          <h2>Pakete</h2>
+          <div className="row">
+            <p>
+              {packageCount === 1 ? "1 Paket" : `${packageCount} Pakete`} im Datenordner. Ergebnisse werden über
+              Paket und Workout zugeordnet.
+            </p>
+            <button onClick={addPackage}>Paketdatei hinzufügen</button>
+          </div>
+        </section>
+      )}
+
+      {ready && history && <HistoryTable history={history} />}
+    </div>
+  );
+}
+
+function FolderRow(props: {
+  label: string;
+  hint: string;
+  slot: FolderSlot;
+  onChoose: () => void;
+  onForget: () => void;
+}) {
+  const { slot } = props;
+  return (
+    <div className="folder">
+      <div>
+        <strong>{props.label}</strong>{" "}
+        {slot.handle ? (
+          <span className={slot.granted ? "tag ok" : "tag warn"}>
+            {slot.handle.name}
+            {slot.granted ? "" : " (Zugriff nötig)"}
+          </span>
+        ) : (
+          <span className="tag">nicht gewählt</span>
+        )}
+        <p className="muted small">{props.hint}</p>
+      </div>
+      <div className="actions">
+        <button onClick={props.onChoose}>{slot.handle ? "Ändern" : "Wählen"}</button>
+        {slot.handle && (
+          <button className="link" onClick={props.onForget}>
+            Vergessen
+          </button>
+        )}
+      </div>
+    </div>
+  );
+}
+
+function ImportSummary({ report }: { report: ImportReport }) {
+  const total = report.outcomes.length;
+  if (total === 0) return <p className="muted">Keine neuen Ergebnisdateien im Eingang.</p>;
+  return (
+    <div className="report">
+      <p>
+        {report.imported} übernommen
+        {report.duplicates > 0 && `, ${report.duplicates} schon vorhanden`}
+        {report.rejected > 0 && `, ${report.rejected} fehlerhaft`}
+        {report.failed > 0 && `, ${report.failed} nicht lesbar`}.
+      </p>
+      <ul>
+        {report.outcomes.map((o) => (
+          <li key={o.file} className={o.status === "imported" ? "" : o.status === "duplicate" ? "muted" : "warn"}>
+            <code>{o.file}</code>{" "}
+            {o.status === "imported" && `→ ${o.entry.workout?.name ?? "Workout unbekannt"}`}
+            {o.status === "duplicate" && `→ schon importiert, nach „${DONE_DIR}“ verschoben`}
+            {o.status === "rejected" && `→ ${o.reason}, nach „${REJECTED_DIR}“ verschoben`}
+            {o.status === "failed" && `→ ${o.reason}`}
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+function HistoryTable({ history }: { history: HistoryLoad }) {
+  return (
+    <section className="card">
+      <h2>Historie</h2>
+      {history.entries.length === 0 ? (
+        <p className="muted">Noch keine Trainings.</p>
+      ) : (
+        <table>
+          <thead>
+            <tr>
+              <th>Datum</th>
+              <th>Workout</th>
+              <th>Ort</th>
+              <th>Dauer</th>
+              <th>Ergebnis</th>
+              <th>RPE</th>
+              <th>Getauscht</th>
+              <th>Notiz</th>
+            </tr>
+          </thead>
+          <tbody>
+            {history.entries.map((e) => (
+              <HistoryRow key={e.result.id} entry={e} />
+            ))}
+          </tbody>
+        </table>
+      )}
+      {history.problems.length > 0 && (
+        <details className="warn">
+          <summary>{history.problems.length} Dateien in der Historie nicht lesbar</summary>
+          <ul>
+            {history.problems.map((p) => (
+              <li key={p.file}>
+                <code>{p.file}</code>: {p.reason}
+              </li>
+            ))}
+          </ul>
+        </details>
+      )}
+    </section>
+  );
+}
+
+function HistoryRow({ entry }: { entry: HistoryEntry }) {
+  const r = entry.result;
+  const minutes = trainingMinutes(r);
+  const note = [r.complaint ? `Beschwerde: ${r.complaint.area}` : null, r.note].filter(Boolean).join(" · ");
+  return (
+    <tr>
+      <td className="nowrap">{formatDateTime(r.finished)}</td>
+      <td>
+        {entry.workout ? (
+          <>
+            {entry.workout.name} <span className="muted small">{kindLabel(entry.workout.kind)}</span>
+          </>
+        ) : (
+          <span className="muted" title={`Paket ${r.packageId}`}>
+            {r.workoutId} (Paket unbekannt)
+          </span>
+        )}
+      </td>
+      <td>{entry.workout?.loc ?? "–"}</td>
+      <td className="nowrap">{minutes > 0 ? `${minutes} Min.` : "–"}</td>
+      <td>{formatScore(r.score)}</td>
+      <td>{r.rpe ?? "–"}</td>
+      <td>{swapCount(entry) || "–"}</td>
+      <td className="note">{note || "–"}</td>
+    </tr>
+  );
+}
