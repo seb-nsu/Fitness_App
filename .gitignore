@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.vite/
+*.log
+.env
+.env.*
+# Eingangsordner liegt in iCloud/OneDrive, nicht im Repo
+eingang/
+# Erzeugt von tools/make-link.ts
+examples/out/
