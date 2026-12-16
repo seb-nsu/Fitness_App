@@ -6,6 +6,7 @@ import {
   type ExerciseCatalog,
   type Pattern,
 } from "@fitcore/shared/exercise";
+import { checkExercise, type ExercisePreference, type Location, type PreferencesFile } from "@fitcore/shared/profile";
 
 // The exercise catalogue is public data from this repo (data/uebungen/uebungen.json), bundled at build time
 // as its own chunk. It is still checked with Zod: a hand edit could break it.
@@ -42,6 +43,14 @@ export interface ExerciseFilter {
   noFloor: boolean;
   noJumping: boolean;
   onlyUnreviewed: boolean;
+  /** Location id; only exercises possible there. */
+  location: string;
+  preference: ExercisePreference | "mastered" | "";
+}
+
+export interface FilterContext {
+  locations?: readonly Location[];
+  prefs?: PreferencesFile["exercises"];
 }
 
 export const EMPTY_FILTER: ExerciseFilter = {
@@ -52,6 +61,8 @@ export const EMPTY_FILTER: ExerciseFilter = {
   noFloor: false,
   noJumping: false,
   onlyUnreviewed: false,
+  location: "",
+  preference: "",
 };
 
 /** Lower case, umlauts and ß folded, so "Kniebeuge" finds "kniebeuge" and "Ausfallschritt" "ausfallschritt". */
@@ -66,9 +77,14 @@ export function fold(text: string): string {
     .replace(/[̀-ͯ]/g, "");
 }
 
-export function filterExercises(list: readonly Exercise[], f: ExerciseFilter): Exercise[] {
+export function filterExercises(list: readonly Exercise[], f: ExerciseFilter, ctx: FilterContext = {}): Exercise[] {
   const words = fold(f.query).split(/\s+/).filter(Boolean);
+  const location = f.location ? ctx.locations?.find((l) => l.id === f.location) : undefined;
+  const prefs = ctx.prefs ?? {};
   return list.filter((e) => {
+    if (location && !checkExercise(e, location, prefs[e.id]).ok) return false;
+    if (f.preference === "mastered" && !prefs[e.id]?.mastered) return false;
+    if (f.preference && f.preference !== "mastered" && (prefs[e.id]?.preference ?? "normal") !== f.preference) return false;
     if (f.pattern && !e.patterns.includes(f.pattern)) return false;
     if (f.equipment && !e.equipment.includes(f.equipment)) return false;
     if (f.difficulty && e.difficulty !== f.difficulty) return false;

@@ -44,15 +44,34 @@ type Exercise = {
 
 Nicht im Katalog: `mastered` und `preference`. Das sind persönliche Angaben und gehören in den Datenordner (Phase 3, Entscheidung 18).
 
-## Ort (`data/orte.json`)
+## Orte und Vorlieben (Datenordner, seit Phase 3)
+
+Persönlich, deshalb im Datenordner und nicht im Repo (Entscheidung 18). Schemata und Regeln in `shared/src/profile.ts`. Bearbeitet im Studio unter „Orte“ bzw. in der Übungs-Detailansicht.
 
 ```ts
+// orte.json
+type LocationsFile = { v: 1; locations: Location[] };   // 1–12 Orte
 type Location = {
-  id: string; name: string;   // Zuhause, Arbeit, Studio, Outdoor
-  equipment: { key: string; weightsKg?: number[]; pairs?: boolean; preference?: "favorite"|"normal"|"dislike" }[];
+  id: string;                 // Kurzname, z. B. "zuhause", "arbeit" (keine UUID, damit lesbar)
+  name: string;               // Zuhause, Arbeit, Studio, Outdoor
+  equipment: {
+    key: EquipmentKey;        // wie im Übungskatalog, ohne "bodyweight" (immer dabei)
+    weightsKg?: number[];     // vorhandene Lasten, aufsteigend; leer = noch offen
+    pairs?: boolean;          // Kurzhantel/Kettlebell je Gewicht doppelt vorhanden
+    preference?: "favorite" | "dislike";   // fehlt = normal
+  }[];
   options: { quiet?: boolean; smallSpace?: boolean; noFloor?: boolean; noJumping?: boolean };
+  note?: string;
+};
+
+// vorlieben.json – nur Abweichungen von „normal“
+type PreferencesFile = {
+  v: 1;
+  exercises: Record<ExerciseId, { preference?: "favorite" | "dislike" | "excluded"; mastered?: boolean }>;
 };
 ```
+
+**Regel „Übung geht an diesem Ort“** (`checkExercise`): jedes Equipment der Übung ist am Ort vorhanden (Körpergewicht immer); Übungen mit zwei Geräten (`implements: 2`) brauchen `pairs: true`; „leise“ schließt lauten Lärm aus, „kein Springen“ Sprünge, „keine Bodenübungen“ Boden, „wenig Platz“ großen Platzbedarf; „ausgeschlossen“ schließt aus. Gewicht für die Auswahl im Generator: Favorit 2, normal 1, ungern 0,3, multipliziert über Übung und Geräte.
 
 ## Workout-Paket (Rechner → Handy)
 
@@ -122,6 +141,8 @@ Eigener Ordner, getrennt vom öffentlichen Code-Repo (Entscheidung 18). Schemata
   fitcore-daten.json          { v: 1, app: "fitcore-studio", created }  – Kennung, dass der Ordner richtig ist
   pakete/<paketId>.json       Paket wie im Link (Package), zum Zuordnen der Ergebnisse
   historie/<jahr>/<id>.json   HistoryEntry, ein Training pro Datei
+  orte.json                   Orte mit Equipment, Gewichten, Bedingungen (seit Phase 3)
+  vorlieben.json              Vorliebe und „beherrscht“ je Übung (seit Phase 3)
 ```
 
 ```ts

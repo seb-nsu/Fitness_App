@@ -67,9 +67,7 @@
         "snap-down-landing",
         "jump-squats"
       ],
-      "harder": [
-        "suspension-burpee"
-      ],
+      "harder": [],
       "alternatives": [
         "bounds",
         "broad-jump",
@@ -448,8 +446,7 @@
       ],
       "easier": [],
       "harder": [
-        "zottman-curl",
-        "barbell-curl"
+        "zottman-curl"
       ],
       "alternatives": [
         "backpack-curls",
@@ -526,12 +523,9 @@
       ],
       "easier": [
         "dumbbell-seated-overhead-press",
-        "band-overhead-press"
+        "dumbbell-single-arm-neutral-overhead-press"
       ],
-      "harder": [
-        "behind-the-neck-press",
-        "own-handstand-push-up"
-      ],
+      "harder": [],
       "alternatives": [
         "barbell-overhead-press",
         "bradford-press",
@@ -647,8 +641,8 @@
         "reps"
       ],
       "easier": [
-        "barbell-bench-press",
-        "barbell-floor-press"
+        "own-hand-release-push-up",
+        "push-up-plus"
       ],
       "harder": [],
       "alternatives": [
@@ -701,10 +695,7 @@
         "reps"
       ],
       "easier": [],
-      "harder": [
-        "dumbbell-halo",
-        "kettlebell-halo"
-      ],
+      "harder": [],
       "alternatives": [
         "band-shoulder-dislocates",
         "broomstick-pass-throughs",
@@ -780,12 +771,9 @@
       ],
       "easier": [
         "dumbbell-seated-overhead-press",
-        "band-overhead-press"
+        "dumbbell-single-arm-neutral-overhead-press"
       ],
-      "harder": [
-        "behind-the-neck-press",
-        "own-handstand-push-up"
-      ],
+      "harder": [],
       "alternatives": [
         "barbell-overhead-press",
         "bradford-press",
@@ -930,11 +918,10 @@
       ],
       "easier": [
         "bodyweight-squat",
-        "band-squat"
+        "pause-squat"
       ],
       "harder": [
-        "pistol-squat",
-        "dumbbell-overhead-squat"
+        "pistol-squat"
       ],
       "alternatives": [
         "barbell-box-squats",
@@ -994,10 +981,7 @@
         "frog-pump",
         "glute-bridge"
       ],
-      "harder": [
-        "single-leg-dumbbell-romanian-deadlift",
-        "single-leg-kettlebell-romanian-deadlift-deficit"
-      ],
+      "harder": [],
       "alternatives": [
         "barbell-glute-bridge",
         "barbell-hip-thrust",
@@ -1052,9 +1036,7 @@
         "reps"
       ],
       "easier": [],
-      "harder": [
-        "dumbbell-back-extension"
-      ],
+      "harder": [],
       "alternatives": [
         "dumbbell-back-extension",
         "machine-45-degree-back-extension"
@@ -1108,10 +1090,7 @@
         "reps"
       ],
       "easier": [],
-      "harder": [
-        "barbell-curl",
-        "barbell-drag-curl"
-      ],
+      "harder": [],
       "alternatives": [
         "alternating-hammer-curl",
         "band-curl",
@@ -1166,10 +1145,7 @@
         "reps"
       ],
       "easier": [],
-      "harder": [
-        "barbell-bent-over-row",
-        "barbell-pullover"
-      ],
+      "harder": [],
       "alternatives": [
         "band-assisted-pull-up",
         "band-kneeling-pulldown",
@@ -1228,8 +1204,8 @@
       ],
       "easier": [],
       "harder": [
-        "barbell-bent-over-row",
-        "barbell-pullover"
+        "chin-ups",
+        "neutral-grip-pull-up"
       ],
       "alternatives": [
         "backpack-row",
@@ -1298,10 +1274,7 @@
         "reps"
       ],
       "easier": [],
-      "harder": [
-        "barbell-curl",
-        "barbell-drag-curl"
-      ],
+      "harder": [],
       "alternatives": [
         "alternating-hammer-curl",
         "backpack-curls",
@@ -1356,8 +1329,7 @@
       ],
       "easier": [],
       "harder": [
-        "dumbbell-lying-single-arm-rear-lateral-raise",
-        "leaning-cable-lateral-raise"
+        "prone-y-t-raises"
       ],
       "alternatives": [
         "barbell-front-raise",
@@ -1491,10 +1463,7 @@
         "band-romanian-deadlift",
         "bodyweight-deadlift"
       ],
-      "harder": [
-        "single-leg-dumbbell-romanian-deadlift",
-        "single-leg-kettlebell-romanian-deadlift-deficit"
-      ],
+      "harder": [],
       "alternatives": [
         "barbell-romanian-deadlift",
         "barbell-stiff-leg-deadlifts",
@@ -1562,10 +1531,7 @@
         "reps"
       ],
       "easier": [],
-      "harder": [
-        "barbell-rear-delt-row",
-        "cable-single-arm-rear-delt-row"
-      ],
+      "harder": [],
       "alternatives": [
         "cable-bar-face-pull",
         "cable-rope-kneeling-face-pull",
@@ -1672,10 +1638,7 @@
         "reps"
       ],
       "easier": [],
-      "harder": [
-        "barbell-bent-over-row",
-        "barbell-pullover"
-      ],
+      "harder": [],
       "alternatives": [
         "backpack-row",
         "band-assisted-pull-up",
@@ -1727,8 +1690,7 @@
       ],
       "easier": [],
       "harder": [
-        "dumbbell-lying-single-arm-rear-lateral-raise",
-        "leaning-cable-lateral-raise"
+        "prone-y-t-raises"
       ],
       "alternatives": [
         "barbell-front-raise",
@@ -1799,10 +1761,7 @@
         "reps"
       ],
       "easier": [],
-      "harder": [
-        "hamstring-curl",
-        "slider-leg-curl"
-      ],
+      "harder": [],
       "alternatives": [
         "cable-single-leg-laying-leg-curl",
         "dumbbell-leg-curl",
@@ -1860,7 +1819,7 @@
       "easier": [],
       "harder": [
         "pike-push-up",
-        "anti-gravity-press"
+        "push-up-plus"
       ],
       "alternatives": [
         "cable-overhead-press",
@@ -1931,10 +1890,7 @@
         "frog-pump",
         "glute-bridge"
       ],
-      "harder": [
-        "single-leg-dumbbell-romanian-deadlift",
-        "single-leg-kettlebell-romanian-deadlift-deficit"
-      ],
+      "harder": [],
       "alternatives": [
         "dumbbell-figure-four-heels-elevated-hip-thrust",
         "reverse-hyperextension",
@@ -1984,10 +1940,7 @@
         "reps"
       ],
       "easier": [],
-      "harder": [
-        "barbell-bent-over-row",
-        "barbell-pullover"
-      ],
+      "harder": [],
       "alternatives": [
         "backpack-row",
         "band-assisted-pull-up",
@@ -2044,7 +1997,7 @@
       "easier": [],
       "harder": [
         "band-good-morning",
-        "barbell-romanian-deadlift"
+        "band-pull-through"
       ],
       "alternatives": [
         "bodyweight-deadlift",
@@ -2098,10 +2051,7 @@
         "reps"
       ],
       "easier": [],
-      "harder": [
-        "barbell-bent-over-row",
-        "barbell-pullover"
-      ],
+      "harder": [],
       "alternatives": [
         "backpack-row",
         "band-assisted-pull-up",
@@ -2157,10 +2107,7 @@
         "reps"
       ],
       "easier": [],
-      "harder": [
-        "barbell-bent-over-row",
-        "barbell-pullover"
-      ],
+      "harder": [],
       "alternatives": [
         "backpack-row",
         "band-assisted-pull-up",
@@ -2213,10 +2160,7 @@
         "reps"
       ],
       "easier": [],
-      "harder": [
-        "dumbbell-halo",
-        "kettlebell-halo"
-      ],
+      "harder": [],
       "alternatives": [
         "arm-circles-front-back",
         "broomstick-pass-throughs",
@@ -2322,8 +2266,7 @@
       ],
       "easier": [],
       "harder": [
-        "dumbbell-lying-single-arm-rear-lateral-raise",
-        "leaning-cable-lateral-raise"
+        "prone-y-t-raises"
       ],
       "alternatives": [
         "barbell-front-raise",
@@ -2379,10 +2322,7 @@
         "reps"
       ],
       "easier": [],
-      "harder": [
-        "assisted-pistol-squat",
-        "barbell-box-squats"
-      ],
+      "harder": [],
       "alternatives": [
         "bodyweight-box-squat",
         "bodyweight-squat",
@@ -2450,10 +2390,7 @@
         "reps"
       ],
       "easier": [],
-      "harder": [
-        "barbell-bent-over-row",
-        "barbell-pullover"
-      ],
+      "harder": [],
       "alternatives": [
         "backpack-row",
         "band-assisted-pull-up",
@@ -2505,10 +2442,7 @@
         "reps"
       ],
       "easier": [],
-      "harder": [
-        "barbell-skullcrusher",
-        "cable-overhead-tricep-press"
-      ],
+      "harder": [],
       "alternatives": [
         "cable-bar-pushdown",
         "cable-overhead-straight-bar-extensions",
@@ -2561,8 +2495,7 @@
         "reps"
       ],
       "easier": [
-        "quadruped-thoracic-rotation",
-        "cable-chop"
+        "quadruped-thoracic-rotation"
       ],
       "harder": [],
       "alternatives": [
@@ -2852,11 +2785,10 @@
       ],
       "easier": [
         "pause-squat",
-        "belt-squat"
+        "bodyweight-squat"
       ],
       "harder": [
-        "pistol-squat",
-        "single-leg-barbell-squat"
+        "pistol-squat"
       ],
       "alternatives": [
         "barbell-hack-squat",
@@ -2989,8 +2921,7 @@
         "push-up"
       ],
       "harder": [
-        "archer-push-up",
-        "suspension-single-arm-chest-press"
+        "archer-push-up"
       ],
       "alternatives": [
         "barbell-floor-press",
@@ -3044,14 +2975,8 @@
         "reps",
         "weight"
       ],
-      "easier": [
-        "backpack-row",
-        "band-assisted-pull-up"
-      ],
-      "harder": [
-        "weighted-pull-ups",
-        "l-sit-pull-up"
-      ],
+      "easier": [],
+      "harder": [],
       "alternatives": [
         "barbell-pullover",
         "chin-ups",
@@ -3124,13 +3049,8 @@
         "reps",
         "weight"
       ],
-      "easier": [
-        "cable-seated-single-arm-row",
-        "chest-supported-dumbbell-row"
-      ],
-      "harder": [
-        "weighted-pull-ups"
-      ],
+      "easier": [],
+      "harder": [],
       "alternatives": [
         "seal-row",
         "smith-machine-bent-over-row",
@@ -3191,11 +3111,11 @@
       ],
       "easier": [
         "bodyweight-squat",
-        "band-squat"
+        "bodyweight-box-squat"
       ],
       "harder": [
         "pistol-squat",
-        "dumbbell-overhead-squat"
+        "single-leg-barbell-squat"
       ],
       "alternatives": [
         "assisted-pistol-squat",
@@ -3495,8 +3415,7 @@
         "bench-dips"
       ],
       "harder": [
-        "jm-press",
-        "own-handstand-push-up"
+        "jm-press"
       ],
       "alternatives": [
         "bench-dips",
@@ -3652,8 +3571,8 @@
         "good-mornings"
       ],
       "harder": [
-        "single-leg-dumbbell-romanian-deadlift",
-        "single-leg-kettlebell-romanian-deadlift-deficit"
+        "power-clean",
+        "snatch-grip-deadlift"
       ],
       "alternatives": [
         "single-leg-back-extension",
@@ -3799,8 +3718,7 @@
         "push-up"
       ],
       "harder": [
-        "archer-push-up",
-        "suspension-single-arm-chest-press"
+        "archer-push-up"
       ],
       "alternatives": [
         "barbell-bench-press",
@@ -3871,11 +3789,10 @@
       ],
       "easier": [
         "split-squat-isometric-hold",
-        "plate-forward-lunge"
+        "bodyweight-reverse-lunge"
       ],
       "harder": [
-        "barbell-walking-lunge",
-        "dumbbell-walking-lunges"
+        "barbell-walking-lunge"
       ],
       "alternatives": [
         "barbell-step-up-knee-drive",
@@ -3951,8 +3868,7 @@
         "forward-lunge"
       ],
       "harder": [
-        "barbell-bulgarian-split-squat",
-        "suspension-lunge"
+        "barbell-walking-lunge"
       ],
       "alternatives": [
         "barbell-split-squat",
@@ -4009,8 +3925,7 @@
       ],
       "easier": [],
       "harder": [
-        "dumbbell-lying-single-arm-rear-lateral-raise",
-        "leaning-cable-lateral-raise"
+        "prone-y-t-raises"
       ],
       "alternatives": [
         "band-external-rotation",
@@ -4071,10 +3986,7 @@
         "frog-pump",
         "glute-bridge"
       ],
-      "harder": [
-        "single-leg-dumbbell-romanian-deadlift",
-        "single-leg-kettlebell-romanian-deadlift-deficit"
-      ],
+      "harder": [],
       "alternatives": [
         "b-stance-hip-thrust",
         "barbell-hip-thrust",
@@ -4147,11 +4059,10 @@
       ],
       "easier": [
         "pause-squat",
-        "belt-squat"
+        "bodyweight-squat"
       ],
       "harder": [
-        "pistol-squat",
-        "single-leg-barbell-squat"
+        "pistol-squat"
       ],
       "alternatives": [
         "barbell-banded-back-squat",
@@ -4290,10 +4201,7 @@
         "frog-pump",
         "glute-bridge"
       ],
-      "harder": [
-        "single-leg-dumbbell-romanian-deadlift",
-        "single-leg-kettlebell-romanian-deadlift-deficit"
-      ],
+      "harder": [],
       "alternatives": [
         "b-stance-hip-thrust",
         "barbell-glute-bridge",
@@ -4368,8 +4276,7 @@
         "push-up"
       ],
       "harder": [
-        "archer-push-up",
-        "suspension-single-arm-chest-press"
+        "archer-push-up"
       ],
       "alternatives": [
         "barbell-bench-press",
@@ -4490,11 +4397,10 @@
       ],
       "easier": [
         "split-squat-isometric-hold",
-        "plate-forward-lunge"
+        "bodyweight-reverse-lunge"
       ],
       "harder": [
-        "barbell-walking-lunge",
-        "dumbbell-walking-lunges"
+        "barbell-walking-lunge"
       ],
       "alternatives": [
         "barbell-step-up-knee-drive",
@@ -4622,13 +4528,9 @@
         "reps",
         "weight"
       ],
-      "easier": [
-        "band-overhead-press",
-        "cable-overhead-press"
-      ],
+      "easier": [],
       "harder": [
-        "behind-the-neck-press",
-        "own-handstand-push-up"
+        "behind-the-neck-press"
       ],
       "alternatives": [
         "anti-gravity-press",
@@ -4761,14 +4663,8 @@
         "reps",
         "weight"
       ],
-      "easier": [
-        "backpack-row",
-        "band-assisted-pull-up"
-      ],
-      "harder": [
-        "weighted-pull-ups",
-        "l-sit-pull-up"
-      ],
+      "easier": [],
+      "harder": [],
       "alternatives": [
         "barbell-bent-over-row",
         "chin-ups",
@@ -4900,10 +4796,7 @@
         "reps",
         "weight"
       ],
-      "easier": [
-        "band-high-face-pull",
-        "cable-bar-face-pull"
-      ],
+      "easier": [],
       "harder": [
         "barbell-upright-row"
       ],
@@ -4981,11 +4874,10 @@
       ],
       "easier": [
         "split-squat-isometric-hold",
-        "plate-forward-lunge"
+        "bodyweight-reverse-lunge"
       ],
       "harder": [
-        "barbell-walking-lunge",
-        "dumbbell-walking-lunges"
+        "barbell-walking-lunge"
       ],
       "alternatives": [
         "barbell-step-up-knee-drive",
@@ -5051,8 +4943,8 @@
         "good-mornings"
       ],
       "harder": [
-        "single-leg-dumbbell-romanian-deadlift",
-        "single-leg-kettlebell-romanian-deadlift-deficit"
+        "power-clean",
+        "snatch-grip-deadlift"
       ],
       "alternatives": [
         "band-good-morning",
@@ -5194,8 +5086,7 @@
         "weight"
       ],
       "easier": [
-        "ez-bar-skullcrusher",
-        "band-tricep-kickbacks"
+        "ez-bar-skullcrusher"
       ],
       "harder": [],
       "alternatives": [
@@ -5410,8 +5301,7 @@
         "forward-lunge"
       ],
       "harder": [
-        "barbell-bulgarian-split-squat",
-        "suspension-lunge"
+        "barbell-walking-lunge"
       ],
       "alternatives": [
         "barbell-front-rack-step-up-knee-drive",
@@ -5483,11 +5373,10 @@
       ],
       "easier": [
         "pause-squat",
-        "belt-squat"
+        "bodyweight-squat"
       ],
       "harder": [
-        "pistol-squat",
-        "single-leg-barbell-squat"
+        "pistol-squat"
       ],
       "alternatives": [
         "barbell-banded-back-squat",
@@ -5561,11 +5450,10 @@
       ],
       "easier": [
         "split-squat-isometric-hold",
-        "plate-forward-lunge"
+        "bodyweight-reverse-lunge"
       ],
       "harder": [
-        "barbell-walking-lunge",
-        "dumbbell-walking-lunges"
+        "barbell-walking-lunge"
       ],
       "alternatives": [
         "barbell-forward-lunges",
@@ -5627,8 +5515,8 @@
         "good-mornings"
       ],
       "harder": [
-        "single-leg-dumbbell-romanian-deadlift",
-        "single-leg-kettlebell-romanian-deadlift-deficit"
+        "power-clean",
+        "snatch-grip-deadlift"
       ],
       "alternatives": [
         "band-good-morning",
@@ -5702,12 +5590,10 @@
         "weight"
       ],
       "easier": [
-        "bodyweight-squat",
-        "band-squat"
+        "bodyweight-squat"
       ],
       "harder": [
-        "pistol-squat",
-        "dumbbell-overhead-squat"
+        "pistol-squat"
       ],
       "alternatives": [
         "wall-ball",
@@ -5764,7 +5650,7 @@
       ],
       "easier": [
         "barbell-rear-delt-row",
-        "cable-single-arm-rear-delt-row"
+        "ez-bar-upright-row"
       ],
       "harder": [],
       "alternatives": [
@@ -6225,7 +6111,7 @@
       "easier": [],
       "harder": [
         "sissy-squat",
-        "barbell-banded-back-squat"
+        "reverse-hack-squat"
       ],
       "alternatives": [
         "kettlebell-goblet-squat",
@@ -6277,7 +6163,6 @@
       ],
       "easier": [],
       "harder": [
-        "barbell-close-grip-bench-press",
         "own-hand-release-push-up"
       ],
       "alternatives": [
@@ -6626,10 +6511,7 @@
         "bodyweight-reverse-lunge",
         "forward-lunge"
       ],
-      "harder": [
-        "barbell-bulgarian-split-squat",
-        "suspension-lunge"
-      ],
+      "harder": [],
       "alternatives": [
         "barbell-front-rack-step-up-knee-drive",
         "barbell-split-squat",
@@ -6685,10 +6567,7 @@
         "bodyweight-reverse-lunge",
         "forward-lunge"
       ],
-      "harder": [
-        "barbell-bulgarian-split-squat",
-        "suspension-lunge"
-      ],
+      "harder": [],
       "alternatives": [
         "barbell-front-rack-step-up-knee-drive",
         "barbell-split-squat",
@@ -6741,8 +6620,8 @@
       ],
       "easier": [],
       "harder": [
-        "assisted-pistol-squat",
-        "barbell-box-squats"
+        "single-leg-step-down",
+        "step-down-to-balance"
       ],
       "alternatives": [
         "band-squat",
@@ -6798,8 +6677,7 @@
       ],
       "easier": [],
       "harder": [
-        "band-good-morning",
-        "barbell-romanian-deadlift"
+        "single-leg-hip-thrust"
       ],
       "alternatives": [
         "band-romanian-deadlift",
@@ -6858,10 +6736,7 @@
         "bodyweight-reverse-lunge",
         "bodyweight-step-up"
       ],
-      "harder": [
-        "barbell-bulgarian-split-squat",
-        "suspension-lunge"
-      ],
+      "harder": [],
       "alternatives": [
         "barbell-front-rack-step-up-knee-drive",
         "barbell-split-squat",
@@ -6986,8 +6861,7 @@
         "decline-push-up"
       ],
       "harder": [
-        "archer-push-up",
-        "suspension-single-arm-chest-press"
+        "archer-push-up"
       ],
       "alternatives": [
         "barbell-bench-press",
@@ -7109,8 +6983,8 @@
       ],
       "easier": [],
       "harder": [
-        "barbell-bench-press",
-        "barbell-floor-press"
+        "own-hand-release-push-up",
+        "push-up-plus"
       ],
       "alternatives": [
         "cable-bench-press",
@@ -7225,8 +7099,7 @@
       ],
       "easier": [],
       "harder": [
-        "quadruped-thoracic-rotation",
-        "cable-chop"
+        "quadruped-thoracic-rotation"
       ],
       "alternatives": [
         "cable-wood-chopper",
@@ -7294,10 +7167,7 @@
         "time"
       ],
       "easier": [],
-      "harder": [
-        "barbell-spinal-jefferson-curl",
-        "dumbbell-spinal-jefferson-curl"
-      ],
+      "harder": [],
       "alternatives": [
         "barbell-spinal-jefferson-curl",
         "dumbbell-spinal-jefferson-curl",
@@ -7347,10 +7217,7 @@
         "reps"
       ],
       "easier": [],
-      "harder": [
-        "assisted-pistol-squat",
-        "barbell-box-squats"
-      ],
+      "harder": [],
       "alternatives": [
         "band-squat",
         "bodyweight-box-squat",
@@ -7538,9 +7405,7 @@
         "snap-down-landing",
         "jump-squats"
       ],
-      "harder": [
-        "suspension-burpee"
-      ],
+      "harder": [],
       "alternatives": [
         "2-to-1-landing",
         "broad-jump",
@@ -7651,13 +7516,9 @@
         "reps",
         "weight"
       ],
-      "easier": [
-        "band-overhead-press",
-        "cable-overhead-press"
-      ],
+      "easier": [],
       "harder": [
-        "behind-the-neck-press",
-        "own-handstand-push-up"
+        "behind-the-neck-press"
       ],
       "alternatives": [
         "anti-gravity-press",
@@ -7734,9 +7595,7 @@
         "snap-down-landing",
         "jump-squats"
       ],
-      "harder": [
-        "suspension-burpee"
-      ],
+      "harder": [],
       "alternatives": [
         "2-to-1-landing",
         "bounds",
@@ -7806,10 +7665,7 @@
         "reps"
       ],
       "easier": [],
-      "harder": [
-        "dumbbell-halo",
-        "kettlebell-halo"
-      ],
+      "harder": [],
       "alternatives": [
         "arm-circles-front-back",
         "band-shoulder-dislocates",
@@ -8052,8 +7908,7 @@
       ],
       "easier": [],
       "harder": [
-        "bayesian-curl",
-        "barbell-curl"
+        "bayesian-curl"
       ],
       "alternatives": [
         "alternating-hammer-curl",
@@ -8108,8 +7963,7 @@
       ],
       "easier": [],
       "harder": [
-        "cable-single-arm-rear-delt-row",
-        "barbell-rear-delt-row"
+        "cable-single-arm-rear-delt-row"
       ],
       "alternatives": [
         "band-high-face-pull",
@@ -8345,8 +8199,8 @@
       ],
       "easier": [],
       "harder": [
-        "barbell-bench-press",
-        "barbell-floor-press"
+        "own-hand-release-push-up",
+        "push-up-plus"
       ],
       "alternatives": [
         "bodyweight-knee-push-ups",
@@ -8473,8 +8327,8 @@
       ],
       "easier": [],
       "harder": [
-        "barbell-bench-press",
-        "barbell-floor-press"
+        "own-hand-release-push-up",
+        "push-up-plus"
       ],
       "alternatives": [
         "bodyweight-knee-push-ups",
@@ -8543,9 +8397,7 @@
         "bodyweight-russian-twist",
         "cable-wood-chopper"
       ],
-      "harder": [
-        "band-wood-chopper"
-      ],
+      "harder": [],
       "alternatives": [
         "dumbbell-russian-twist",
         "band-wood-chopper",
@@ -8601,7 +8453,7 @@
       "easier": [],
       "harder": [
         "leaning-cable-lateral-raise",
-        "dumbbell-lying-single-arm-rear-lateral-raise"
+        "prone-y-t-raises"
       ],
       "alternatives": [
         "band-external-rotation",
@@ -8658,8 +8510,8 @@
       ],
       "easier": [],
       "harder": [
-        "barbell-bench-press",
-        "barbell-floor-press"
+        "own-hand-release-push-up",
+        "push-up-plus"
       ],
       "alternatives": [
         "bodyweight-knee-push-ups",
@@ -8714,7 +8566,7 @@
       "easier": [],
       "harder": [
         "leaning-cable-lateral-raise",
-        "dumbbell-lying-single-arm-rear-lateral-raise"
+        "prone-y-t-raises"
       ],
       "alternatives": [
         "band-external-rotation",
@@ -8787,7 +8639,7 @@
       "easier": [],
       "harder": [
         "leaning-cable-lateral-raise",
-        "dumbbell-lying-single-arm-rear-lateral-raise"
+        "prone-y-t-raises"
       ],
       "alternatives": [
         "band-external-rotation",
@@ -8975,8 +8827,8 @@
       ],
       "easier": [],
       "harder": [
-        "barbell-bench-press",
-        "barbell-floor-press"
+        "own-hand-release-push-up",
+        "push-up-plus"
       ],
       "alternatives": [
         "bodyweight-knee-push-ups",
@@ -9086,7 +8938,7 @@
       "easier": [],
       "harder": [
         "leaning-cable-lateral-raise",
-        "dumbbell-lying-single-arm-rear-lateral-raise"
+        "prone-y-t-raises"
       ],
       "alternatives": [
         "band-external-rotation",
@@ -9218,7 +9070,7 @@
       "easier": [],
       "harder": [
         "pike-push-up",
-        "anti-gravity-press"
+        "push-up-plus"
       ],
       "alternatives": [
         "band-overhead-press",
@@ -9529,8 +9381,7 @@
       ],
       "easier": [],
       "harder": [
-        "band-good-morning",
-        "barbell-romanian-deadlift"
+        "single-leg-hip-thrust"
       ],
       "alternatives": [
         "band-romanian-deadlift",
@@ -9601,8 +9452,7 @@
       ],
       "easier": [],
       "harder": [
-        "bayesian-curl",
-        "barbell-curl"
+        "bayesian-curl"
       ],
       "alternatives": [
         "alternating-hammer-curl",
@@ -9675,8 +9525,7 @@
       ],
       "easier": [],
       "harder": [
-        "cable-single-arm-rear-delt-row",
-        "barbell-rear-delt-row"
+        "cable-single-arm-rear-delt-row"
       ],
       "alternatives": [
         "band-high-face-pull",
@@ -9806,10 +9655,7 @@
         "reps"
       ],
       "easier": [],
-      "harder": [
-        "barbell-bent-over-row",
-        "barbell-pullover"
-      ],
+      "harder": [],
       "alternatives": [
         "backpack-row",
         "band-assisted-pull-up",
@@ -9937,8 +9783,7 @@
       ],
       "easier": [],
       "harder": [
-        "cable-single-arm-rear-delt-row",
-        "barbell-rear-delt-row"
+        "cable-single-arm-rear-delt-row"
       ],
       "alternatives": [
         "band-high-face-pull",
@@ -9994,10 +9839,7 @@
         "reps"
       ],
       "easier": [],
-      "harder": [
-        "barbell-bent-over-row",
-        "barbell-pullover"
-      ],
+      "harder": [],
       "alternatives": [
         "backpack-row",
         "band-assisted-pull-up",
@@ -10052,8 +9894,7 @@
       ],
       "easier": [],
       "harder": [
-        "cable-single-arm-rear-delt-row",
-        "barbell-rear-delt-row"
+        "cable-single-arm-rear-delt-row"
       ],
       "alternatives": [
         "band-high-face-pull",
@@ -10109,10 +9950,7 @@
         "reps"
       ],
       "easier": [],
-      "harder": [
-        "barbell-bent-over-row-overhand",
-        "pendlay-row"
-      ],
+      "harder": [],
       "alternatives": [
         "chest-supported-dumbbell-row",
         "chest-supported-t-bar-row",
@@ -10240,10 +10078,7 @@
         "reps"
       ],
       "easier": [],
-      "harder": [
-        "barbell-bent-over-row",
-        "barbell-pullover"
-      ],
+      "harder": [],
       "alternatives": [
         "backpack-row",
         "band-assisted-pull-up",
@@ -10298,10 +10133,7 @@
         "reps"
       ],
       "easier": [],
-      "harder": [
-        "barbell-bent-over-row",
-        "barbell-pullover"
-      ],
+      "harder": [],
       "alternatives": [
         "backpack-row",
         "band-assisted-pull-up",
@@ -10359,9 +10191,7 @@
         "cable-bar-face-pull",
         "cable-rope-kneeling-face-pull"
       ],
-      "harder": [
-        "barbell-upright-row"
-      ],
+      "harder": [],
       "alternatives": [
         "barbell-rear-delt-row",
         "band-high-face-pull",
@@ -10489,10 +10319,7 @@
         "reps"
       ],
       "easier": [],
-      "harder": [
-        "barbell-bent-over-row",
-        "barbell-pullover"
-      ],
+      "harder": [],
       "alternatives": [
         "backpack-row",
         "band-assisted-pull-up",
@@ -10546,10 +10373,7 @@
         "reps"
       ],
       "easier": [],
-      "harder": [
-        "hamstring-curl",
-        "slider-leg-curl"
-      ],
+      "harder": [],
       "alternatives": [
         "band-leg-curl",
         "dumbbell-leg-curl",
@@ -10604,9 +10428,7 @@
         "bodyweight-russian-twist",
         "cable-wood-chopper"
       ],
-      "harder": [
-        "band-wood-chopper"
-      ],
+      "harder": [],
       "alternatives": [
         "dumbbell-russian-twist",
         "band-wood-chopper",
@@ -10663,8 +10485,8 @@
       ],
       "easier": [],
       "harder": [
-        "barbell-bench-press",
-        "barbell-floor-press"
+        "own-hand-release-push-up",
+        "push-up-plus"
       ],
       "alternatives": [
         "bodyweight-knee-push-ups",
@@ -10720,10 +10542,7 @@
         "reps"
       ],
       "easier": [],
-      "harder": [
-        "barbell-bent-over-row",
-        "barbell-pullover"
-      ],
+      "harder": [],
       "alternatives": [
         "backpack-row",
         "band-assisted-pull-up",
@@ -10834,8 +10653,7 @@
       ],
       "easier": [],
       "harder": [
-        "cable-single-arm-rear-delt-row",
-        "barbell-rear-delt-row"
+        "cable-single-arm-rear-delt-row"
       ],
       "alternatives": [
         "band-high-face-pull",
@@ -11207,8 +11025,8 @@
       ],
       "easier": [],
       "harder": [
-        "barbell-bent-over-row-overhand",
-        "pendlay-row"
+        "dumbbell-pullover",
+        "own-dumbbell-renegade-row"
       ],
       "alternatives": [
         "cable-seated-single-arm-row",
@@ -11267,7 +11085,7 @@
       "easier": [],
       "harder": [
         "smith-machine-bent-over-row",
-        "barbell-bent-over-row-overhand"
+        "machine-plate-loaded-t-bar-row"
       ],
       "alternatives": [
         "cable-seated-single-arm-row",
@@ -11339,12 +11157,8 @@
       "measure": [
         "reps"
       ],
-      "easier": [
-        "backpack-row",
-        "band-assisted-pull-up"
-      ],
+      "easier": [],
       "harder": [
-        "weighted-pull-ups",
         "l-sit-pull-up"
       ],
       "alternatives": [
@@ -11493,8 +11307,8 @@
       ],
       "easier": [],
       "harder": [
-        "barbell-bench-press",
-        "barbell-floor-press"
+        "own-hand-release-push-up",
+        "push-up-plus"
       ],
       "alternatives": [
         "bodyweight-knee-push-ups",
@@ -11671,12 +11485,9 @@
         "reps"
       ],
       "easier": [
-        "goblet-squat-prying-hold",
         "pause-squat"
       ],
-      "harder": [
-        "single-leg-barbell-squat"
-      ],
+      "harder": [],
       "alternatives": [
         "dumbbell-cossack-squat",
         "goblet-squat-prying-hold",
@@ -11790,8 +11601,7 @@
       ],
       "easier": [],
       "harder": [
-        "zottman-curl",
-        "barbell-curl"
+        "zottman-curl"
       ],
       "alternatives": [
         "backpack-curls",
@@ -11939,10 +11749,7 @@
         "dumbbell-single-arm-neutral-overhead-press",
         "single-arm-dumbbell-overhead-press"
       ],
-      "harder": [
-        "behind-the-neck-press",
-        "own-handstand-push-up"
-      ],
+      "harder": [],
       "alternatives": [
         "anti-gravity-press",
         "arnold-press",
@@ -12322,8 +12129,7 @@
         "dead-bug"
       ],
       "harder": [
-        "rkc-plank",
-        "bench-dragon-flag"
+        "rkc-plank"
       ],
       "alternatives": [
         "dumbbell-decline-crunch-behind-head",
@@ -12439,8 +12245,7 @@
         "push-up"
       ],
       "harder": [
-        "archer-push-up",
-        "suspension-single-arm-chest-press"
+        "archer-push-up"
       ],
       "alternatives": [
         "barbell-floor-press",
@@ -12587,8 +12392,8 @@
       ],
       "easier": [],
       "harder": [
-        "barbell-bench-press",
-        "barbell-floor-press"
+        "own-hand-release-push-up",
+        "push-up-plus"
       ],
       "alternatives": [
         "bodyweight-knee-push-ups",
@@ -12647,7 +12452,7 @@
       "easier": [],
       "harder": [
         "bodyweight-elevated-push-up",
-        "barbell-bench-press"
+        "own-hand-release-push-up"
       ],
       "alternatives": [
         "bodyweight-knee-push-ups",
@@ -12786,8 +12591,8 @@
         "good-mornings"
       ],
       "harder": [
-        "single-leg-dumbbell-romanian-deadlift",
-        "single-leg-kettlebell-romanian-deadlift-deficit"
+        "power-clean",
+        "snatch-grip-deadlift"
       ],
       "alternatives": [
         "band-good-morning",
@@ -12863,8 +12668,8 @@
         "weight"
       ],
       "easier": [
-        "band-good-morning",
-        "barbell-romanian-deadlift"
+        "barbell-romanian-deadlift",
+        "barbell-stiff-leg-deadlifts"
       ],
       "harder": [],
       "alternatives": [
@@ -12946,8 +12751,7 @@
         "good-mornings"
       ],
       "harder": [
-        "single-leg-dumbbell-romanian-deadlift",
-        "single-leg-kettlebell-romanian-deadlift-deficit"
+        "single-leg-dumbbell-romanian-deadlift"
       ],
       "alternatives": [
         "band-good-morning",
@@ -13064,7 +12868,6 @@
       ],
       "easier": [],
       "harder": [
-        "barbell-close-grip-bench-press",
         "own-hand-release-push-up"
       ],
       "alternatives": [
@@ -13183,8 +12986,7 @@
         "weight"
       ],
       "easier": [
-        "single-leg-hip-thrust",
-        "band-pull-through"
+        "single-leg-hip-thrust"
       ],
       "harder": [],
       "alternatives": [
@@ -13246,8 +13048,7 @@
         "dumbbell-goblet-forward-lunge"
       ],
       "harder": [
-        "barbell-bulgarian-split-squat",
-        "suspension-lunge"
+        "dumbbell-walking-lunges"
       ],
       "alternatives": [
         "barbell-front-rack-step-up-knee-drive",
@@ -13370,7 +13171,7 @@
       "easier": [],
       "harder": [
         "incline-dumbbell-fly-with-twist",
-        "barbell-bench-press"
+        "own-hand-release-push-up"
       ],
       "alternatives": [
         "bodyweight-knee-push-ups",
@@ -13444,7 +13245,7 @@
       ],
       "easier": [
         "bodyweight-squat",
-        "band-squat"
+        "bodyweight-box-squat"
       ],
       "harder": [
         "pistol-squat",
@@ -13506,8 +13307,7 @@
       ],
       "easier": [],
       "harder": [
-        "cable-low-to-high-fly",
-        "single-arm-cable-fly"
+        "front-raise-and-pullover"
       ],
       "alternatives": [
         "cable-bench-chest-fly",
@@ -13570,7 +13370,6 @@
         "bodyweight-knee-push-ups"
       ],
       "harder": [
-        "suspension-feet-elevated-push-up",
         "archer-push-up"
       ],
       "alternatives": [
@@ -13629,8 +13428,7 @@
       ],
       "easier": [],
       "harder": [
-        "barbell-curl",
-        "barbell-drag-curl"
+        "zottman-curl"
       ],
       "alternatives": [
         "alternating-hammer-curl",
@@ -13707,12 +13505,9 @@
         "weight"
       ],
       "easier": [
-        "goblet-squat-prying-hold",
         "pause-squat"
       ],
-      "harder": [
-        "single-leg-barbell-squat"
-      ],
+      "harder": [],
       "alternatives": [
         "cossack-squat",
         "goblet-squat-prying-hold",
@@ -13773,8 +13568,7 @@
         "dumbbell-deadlift"
       ],
       "harder": [
-        "single-leg-dumbbell-romanian-deadlift",
-        "single-leg-kettlebell-romanian-deadlift-deficit"
+        "single-leg-dumbbell-romanian-deadlift"
       ],
       "alternatives": [
         "band-good-morning",
@@ -13834,8 +13628,7 @@
       ],
       "easier": [],
       "harder": [
-        "zottman-curl",
-        "barbell-curl"
+        "zottman-curl"
       ],
       "alternatives": [
         "backpack-curls",
@@ -13976,7 +13769,7 @@
       "easier": [],
       "harder": [
         "incline-dumbbell-fly-with-twist",
-        "barbell-bench-press"
+        "own-hand-release-push-up"
       ],
       "alternatives": [
         "bodyweight-knee-push-ups",
@@ -14052,8 +13845,7 @@
       ],
       "easier": [],
       "harder": [
-        "cable-low-to-high-fly",
-        "single-arm-cable-fly"
+        "front-raise-and-pullover"
       ],
       "alternatives": [
         "cable-bench-chest-fly",
@@ -14188,8 +13980,7 @@
       ],
       "easier": [],
       "harder": [
-        "dumbbell-seated-overhead-tricep-extension",
-        "barbell-skullcrusher"
+        "dumbbell-seated-overhead-tricep-extension"
       ],
       "alternatives": [
         "band-tricep-kickbacks",
@@ -14334,7 +14125,7 @@
       "easier": [],
       "harder": [
         "single-leg-hip-thrust",
-        "band-pull-through"
+        "deficit-dumbbell-romanian-deadlift"
       ],
       "alternatives": [
         "dumbbell-heels-elevated-hip-thrust",
@@ -14395,8 +14186,7 @@
         "frog-pump"
       ],
       "harder": [
-        "single-leg-dumbbell-romanian-deadlift",
-        "single-leg-kettlebell-romanian-deadlift-deficit"
+        "single-leg-dumbbell-romanian-deadlift"
       ],
       "alternatives": [
         "band-pull-through",
@@ -14454,7 +14244,7 @@
       "easier": [],
       "harder": [
         "side-plank-lateral-raise",
-        "dumbbell-lying-single-arm-rear-lateral-raise"
+        "front-raise-and-pullover"
       ],
       "alternatives": [
         "band-external-rotation",
@@ -14531,7 +14321,7 @@
       "easier": [],
       "harder": [
         "dumbbell-front-squat-tempo",
-        "assisted-pistol-squat"
+        "dumbbell-squat"
       ],
       "alternatives": [
         "band-squat",
@@ -14657,10 +14447,7 @@
         "bodyweight-reverse-lunge",
         "dumbbell-goblet-forward-lunge"
       ],
-      "harder": [
-        "barbell-bulgarian-split-squat",
-        "suspension-lunge"
-      ],
+      "harder": [],
       "alternatives": [
         "kettlebell-alternating-curtsy-lunge",
         "barbell-front-rack-step-up-knee-drive",
@@ -14721,8 +14508,7 @@
         "forward-lunge"
       ],
       "harder": [
-        "barbell-bulgarian-split-squat",
-        "suspension-lunge"
+        "dumbbell-walking-lunges"
       ],
       "alternatives": [
         "barbell-front-rack-step-up-knee-drive",
@@ -14957,7 +14743,7 @@
       "easier": [],
       "harder": [
         "dumbbell-front-squat-tempo",
-        "assisted-pistol-squat"
+        "dumbbell-squat"
       ],
       "alternatives": [
         "band-squat",
@@ -15020,8 +14806,7 @@
         "dumbbell-deadlift"
       ],
       "harder": [
-        "single-leg-dumbbell-romanian-deadlift",
-        "single-leg-kettlebell-romanian-deadlift-deficit"
+        "single-leg-dumbbell-romanian-deadlift"
       ],
       "alternatives": [
         "band-good-morning",
@@ -15080,8 +14865,7 @@
         "weight"
       ],
       "easier": [
-        "arm-circles-front-back",
-        "band-shoulder-dislocates"
+        "arm-circles-front-back"
       ],
       "harder": [],
       "alternatives": [
@@ -15142,8 +14926,7 @@
       ],
       "easier": [],
       "harder": [
-        "zottman-curl",
-        "barbell-curl"
+        "zottman-curl"
       ],
       "alternatives": [
         "backpack-curls",
@@ -15217,8 +15000,7 @@
       ],
       "easier": [],
       "harder": [
-        "barbell-curl",
-        "barbell-drag-curl"
+        "zottman-curl"
       ],
       "alternatives": [
         "alternating-hammer-curl",
@@ -15355,7 +15137,7 @@
       "easier": [],
       "harder": [
         "incline-dumbbell-fly-with-twist",
-        "barbell-bench-press"
+        "own-hand-release-push-up"
       ],
       "alternatives": [
         "bodyweight-knee-push-ups",
@@ -15432,8 +15214,7 @@
       ],
       "easier": [],
       "harder": [
-        "cable-low-to-high-fly",
-        "single-arm-cable-fly"
+        "front-raise-and-pullover"
       ],
       "alternatives": [
         "cable-bench-chest-fly",
@@ -15508,8 +15289,7 @@
       ],
       "easier": [],
       "harder": [
-        "barbell-curl",
-        "barbell-drag-curl"
+        "zottman-curl"
       ],
       "alternatives": [
         "alternating-hammer-curl",
@@ -15582,7 +15362,7 @@
       "easier": [],
       "harder": [
         "dumbbell-lying-single-arm-rear-lateral-raise",
-        "leaning-cable-lateral-raise"
+        "prone-y-t-raises"
       ],
       "alternatives": [
         "band-external-rotation",
@@ -15654,8 +15434,7 @@
       ],
       "easier": [],
       "harder": [
-        "barbell-curl",
-        "barbell-drag-curl"
+        "zottman-curl"
       ],
       "alternatives": [
         "alternating-hammer-curl",
@@ -15730,7 +15509,7 @@
       "easier": [],
       "harder": [
         "dumbbell-pullover",
-        "barbell-bent-over-row"
+        "own-dumbbell-renegade-row"
       ],
       "alternatives": [
         "backpack-row",
@@ -15866,7 +15645,7 @@
       "easier": [],
       "harder": [
         "side-plank-lateral-raise",
-        "dumbbell-lying-single-arm-rear-lateral-raise"
+        "front-raise-and-pullover"
       ],
       "alternatives": [
         "band-external-rotation",
@@ -15925,10 +15704,7 @@
         "weight"
       ],
       "easier": [],
-      "harder": [
-        "barbell-rear-delt-row",
-        "cable-single-arm-rear-delt-row"
-      ],
+      "harder": [],
       "alternatives": [
         "band-high-face-pull",
         "cable-bar-face-pull",
@@ -15983,8 +15759,7 @@
       ],
       "easier": [],
       "harder": [
-        "hamstring-curl",
-        "slider-leg-curl"
+        "hamstring-curl"
       ],
       "alternatives": [
         "band-leg-curl",
@@ -16119,8 +15894,7 @@
       ],
       "easier": [],
       "harder": [
-        "barbell-bent-over-row-overhand",
-        "pendlay-row"
+        "own-dumbbell-renegade-row"
       ],
       "alternatives": [
         "cable-seated-single-arm-row",
@@ -16196,7 +15970,7 @@
       "easier": [],
       "harder": [
         "incline-dumbbell-fly-with-twist",
-        "barbell-bench-press"
+        "own-hand-release-push-up"
       ],
       "alternatives": [
         "bodyweight-knee-push-ups",
@@ -16257,7 +16031,7 @@
       ],
       "easier": [
         "dumbbell-front-squat-tempo",
-        "assisted-pistol-squat"
+        "dumbbell-squat"
       ],
       "harder": [],
       "alternatives": [
@@ -16316,8 +16090,7 @@
       ],
       "easier": [],
       "harder": [
-        "barbell-curl",
-        "barbell-drag-curl"
+        "zottman-curl"
       ],
       "alternatives": [
         "alternating-hammer-curl",
@@ -16396,10 +16169,7 @@
         "dumbbell-incline-row",
         "dumbbell-single-arm-row"
       ],
-      "harder": [
-        "weighted-pull-ups",
-        "l-sit-pull-up"
-      ],
+      "harder": [],
       "alternatives": [
         "barbell-bent-over-row",
         "barbell-pullover",
@@ -16457,10 +16227,7 @@
         "dumbbell-single-arm-neutral-overhead-press",
         "single-arm-dumbbell-overhead-press"
       ],
-      "harder": [
-        "behind-the-neck-press",
-        "own-handstand-push-up"
-      ],
+      "harder": [],
       "alternatives": [
         "anti-gravity-press",
         "arnold-press",
@@ -16520,7 +16287,7 @@
       "easier": [],
       "harder": [
         "side-plank-lateral-raise",
-        "dumbbell-lying-single-arm-rear-lateral-raise"
+        "front-raise-and-pullover"
       ],
       "alternatives": [
         "band-external-rotation",
@@ -16581,11 +16348,10 @@
       ],
       "easier": [
         "split-squat-isometric-hold",
-        "plate-forward-lunge"
+        "bodyweight-reverse-lunge"
       ],
       "harder": [
-        "dumbbell-walking-lunges",
-        "barbell-walking-lunge"
+        "dumbbell-walking-lunges"
       ],
       "alternatives": [
         "barbell-forward-lunges",
@@ -16662,8 +16428,7 @@
       ],
       "easier": [],
       "harder": [
-        "barbell-bent-over-row-overhand",
-        "pendlay-row"
+        "own-dumbbell-renegade-row"
       ],
       "alternatives": [
         "cable-seated-single-arm-row",
@@ -16722,8 +16487,8 @@
       ],
       "easier": [],
       "harder": [
-        "barbell-bent-over-row-overhand",
-        "pendlay-row"
+        "dumbbell-pullover",
+        "own-dumbbell-renegade-row"
       ],
       "alternatives": [
         "cable-seated-single-arm-row",
@@ -16780,12 +16545,9 @@
         "weight"
       ],
       "easier": [
-        "bodyweight-russian-twist",
-        "cable-wood-chopper"
+        "bodyweight-russian-twist"
       ],
-      "harder": [
-        "band-wood-chopper"
-      ],
+      "harder": [],
       "alternatives": [
         "cable-chop",
         "cable-standing-low-to-high-wood-chopper",
@@ -16842,7 +16604,7 @@
       "easier": [],
       "harder": [
         "dumbbell-lying-single-arm-rear-lateral-raise",
-        "leaning-cable-lateral-raise"
+        "prone-y-t-raises"
       ],
       "alternatives": [
         "band-external-rotation",
@@ -16918,7 +16680,7 @@
       "easier": [],
       "harder": [
         "dumbbell-lying-single-arm-rear-lateral-raise",
-        "leaning-cable-lateral-raise"
+        "prone-y-t-raises"
       ],
       "alternatives": [
         "band-external-rotation",
@@ -17113,8 +16875,8 @@
       ],
       "easier": [],
       "harder": [
-        "dumbbell-lying-single-arm-rear-lateral-raise",
-        "leaning-cable-lateral-raise"
+        "prone-y-t-raises",
+        "side-plank-lateral-raise"
       ],
       "alternatives": [
         "band-external-rotation",
@@ -17377,8 +17139,7 @@
         "dead-bug"
       ],
       "harder": [
-        "rkc-plank",
-        "bench-dragon-flag"
+        "rkc-plank"
       ],
       "alternatives": [
         "dumbbell-decline-crunch-behind-head",
@@ -17439,7 +17200,7 @@
       "easier": [],
       "harder": [
         "incline-dumbbell-fly-with-twist",
-        "barbell-bench-press"
+        "own-hand-release-push-up"
       ],
       "alternatives": [
         "bodyweight-knee-push-ups",
@@ -17500,10 +17261,7 @@
         "reps",
         "weight"
       ],
-      "easier": [
-        "hang-clean",
-        "hang-power-clean"
-      ],
+      "easier": [],
       "harder": [],
       "alternatives": [
         "double-kettlebell-clean-and-press",
@@ -17562,8 +17320,7 @@
       ],
       "easier": [],
       "harder": [
-        "barbell-curl",
-        "barbell-drag-curl"
+        "zottman-curl"
       ],
       "alternatives": [
         "alternating-hammer-curl",
@@ -17703,7 +17460,7 @@
       "easier": [],
       "harder": [
         "dumbbell-pullover",
-        "barbell-bent-over-row"
+        "own-dumbbell-renegade-row"
       ],
       "alternatives": [
         "backpack-row",
@@ -17779,10 +17536,7 @@
         "weight"
       ],
       "easier": [],
-      "harder": [
-        "ez-bar-upright-row",
-        "suspension-shoulder-scarecrow"
-      ],
+      "harder": [],
       "alternatives": [
         "ez-bar-upright-row",
         "suspension-shoulder-scarecrow",
@@ -17932,8 +17686,7 @@
         "glute-bridge"
       ],
       "harder": [
-        "single-leg-dumbbell-romanian-deadlift",
-        "single-leg-kettlebell-romanian-deadlift-deficit"
+        "single-leg-dumbbell-romanian-deadlift"
       ],
       "alternatives": [
         "b-stance-hip-thrust",
@@ -17992,8 +17745,7 @@
         "dead-bug"
       ],
       "harder": [
-        "rkc-plank",
-        "bench-dragon-flag"
+        "rkc-plank"
       ],
       "alternatives": [
         "dumbbell-decline-crunch-behind-head",
@@ -18051,8 +17803,7 @@
       ],
       "easier": [],
       "harder": [
-        "dumbbell-seated-overhead-tricep-extension",
-        "barbell-skullcrusher"
+        "dumbbell-seated-overhead-tricep-extension"
       ],
       "alternatives": [
         "band-tricep-kickbacks",
@@ -18184,7 +17935,7 @@
       ],
       "easier": [
         "pause-squat",
-        "belt-squat"
+        "bodyweight-squat"
       ],
       "harder": [
         "dumbbell-overhead-squat",
@@ -18261,8 +18012,7 @@
       ],
       "easier": [],
       "harder": [
-        "zottman-curl",
-        "barbell-curl"
+        "zottman-curl"
       ],
       "alternatives": [
         "backpack-curls",
@@ -18319,8 +18069,7 @@
       ],
       "easier": [],
       "harder": [
-        "zottman-curl",
-        "barbell-curl"
+        "zottman-curl"
       ],
       "alternatives": [
         "ez-bar-reverse-preacher-curl",
@@ -18385,8 +18134,7 @@
         "dumbbell-step-up-low"
       ],
       "harder": [
-        "barbell-bulgarian-split-squat",
-        "suspension-lunge"
+        "dumbbell-walking-lunges"
       ],
       "alternatives": [
         "barbell-front-rack-step-up-knee-drive",
@@ -18528,8 +18276,7 @@
         "dumbbell-deadlift"
       ],
       "harder": [
-        "single-leg-dumbbell-romanian-deadlift",
-        "single-leg-kettlebell-romanian-deadlift-deficit"
+        "single-leg-dumbbell-romanian-deadlift"
       ],
       "alternatives": [
         "band-good-morning",
@@ -18664,7 +18411,7 @@
       "easier": [],
       "harder": [
         "dumbbell-front-squat-tempo",
-        "assisted-pistol-squat"
+        "dumbbell-squat"
       ],
       "alternatives": [
         "band-squat",
@@ -18793,9 +18540,7 @@
         "reps",
         "weight"
       ],
-      "easier": [
-        "machine-45-degree-single-leg-press"
-      ],
+      "easier": [],
       "harder": [
         "man-maker"
       ],
@@ -18909,10 +18654,7 @@
         "weight"
       ],
       "easier": [],
-      "harder": [
-        "barbell-skullcrusher",
-        "cable-overhead-tricep-press"
-      ],
+      "harder": [],
       "alternatives": [
         "band-tricep-kickbacks",
         "cable-bar-pushdown",
@@ -18990,8 +18732,7 @@
         "dead-bug"
       ],
       "harder": [
-        "rkc-plank",
-        "bench-dragon-flag"
+        "rkc-plank"
       ],
       "alternatives": [
         "kettlebell-turkish-get-up",
@@ -19047,10 +18788,7 @@
         "weight"
       ],
       "easier": [],
-      "harder": [
-        "ez-bar-upright-row",
-        "suspension-shoulder-scarecrow"
-      ],
+      "harder": [],
       "alternatives": [
         "ez-bar-upright-row",
         "suspension-shoulder-scarecrow",
@@ -19191,9 +18929,7 @@
         "weight"
       ],
       "easier": [],
-      "harder": [
-        "kettlebell-windmill"
-      ],
+      "harder": [],
       "alternatives": [
         "kettlebell-windmill"
       ],
@@ -19698,8 +19434,7 @@
       ],
       "easier": [],
       "harder": [
-        "barbell-skullcrusher",
-        "cable-overhead-tricep-press"
+        "barbell-skullcrusher"
       ],
       "alternatives": [
         "band-tricep-kickbacks",
@@ -19769,10 +19504,7 @@
         "reps",
         "weight"
       ],
-      "easier": [
-        "dumbbell-single-arm-upright-row",
-        "dumbbell-upright-row"
-      ],
+      "easier": [],
       "harder": [
         "barbell-upright-row"
       ],
@@ -19961,7 +19693,7 @@
       "easier": [],
       "harder": [
         "barbell-bent-over-row",
-        "barbell-pullover"
+        "single-arm-landmine-row"
       ],
       "alternatives": [
         "backpack-row",
@@ -20074,8 +19806,7 @@
       ],
       "easier": [],
       "harder": [
-        "single-leg-hip-thrust",
-        "band-pull-through"
+        "single-leg-hip-thrust"
       ],
       "alternatives": [
         "dumbbell-feet-elevated-glute-bridge",
@@ -20185,10 +19916,9 @@
       ],
       "easier": [
         "split-squat-isometric-hold",
-        "plate-forward-lunge"
+        "bodyweight-reverse-lunge"
       ],
       "harder": [
-        "barbell-walking-lunge",
         "dumbbell-walking-lunges"
       ],
       "alternatives": [
@@ -20383,11 +20113,10 @@
       ],
       "easier": [
         "pause-squat",
-        "belt-squat"
+        "bodyweight-squat"
       ],
       "harder": [
-        "pistol-squat",
-        "single-leg-barbell-squat"
+        "pistol-squat"
       ],
       "alternatives": [
         "barbell-banded-back-squat",
@@ -20460,8 +20189,7 @@
       ],
       "easier": [],
       "harder": [
-        "single-leg-hip-thrust",
-        "band-pull-through"
+        "single-leg-hip-thrust"
       ],
       "alternatives": [
         "dumbbell-feet-elevated-glute-bridge",
@@ -20575,8 +20303,7 @@
       ],
       "easier": [],
       "harder": [
-        "cossack-squat",
-        "dumbbell-cossack-squat"
+        "cossack-squat"
       ],
       "alternatives": [
         "cossack-squat",
@@ -20633,8 +20360,7 @@
       ],
       "easier": [],
       "harder": [
-        "band-good-morning",
-        "barbell-romanian-deadlift"
+        "single-leg-hip-thrust"
       ],
       "alternatives": [
         "band-romanian-deadlift",
@@ -20762,7 +20488,7 @@
       "easier": [],
       "harder": [
         "machine-plate-loaded-t-bar-row",
-        "barbell-bent-over-row"
+        "smith-machine-bent-over-row"
       ],
       "alternatives": [
         "backpack-row",
@@ -20817,8 +20543,8 @@
       ],
       "easier": [],
       "harder": [
-        "barbell-bench-press",
-        "barbell-floor-press"
+        "own-hand-release-push-up",
+        "push-up-plus"
       ],
       "alternatives": [
         "bodyweight-knee-push-ups",
@@ -20876,7 +20602,7 @@
       "easier": [],
       "harder": [
         "smith-machine-bent-over-row",
-        "barbell-bent-over-row-overhand"
+        "machine-plate-loaded-t-bar-row"
       ],
       "alternatives": [
         "cable-seated-single-arm-row",
@@ -20934,7 +20660,7 @@
       "easier": [],
       "harder": [
         "machine-plate-loaded-t-bar-row",
-        "barbell-bent-over-row"
+        "smith-machine-bent-over-row"
       ],
       "alternatives": [
         "backpack-row",
@@ -20991,7 +20717,7 @@
       "easier": [],
       "harder": [
         "smith-machine-bent-over-row",
-        "barbell-bent-over-row-overhand"
+        "machine-plate-loaded-t-bar-row"
       ],
       "alternatives": [
         "cable-seated-single-arm-row",
@@ -21045,13 +20771,8 @@
         "reps",
         "weight"
       ],
-      "easier": [
-        "band-leg-curl",
-        "cable-single-leg-laying-leg-curl"
-      ],
-      "harder": [
-        "nordic-hamstring-curl"
-      ],
+      "easier": [],
+      "harder": [],
       "alternatives": [
         "slider-leg-curl",
         "stability-ball-leg-curl",
@@ -21572,11 +21293,11 @@
       ],
       "easier": [
         "pause-squat",
-        "belt-squat"
+        "bodyweight-squat"
       ],
       "harder": [
         "pistol-squat",
-        "single-leg-barbell-squat"
+        "dumbbell-overhead-squat"
       ],
       "alternatives": [
         "barbell-banded-back-squat",
@@ -21637,9 +21358,7 @@
         "own-star-jump",
         "own-shuttle-run"
       ],
-      "harder": [
-        "own-double-unders"
-      ],
+      "harder": [],
       "alternatives": [
         "long-run",
         "tempo-run",
@@ -21701,7 +21420,7 @@
       "easier": [],
       "harder": [
         "running-intervals",
-        "tempo-run"
+        "high-knees-running"
       ],
       "alternatives": [
         "trail-run",
@@ -21886,8 +21605,7 @@
       ],
       "easier": [],
       "harder": [
-        "single-leg-hip-thrust",
-        "band-pull-through"
+        "single-leg-hip-thrust"
       ],
       "alternatives": [
         "dumbbell-feet-elevated-glute-bridge",
@@ -21952,8 +21670,7 @@
         "dumbbell-deadlift"
       ],
       "harder": [
-        "single-leg-dumbbell-romanian-deadlift",
-        "single-leg-kettlebell-romanian-deadlift-deficit"
+        "single-leg-dumbbell-romanian-deadlift"
       ],
       "alternatives": [
         "band-good-morning",
@@ -22013,8 +21730,7 @@
         "dead-bug"
       ],
       "harder": [
-        "rkc-plank",
-        "bench-dragon-flag"
+        "rkc-plank"
       ],
       "alternatives": [
         "dead-bug-weighted",
@@ -22149,8 +21865,7 @@
         "dumbbell-bench-press"
       ],
       "harder": [
-        "archer-push-up",
-        "suspension-single-arm-chest-press"
+        "archer-push-up"
       ],
       "alternatives": [
         "barbell-bench-press",
@@ -22226,8 +21941,8 @@
       ],
       "easier": [],
       "harder": [
-        "barbell-bench-press",
-        "barbell-floor-press"
+        "own-hand-release-push-up",
+        "push-up-plus"
       ],
       "alternatives": [
         "bodyweight-knee-push-ups",
@@ -22285,7 +22000,7 @@
       "easier": [],
       "harder": [
         "bodyweight-elevated-push-up",
-        "barbell-bench-press"
+        "own-hand-release-push-up"
       ],
       "alternatives": [
         "bodyweight-knee-push-ups",
@@ -22423,8 +22138,8 @@
       ],
       "easier": [],
       "harder": [
-        "stair-climber",
-        "running-intervals"
+        "running-intervals",
+        "tempo-run"
       ],
       "alternatives": [
         "elliptical",
@@ -22697,8 +22412,7 @@
       ],
       "easier": [],
       "harder": [
-        "high-knees-running",
-        "long-run"
+        "high-knees-running"
       ],
       "alternatives": [
         "running-cooldown",
@@ -22829,8 +22543,7 @@
       ],
       "easier": [],
       "harder": [
-        "squat-thrusts",
-        "assault-bike"
+        "squat-thrusts"
       ],
       "alternatives": [
         "arc-trainer",
@@ -22900,10 +22613,7 @@
         "bodyweight-reverse-lunge",
         "forward-lunge"
       ],
-      "harder": [
-        "barbell-bulgarian-split-squat",
-        "suspension-lunge"
-      ],
+      "harder": [],
       "alternatives": [
         "dumbbell-goblet-alternating-curtsy-lunge",
         "barbell-front-rack-step-up-knee-drive",
@@ -23022,8 +22732,8 @@
       ],
       "easier": [],
       "harder": [
-        "barbell-bench-press",
-        "barbell-floor-press"
+        "own-hand-release-push-up",
+        "push-up-plus"
       ],
       "alternatives": [
         "bodyweight-knee-push-ups",
@@ -23132,10 +22842,7 @@
         "weight"
       ],
       "easier": [],
-      "harder": [
-        "barbell-curl",
-        "barbell-drag-curl"
-      ],
+      "harder": [],
       "alternatives": [
         "alternating-hammer-curl",
         "backpack-curls",
@@ -23303,8 +23010,7 @@
       ],
       "easier": [],
       "harder": [
-        "dumbbell-lying-single-arm-rear-lateral-raise",
-        "leaning-cable-lateral-raise"
+        "prone-y-t-raises"
       ],
       "alternatives": [
         "band-external-rotation",
@@ -23359,10 +23065,7 @@
         "weight"
       ],
       "easier": [],
-      "harder": [
-        "barbell-curl",
-        "barbell-drag-curl"
-      ],
+      "harder": [],
       "alternatives": [
         "alternating-hammer-curl",
         "backpack-curls",
@@ -23423,8 +23126,7 @@
       ],
       "easier": [],
       "harder": [
-        "barbell-banded-back-squat",
-        "barbell-hack-squat"
+        "cossack-squat"
       ],
       "alternatives": [
         "belt-squat",
@@ -23499,10 +23201,7 @@
         "kettlebell-row",
         "kettlebell-single-arm-row"
       ],
-      "harder": [
-        "weighted-pull-ups",
-        "l-sit-pull-up"
-      ],
+      "harder": [],
       "alternatives": [
         "barbell-bent-over-row",
         "barbell-pullover",
@@ -23559,8 +23258,7 @@
         "weight"
       ],
       "easier": [
-        "arm-circles-front-back",
-        "band-shoulder-dislocates"
+        "arm-circles-front-back"
       ],
       "harder": [],
       "alternatives": [
@@ -23630,7 +23328,7 @@
       "easier": [],
       "harder": [
         "single-leg-hip-thrust",
-        "band-pull-through"
+        "reverse-hyperextension"
       ],
       "alternatives": [
         "dumbbell-feet-elevated-glute-bridge",
@@ -23691,8 +23389,8 @@
       ],
       "easier": [],
       "harder": [
-        "barbell-bench-press",
-        "barbell-floor-press"
+        "own-hand-release-push-up",
+        "push-up-plus"
       ],
       "alternatives": [
         "bodyweight-knee-push-ups",
@@ -23828,10 +23526,7 @@
         "kettlebell-row",
         "kettlebell-single-arm-row"
       ],
-      "harder": [
-        "weighted-pull-ups",
-        "l-sit-pull-up"
-      ],
+      "harder": [],
       "alternatives": [
         "barbell-bent-over-row",
         "barbell-pullover",
@@ -24017,8 +23712,8 @@
       ],
       "easier": [],
       "harder": [
-        "barbell-bent-over-row",
-        "barbell-pullover"
+        "kettlebell-gorilla-row",
+        "kettlebell-renegade-rows"
       ],
       "alternatives": [
         "backpack-row",
@@ -24079,7 +23774,7 @@
       "easier": [],
       "harder": [
         "pike-push-up",
-        "anti-gravity-press"
+        "two-arm-kettlebell-military-press"
       ],
       "alternatives": [
         "band-overhead-press",
@@ -24390,7 +24085,7 @@
       "easier": [],
       "harder": [
         "single-leg-hip-thrust",
-        "band-pull-through"
+        "kettlebell-swing"
       ],
       "alternatives": [
         "dumbbell-feet-elevated-glute-bridge",
@@ -24453,8 +24148,7 @@
         "good-mornings"
       ],
       "harder": [
-        "single-leg-dumbbell-romanian-deadlift",
-        "single-leg-kettlebell-romanian-deadlift-deficit"
+        "own-kettlebell-snatch"
       ],
       "alternatives": [
         "band-good-morning",
@@ -24511,12 +24205,8 @@
         "reps",
         "weight"
       ],
-      "easier": [
-        "machine-45-degree-single-leg-press"
-      ],
-      "harder": [
-        "man-maker"
-      ],
+      "easier": [],
+      "harder": [],
       "alternatives": [
         "dumbbell-thruster",
         "push-jerk",
@@ -24711,9 +24401,7 @@
         "reps",
         "weight"
       ],
-      "easier": [
-        "dumbbell-windmill"
-      ],
+      "easier": [],
       "harder": [],
       "alternatives": [
         "dumbbell-windmill"
@@ -24789,8 +24477,7 @@
         "dumbbell-deadlift"
       ],
       "harder": [
-        "single-leg-dumbbell-romanian-deadlift",
-        "single-leg-kettlebell-romanian-deadlift-deficit"
+        "single-leg-dumbbell-romanian-deadlift"
       ],
       "alternatives": [
         "band-good-morning",
@@ -24924,8 +24611,7 @@
         "crunches"
       ],
       "harder": [
-        "rkc-plank",
-        "bench-dragon-flag"
+        "rkc-plank"
       ],
       "alternatives": [
         "dead-bug-weighted",
@@ -25161,10 +24847,7 @@
         "reps"
       ],
       "easier": [],
-      "harder": [
-        "barbell-bent-over-row",
-        "barbell-pullover"
-      ],
+      "harder": [],
       "alternatives": [
         "backpack-row",
         "band-assisted-pull-up",
@@ -25222,7 +24905,7 @@
       "easier": [],
       "harder": [
         "side-plank-lateral-raise",
-        "dumbbell-lying-single-arm-rear-lateral-raise"
+        "front-raise-and-pullover"
       ],
       "alternatives": [
         "band-external-rotation",
@@ -25355,8 +25038,8 @@
         "weight"
       ],
       "easier": [
-        "band-external-rotation",
-        "band-lateral-raise"
+        "dumbbell-front-raise",
+        "dumbbell-lateral-raise"
       ],
       "harder": [],
       "alternatives": [
@@ -25571,8 +25254,8 @@
       ],
       "easier": [],
       "harder": [
-        "barbell-bench-press",
-        "barbell-floor-press"
+        "own-hand-release-push-up",
+        "push-up-plus"
       ],
       "alternatives": [
         "bodyweight-knee-push-ups",
@@ -25631,7 +25314,7 @@
       "easier": [],
       "harder": [
         "machine-plate-loaded-t-bar-row",
-        "barbell-bent-over-row"
+        "smith-machine-bent-over-row"
       ],
       "alternatives": [
         "backpack-row",
@@ -25686,8 +25369,8 @@
       ],
       "easier": [],
       "harder": [
-        "barbell-bench-press",
-        "barbell-floor-press"
+        "own-hand-release-push-up",
+        "push-up-plus"
       ],
       "alternatives": [
         "bodyweight-knee-push-ups",
@@ -25744,8 +25427,8 @@
       ],
       "easier": [],
       "harder": [
-        "band-good-morning",
-        "barbell-romanian-deadlift"
+        "single-leg-hip-thrust",
+        "smith-machine-sumo-romanian-deadlift"
       ],
       "alternatives": [
         "band-romanian-deadlift",
@@ -25918,9 +25601,7 @@
         "own-shuttle-run",
         "own-star-jump"
       ],
-      "harder": [
-        "own-double-unders"
-      ],
+      "harder": [],
       "alternatives": [
         "own-shuttle-run",
         "high-knees-running",
@@ -25976,12 +25657,9 @@
       ],
       "easier": [
         "split-squat-isometric-hold",
-        "plate-forward-lunge"
+        "bodyweight-reverse-lunge"
       ],
-      "harder": [
-        "barbell-walking-lunge",
-        "dumbbell-walking-lunges"
-      ],
+      "harder": [],
       "alternatives": [
         "barbell-forward-lunges",
         "barbell-lunge",
@@ -26036,10 +25714,7 @@
         "bodyweight-reverse-lunge",
         "forward-lunge"
       ],
-      "harder": [
-        "barbell-bulgarian-split-squat",
-        "suspension-lunge"
-      ],
+      "harder": [],
       "alternatives": [
         "barbell-front-rack-step-up-knee-drive",
         "barbell-split-squat",
@@ -26111,14 +25786,8 @@
         "reps",
         "weight"
       ],
-      "easier": [
-        "backpack-row",
-        "band-assisted-pull-up"
-      ],
-      "harder": [
-        "weighted-pull-ups",
-        "l-sit-pull-up"
-      ],
+      "easier": [],
+      "harder": [],
       "alternatives": [
         "barbell-bent-over-row",
         "chin-ups",
@@ -26187,10 +25856,7 @@
         "reps"
       ],
       "easier": [],
-      "harder": [
-        "hamstring-curl",
-        "slider-leg-curl"
-      ],
+      "harder": [],
       "alternatives": [
         "band-leg-curl",
         "dumbbell-leg-curl",
@@ -26261,7 +25927,7 @@
       "easier": [],
       "harder": [
         "side-plank-lateral-raise",
-        "dumbbell-lying-single-arm-rear-lateral-raise"
+        "front-raise-and-pullover"
       ],
       "alternatives": [
         "band-external-rotation",
@@ -26445,10 +26111,7 @@
         "reps"
       ],
       "easier": [],
-      "harder": [
-        "dumbbell-thruster",
-        "kettlebell-thruster"
-      ],
+      "harder": [],
       "alternatives": [
         "sled-push",
         "dumbbell-thruster",
@@ -26506,7 +26169,7 @@
       "easier": [],
       "harder": [
         "machine-plate-loaded-t-bar-row",
-        "barbell-bent-over-row"
+        "smith-machine-bent-over-row"
       ],
       "alternatives": [
         "backpack-row",
@@ -26670,8 +26333,8 @@
       ],
       "easier": [],
       "harder": [
-        "barbell-bench-press",
-        "barbell-floor-press"
+        "own-hand-release-push-up",
+        "push-up-plus"
       ],
       "alternatives": [
         "bodyweight-knee-push-ups",
@@ -26798,8 +26461,8 @@
       ],
       "easier": [],
       "harder": [
-        "barbell-bench-press",
-        "barbell-floor-press"
+        "own-hand-release-push-up",
+        "push-up-plus"
       ],
       "alternatives": [
         "bodyweight-knee-push-ups",
@@ -26873,8 +26536,7 @@
       ],
       "easier": [],
       "harder": [
-        "cable-single-arm-rear-delt-row",
-        "barbell-rear-delt-row"
+        "cable-single-arm-rear-delt-row"
       ],
       "alternatives": [
         "band-high-face-pull",
@@ -26931,7 +26593,7 @@
       "easier": [],
       "harder": [
         "pike-push-up",
-        "anti-gravity-press"
+        "push-up-plus"
       ],
       "alternatives": [
         "band-overhead-press",
@@ -26994,7 +26656,7 @@
       ],
       "harder": [
         "pistol-squat",
-        "single-leg-barbell-squat"
+        "dumbbell-overhead-squat"
       ],
       "alternatives": [
         "barbell-banded-back-squat",
@@ -27055,7 +26717,7 @@
       "easier": [],
       "harder": [
         "sissy-squat",
-        "barbell-banded-back-squat"
+        "reverse-hack-squat"
       ],
       "alternatives": [
         "kettlebell-goblet-squat",
@@ -27182,9 +26844,7 @@
         "reps"
       ],
       "easier": [],
-      "harder": [
-        "slider-adductor-slide"
-      ],
+      "harder": [],
       "alternatives": [
         "slider-adductor-slide"
       ],
@@ -27294,7 +26954,7 @@
       "easier": [],
       "harder": [
         "reverse-hack-squat",
-        "assisted-pistol-squat"
+        "sissy-squat"
       ],
       "alternatives": [
         "band-squat",
@@ -27353,7 +27013,7 @@
       "easier": [],
       "harder": [
         "machine-plate-loaded-t-bar-row",
-        "barbell-bent-over-row"
+        "smith-machine-bent-over-row"
       ],
       "alternatives": [
         "backpack-row",
@@ -27407,8 +27067,7 @@
       ],
       "easier": [],
       "harder": [
-        "dumbbell-lying-single-arm-rear-lateral-raise",
-        "leaning-cable-lateral-raise"
+        "prone-y-t-raises"
       ],
       "alternatives": [
         "band-external-rotation",
@@ -27529,7 +27188,7 @@
       "easier": [],
       "harder": [
         "reverse-hack-squat",
-        "assisted-pistol-squat"
+        "sissy-squat"
       ],
       "alternatives": [
         "band-squat",
@@ -27602,7 +27261,7 @@
       "easier": [],
       "harder": [
         "machine-plate-loaded-t-bar-row",
-        "barbell-bent-over-row"
+        "smith-machine-bent-over-row"
       ],
       "alternatives": [
         "backpack-row",
@@ -27657,10 +27316,7 @@
         "reps"
       ],
       "easier": [],
-      "harder": [
-        "cable-low-to-high-fly",
-        "single-arm-cable-fly"
-      ],
+      "harder": [],
       "alternatives": [
         "cable-bench-chest-fly",
         "cable-pec-fly",
@@ -27763,10 +27419,7 @@
         "hammer-strength-high-row",
         "hammer-strength-single-arm-high-row"
       ],
-      "harder": [
-        "weighted-pull-ups",
-        "l-sit-pull-up"
-      ],
+      "harder": [],
       "alternatives": [
         "barbell-bent-over-row",
         "barbell-pullover",
@@ -27821,10 +27474,7 @@
         "reps"
       ],
       "easier": [],
-      "harder": [
-        "barbell-curl",
-        "barbell-drag-curl"
-      ],
+      "harder": [],
       "alternatives": [
         "alternating-hammer-curl",
         "backpack-curls",
@@ -27891,10 +27541,7 @@
         "reps"
       ],
       "easier": [],
-      "harder": [
-        "barbell-bent-over-row",
-        "barbell-pullover"
-      ],
+      "harder": [],
       "alternatives": [
         "backpack-row",
         "band-assisted-pull-up",
@@ -27947,10 +27594,7 @@
         "reps"
       ],
       "easier": [],
-      "harder": [
-        "barbell-bent-over-row",
-        "barbell-pullover"
-      ],
+      "harder": [],
       "alternatives": [
         "backpack-row",
         "band-assisted-pull-up",
@@ -28068,10 +27712,7 @@
         "reps"
       ],
       "easier": [],
-      "harder": [
-        "barbell-skullcrusher",
-        "cable-overhead-tricep-press"
-      ],
+      "harder": [],
       "alternatives": [
         "band-tricep-kickbacks",
         "cable-bar-pushdown",
@@ -28142,7 +27783,7 @@
       "easier": [],
       "harder": [
         "machine-plate-loaded-t-bar-row",
-        "barbell-bent-over-row"
+        "smith-machine-bent-over-row"
       ],
       "alternatives": [
         "backpack-row",
@@ -28205,8 +27846,7 @@
         "weight"
       ],
       "easier": [
-        "dumbbell-thruster",
-        "push-jerk"
+        "dumbbell-thruster"
       ],
       "harder": [],
       "alternatives": [
@@ -28271,10 +27911,7 @@
         "barbell-landmine-row",
         "landmine-t-bar-rows"
       ],
-      "harder": [
-        "weighted-pull-ups",
-        "l-sit-pull-up"
-      ],
+      "harder": [],
       "alternatives": [
         "barbell-bent-over-row",
         "barbell-pullover",
@@ -28333,11 +27970,10 @@
         "reps"
       ],
       "easier": [
-        "floor-press",
-        "bodyweight-knee-push-ups"
+        "bodyweight-knee-push-ups",
+        "diamond-push-ups"
       ],
       "harder": [
-        "suspension-feet-elevated-push-up",
         "archer-push-up"
       ],
       "alternatives": [
@@ -28533,10 +28169,7 @@
         "reps"
       ],
       "easier": [],
-      "harder": [
-        "barbell-bent-over-row",
-        "barbell-pullover"
-      ],
+      "harder": [],
       "alternatives": [
         "backpack-row",
         "band-assisted-pull-up",
@@ -28698,7 +28331,7 @@
       "easier": [],
       "harder": [
         "incline-dumbbell-fly-with-twist",
-        "barbell-bench-press"
+        "own-hand-release-push-up"
       ],
       "alternatives": [
         "bodyweight-knee-push-ups",
@@ -28771,10 +28404,7 @@
         "reps"
       ],
       "easier": [],
-      "harder": [
-        "barbell-bent-over-row",
-        "barbell-pullover"
-      ],
+      "harder": [],
       "alternatives": [
         "backpack-row",
         "band-assisted-pull-up",
@@ -28846,12 +28476,8 @@
       "measure": [
         "reps"
       ],
-      "easier": [
-        "backpack-row",
-        "band-assisted-pull-up"
-      ],
+      "easier": [],
       "harder": [
-        "weighted-pull-ups",
         "l-sit-pull-up"
       ],
       "alternatives": [
@@ -28908,10 +28534,7 @@
         "reps",
         "weight"
       ],
-      "easier": [
-        "hamstring-curl",
-        "slider-leg-curl"
-      ],
+      "easier": [],
       "harder": [],
       "alternatives": [
         "band-leg-curl",
@@ -28968,8 +28591,7 @@
       ],
       "easier": [],
       "harder": [
-        "quadruped-thoracic-rotation",
-        "cable-chop"
+        "quadruped-thoracic-rotation"
       ],
       "alternatives": [
         "quadruped-thoracic-rotation",
@@ -29028,10 +28650,7 @@
         "dumbbell-single-arm-neutral-overhead-press",
         "single-arm-dumbbell-overhead-press"
       ],
-      "harder": [
-        "behind-the-neck-press",
-        "own-handstand-push-up"
-      ],
+      "harder": [],
       "alternatives": [
         "anti-gravity-press",
         "arnold-press",
@@ -29080,8 +28699,8 @@
       ],
       "easier": [],
       "harder": [
-        "barbell-bench-press",
-        "barbell-floor-press"
+        "own-hand-release-push-up",
+        "push-up-plus"
       ],
       "alternatives": [
         "bodyweight-knee-push-ups",
@@ -29133,10 +28752,7 @@
         "reps"
       ],
       "easier": [],
-      "harder": [
-        "suspension-face-pull",
-        "suspension-split-fly"
-      ],
+      "harder": [],
       "alternatives": [
         "suspension-face-pull",
         "suspension-split-fly",
@@ -29264,8 +28880,7 @@
         "reps"
       ],
       "easier": [
-        "own-burpee-no-jump",
-        "arc-trainer"
+        "own-burpee-no-jump"
       ],
       "harder": [],
       "alternatives": [
@@ -29322,8 +28937,7 @@
         "reps"
       ],
       "easier": [
-        "own-burpee-no-jump",
-        "arc-trainer"
+        "own-burpee-no-jump"
       ],
       "harder": [],
       "alternatives": [
@@ -29485,7 +29099,6 @@
       ],
       "easier": [],
       "harder": [
-        "barbell-close-grip-bench-press",
         "own-hand-release-push-up"
       ],
       "alternatives": [
@@ -29556,8 +29169,7 @@
         "time"
       ],
       "easier": [
-        "high-knees-running",
-        "long-run"
+        "high-knees-running"
       ],
       "harder": [],
       "alternatives": [
@@ -29617,8 +29229,7 @@
         "dumbbell-deadlift"
       ],
       "harder": [
-        "single-leg-dumbbell-romanian-deadlift",
-        "hang-snatch"
+        "single-leg-dumbbell-romanian-deadlift"
       ],
       "alternatives": [
         "own-kettlebell-clean",
@@ -29671,13 +29282,10 @@
         "weight"
       ],
       "easier": [
-        "backpack-row",
-        "band-assisted-pull-up"
+        "dumbbell-neutral-grip-bent-over-row",
+        "dumbbell-row-bilateral"
       ],
-      "harder": [
-        "weighted-pull-ups",
-        "l-sit-pull-up"
-      ],
+      "harder": [],
       "alternatives": [
         "barbell-bent-over-row",
         "barbell-pullover",
@@ -29742,11 +29350,10 @@
         "reps"
       ],
       "easier": [
-        "floor-press",
-        "bodyweight-knee-push-ups"
+        "bodyweight-knee-push-ups",
+        "diamond-push-ups"
       ],
       "harder": [
-        "suspension-feet-elevated-push-up",
         "archer-push-up"
       ],
       "alternatives": [
@@ -29857,8 +29464,7 @@
         "dead-bug"
       ],
       "harder": [
-        "rkc-plank",
-        "bench-dragon-flag"
+        "rkc-plank"
       ],
       "alternatives": [
         "dead-bug-weighted",
@@ -29983,10 +29589,7 @@
         "bodyweight-reverse-lunge",
         "forward-lunge"
       ],
-      "harder": [
-        "barbell-bulgarian-split-squat",
-        "suspension-lunge"
-      ],
+      "harder": [],
       "alternatives": [
         "barbell-front-rack-step-up-knee-drive",
         "barbell-split-squat",
@@ -30044,8 +29647,7 @@
         "good-mornings"
       ],
       "harder": [
-        "own-kettlebell-snatch",
-        "single-leg-dumbbell-romanian-deadlift"
+        "own-kettlebell-snatch"
       ],
       "alternatives": [
         "band-good-morning",
@@ -30119,8 +29721,7 @@
         "good-mornings"
       ],
       "harder": [
-        "single-leg-dumbbell-romanian-deadlift",
-        "single-leg-kettlebell-romanian-deadlift-deficit"
+        "own-kettlebell-snatch"
       ],
       "alternatives": [
         "band-good-morning",
@@ -30249,8 +29850,7 @@
         "good-mornings"
       ],
       "harder": [
-        "single-leg-dumbbell-romanian-deadlift",
-        "single-leg-kettlebell-romanian-deadlift-deficit"
+        "own-kettlebell-snatch"
       ],
       "alternatives": [
         "band-good-morning",
@@ -30354,7 +29954,7 @@
       "easier": [],
       "harder": [
         "high-knees-running",
-        "long-run"
+        "running-intervals"
       ],
       "alternatives": [
         "long-run",
@@ -30674,8 +30274,7 @@
         "time"
       ],
       "easier": [
-        "trail-run",
-        "elliptical"
+        "trail-run"
       ],
       "harder": [],
       "alternatives": [
@@ -30745,7 +30344,7 @@
       "easier": [],
       "harder": [
         "high-knees-running",
-        "long-run"
+        "running-intervals"
       ],
       "alternatives": [
         "long-run",
@@ -30846,13 +30445,10 @@
       "measure": [
         "time"
       ],
-      "easier": [
-        "band-overhead-press",
-        "cable-overhead-press"
-      ],
+      "easier": [],
       "harder": [
         "own-wall-walk",
-        "behind-the-neck-press"
+        "own-handstand-push-up"
       ],
       "alternatives": [
         "anti-gravity-press",
@@ -31021,7 +30617,6 @@
       ],
       "easier": [],
       "harder": [
-        "barbell-close-grip-bench-press",
         "own-hand-release-push-up"
       ],
       "alternatives": [
@@ -31080,8 +30675,7 @@
         "push-up"
       ],
       "harder": [
-        "archer-push-up",
-        "suspension-single-arm-chest-press"
+        "archer-push-up"
       ],
       "alternatives": [
         "barbell-bench-press",
@@ -31154,8 +30748,7 @@
       ],
       "easier": [],
       "harder": [
-        "barbell-banded-back-squat",
-        "barbell-hack-squat"
+        "cossack-squat"
       ],
       "alternatives": [
         "belt-squat",
@@ -31215,13 +30808,8 @@
         "reps",
         "weight"
       ],
-      "easier": [
-        "cable-seated-single-arm-row",
-        "chest-supported-dumbbell-row"
-      ],
-      "harder": [
-        "weighted-pull-ups"
-      ],
+      "easier": [],
+      "harder": [],
       "alternatives": [
         "seal-row",
         "smith-machine-bent-over-row",
@@ -31278,7 +30866,7 @@
       "easier": [],
       "harder": [
         "sissy-squat",
-        "barbell-banded-back-squat"
+        "reverse-hack-squat"
       ],
       "alternatives": [
         "kettlebell-goblet-squat",
@@ -31333,14 +30921,8 @@
       "measure": [
         "reps"
       ],
-      "easier": [
-        "band-overhead-press",
-        "cable-overhead-press"
-      ],
-      "harder": [
-        "behind-the-neck-press",
-        "own-handstand-push-up"
-      ],
+      "easier": [],
+      "harder": [],
       "alternatives": [
         "anti-gravity-press",
         "arnold-press",
@@ -31452,10 +31034,7 @@
       "measure": [
         "reps"
       ],
-      "easier": [
-        "assisted-pistol-squat",
-        "barbell-box-squats"
-      ],
+      "easier": [],
       "harder": [],
       "alternatives": [
         "dumbbell-overhead-squat",
@@ -31566,8 +31145,7 @@
       ],
       "easier": [],
       "harder": [
-        "dumbbell-lying-single-arm-rear-lateral-raise",
-        "leaning-cable-lateral-raise"
+        "prone-y-t-raises"
       ],
       "alternatives": [
         "band-external-rotation",
@@ -31695,8 +31273,8 @@
         "weight"
       ],
       "easier": [
-        "barbell-bench-press",
-        "barbell-floor-press"
+        "kettlebell-floor-press",
+        "own-hand-release-push-up"
       ],
       "harder": [],
       "alternatives": [
@@ -31916,8 +31494,7 @@
         "dead-bug"
       ],
       "harder": [
-        "rkc-plank",
-        "bench-dragon-flag"
+        "rkc-plank"
       ],
       "alternatives": [
         "dead-bug-weighted",
@@ -31990,7 +31567,7 @@
       "easier": [],
       "harder": [
         "dumbbell-lying-single-arm-rear-lateral-raise",
-        "leaning-cable-lateral-raise"
+        "prone-y-t-raises"
       ],
       "alternatives": [
         "band-external-rotation",
@@ -32094,10 +31671,7 @@
       "measure": [
         "reps"
       ],
-      "easier": [
-        "band-external-rotation",
-        "band-lateral-raise"
-      ],
+      "easier": [],
       "harder": [],
       "alternatives": [
         "dumbbell-lying-single-arm-rear-lateral-raise",
@@ -32155,8 +31729,7 @@
       ],
       "easier": [],
       "harder": [
-        "cossack-squat",
-        "barbell-banded-back-squat"
+        "cossack-squat"
       ],
       "alternatives": [
         "belt-squat",
@@ -32212,12 +31785,8 @@
       "measure": [
         "reps"
       ],
-      "easier": [
-        "backpack-row",
-        "band-assisted-pull-up"
-      ],
+      "easier": [],
       "harder": [
-        "weighted-pull-ups",
         "l-sit-pull-up"
       ],
       "alternatives": [
@@ -32292,13 +31861,9 @@
         "reps",
         "weight"
       ],
-      "easier": [
-        "band-overhead-press",
-        "cable-overhead-press"
-      ],
+      "easier": [],
       "harder": [
-        "behind-the-neck-press",
-        "man-maker"
+        "behind-the-neck-press"
       ],
       "alternatives": [
         "dumbbell-thruster",
@@ -32371,8 +31936,8 @@
       ],
       "easier": [],
       "harder": [
-        "barbell-bench-press",
-        "barbell-floor-press"
+        "own-hand-release-push-up",
+        "push-up-plus"
       ],
       "alternatives": [
         "cable-bench-press",
@@ -32449,8 +32014,7 @@
         "push-up"
       ],
       "harder": [
-        "archer-push-up",
-        "behind-the-neck-press"
+        "archer-push-up"
       ],
       "alternatives": [
         "barbell-high-incline-bench-press",
@@ -32560,12 +32124,9 @@
         "reps"
       ],
       "easier": [
-        "bodyweight-russian-twist",
-        "open-book-rotation"
+        "bodyweight-russian-twist"
       ],
-      "harder": [
-        "band-wood-chopper"
-      ],
+      "harder": [],
       "alternatives": [
         "open-book-rotation",
         "cable-chop",
@@ -32620,8 +32181,7 @@
         "dead-bug"
       ],
       "harder": [
-        "rkc-plank",
-        "bench-dragon-flag"
+        "rkc-plank"
       ],
       "alternatives": [
         "dead-bug-weighted",
@@ -32700,8 +32260,7 @@
         "push-up"
       ],
       "harder": [
-        "archer-push-up",
-        "suspension-single-arm-chest-press"
+        "archer-push-up"
       ],
       "alternatives": [
         "barbell-floor-press",
@@ -32829,8 +32388,8 @@
       ],
       "easier": [],
       "harder": [
-        "barbell-bench-press",
-        "barbell-floor-press"
+        "bodyweight-elevated-push-up",
+        "own-hand-release-push-up"
       ],
       "alternatives": [
         "bodyweight-knee-push-ups",
@@ -32980,8 +32539,7 @@
         "machine-horizontal-leg-press"
       ],
       "harder": [
-        "pistol-squat",
-        "dumbbell-overhead-squat"
+        "pistol-squat"
       ],
       "alternatives": [
         "assisted-pistol-squat",
@@ -33039,10 +32597,7 @@
         "frog-pump",
         "glute-bridge"
       ],
-      "harder": [
-        "single-leg-dumbbell-romanian-deadlift",
-        "single-leg-kettlebell-romanian-deadlift-deficit"
-      ],
+      "harder": [],
       "alternatives": [
         "band-pull-through",
         "dumbbell-figure-four-heels-elevated-hip-thrust",
@@ -33098,10 +32653,7 @@
         "reps"
       ],
       "easier": [],
-      "harder": [
-        "barbell-rear-delt-row",
-        "cable-single-arm-rear-delt-row"
-      ],
+      "harder": [],
       "alternatives": [
         "band-high-face-pull",
         "cable-bar-face-pull",
@@ -33348,8 +32900,7 @@
         "time"
       ],
       "easier": [
-        "rowing-machine-steady-state",
-        "arc-trainer"
+        "rowing-machine-steady-state"
       ],
       "harder": [],
       "alternatives": [
@@ -33476,8 +33027,7 @@
         "time"
       ],
       "easier": [
-        "rowing-machine-steady-state",
-        "arc-trainer"
+        "rowing-machine-steady-state"
       ],
       "harder": [],
       "alternatives": [
@@ -33537,8 +33087,7 @@
       ],
       "easier": [],
       "harder": [
-        "high-knees-running",
-        "long-run"
+        "high-knees-running"
       ],
       "alternatives": [
         "jump-rope",
@@ -33597,7 +33146,7 @@
       ],
       "easier": [
         "trail-run",
-        "hiking"
+        "own-shuttle-run"
       ],
       "harder": [],
       "alternatives": [
@@ -33652,12 +33201,8 @@
       "measure": [
         "reps"
       ],
-      "easier": [
-        "backpack-row",
-        "band-assisted-pull-up"
-      ],
+      "easier": [],
       "harder": [
-        "weighted-pull-ups",
         "l-sit-pull-up"
       ],
       "alternatives": [
@@ -33731,13 +33276,8 @@
         "reps",
         "weight"
       ],
-      "easier": [
-        "cable-seated-single-arm-row",
-        "chest-supported-dumbbell-row"
-      ],
-      "harder": [
-        "weighted-pull-ups"
-      ],
+      "easier": [],
+      "harder": [],
       "alternatives": [
         "barbell-bent-over-row-overhand",
         "pendlay-row",
@@ -33858,13 +33398,9 @@
         "reps",
         "weight"
       ],
-      "easier": [
-        "band-overhead-press",
-        "cable-overhead-press"
-      ],
+      "easier": [],
       "harder": [
-        "behind-the-neck-press",
-        "own-handstand-push-up"
+        "behind-the-neck-press"
       ],
       "alternatives": [
         "anti-gravity-press",
@@ -34045,8 +33581,7 @@
       ],
       "easier": [],
       "harder": [
-        "barbell-curl",
-        "barbell-drag-curl"
+        "zottman-curl"
       ],
       "alternatives": [
         "alternating-hammer-curl",
@@ -34178,10 +33713,7 @@
         "reps"
       ],
       "easier": [],
-      "harder": [
-        "hamstring-curl",
-        "slider-leg-curl"
-      ],
+      "harder": [],
       "alternatives": [
         "band-leg-curl",
         "dumbbell-leg-curl",
@@ -34506,7 +34038,7 @@
       "easier": [],
       "harder": [
         "pike-push-up",
-        "anti-gravity-press"
+        "push-up-plus"
       ],
       "alternatives": [
         "band-overhead-press",
@@ -34562,8 +34094,7 @@
       ],
       "easier": [],
       "harder": [
-        "quadruped-thoracic-rotation",
-        "cable-chop"
+        "quadruped-thoracic-rotation"
       ],
       "alternatives": [
         "bodyweight-russian-twist",
@@ -34821,7 +34352,7 @@
       "easier": [],
       "harder": [
         "incline-dumbbell-fly-with-twist",
-        "barbell-bench-press"
+        "own-hand-release-push-up"
       ],
       "alternatives": [
         "bodyweight-knee-push-ups",
@@ -34976,10 +34507,7 @@
         "weight"
       ],
       "easier": [],
-      "harder": [
-        "barbell-snatch",
-        "barbell-clean-and-press"
-      ],
+      "harder": [],
       "alternatives": [
         "barbell-muscle-snatch",
         "barbell-power-snatch",
@@ -35040,7 +34568,7 @@
       "easier": [],
       "harder": [
         "dumbbell-lying-single-arm-rear-lateral-raise",
-        "leaning-cable-lateral-raise"
+        "prone-y-t-raises"
       ],
       "alternatives": [
         "band-external-rotation",
@@ -35190,12 +34718,10 @@
         "weight"
       ],
       "easier": [
-        "landmine-press",
-        "band-overhead-press"
+        "landmine-press"
       ],
       "harder": [
-        "behind-the-neck-press",
-        "own-handstand-push-up"
+        "behind-the-neck-press"
       ],
       "alternatives": [
         "anti-gravity-press",
@@ -35249,14 +34775,8 @@
         "reps",
         "weight"
       ],
-      "easier": [
-        "backpack-row",
-        "band-assisted-pull-up"
-      ],
-      "harder": [
-        "weighted-pull-ups",
-        "l-sit-pull-up"
-      ],
+      "easier": [],
+      "harder": [],
       "alternatives": [
         "barbell-pullover",
         "chin-ups",
@@ -35332,10 +34852,7 @@
         "reps"
       ],
       "easier": [],
-      "harder": [
-        "barbell-bent-over-row",
-        "barbell-pullover"
-      ],
+      "harder": [],
       "alternatives": [
         "backpack-row",
         "band-assisted-pull-up",
@@ -35480,8 +34997,7 @@
       ],
       "easier": [],
       "harder": [
-        "dumbbell-seated-overhead-tricep-extension",
-        "suspension-kneeling-triceps-extension"
+        "dumbbell-seated-overhead-tricep-extension"
       ],
       "alternatives": [
         "reverse-grip-tricep-pushdown",
@@ -35555,10 +35071,7 @@
         "bodyweight-deadlift",
         "good-mornings"
       ],
-      "harder": [
-        "single-leg-dumbbell-romanian-deadlift",
-        "single-leg-kettlebell-romanian-deadlift-deficit"
-      ],
+      "harder": [],
       "alternatives": [
         "barbell-deadlift",
         "band-good-morning",
@@ -35730,8 +35243,8 @@
         "weight"
       ],
       "easier": [
-        "barbell-banded-back-squat",
-        "barbell-hack-squat"
+        "barbell-hack-squat",
+        "barbell-squat"
       ],
       "harder": [],
       "alternatives": [
@@ -35809,9 +35322,7 @@
         "snap-down-landing",
         "jump-squats"
       ],
-      "harder": [
-        "suspension-burpee"
-      ],
+      "harder": [],
       "alternatives": [
         "2-to-1-landing",
         "bounds",
@@ -35930,8 +35441,7 @@
       ],
       "easier": [],
       "harder": [
-        "single-leg-hip-thrust",
-        "band-pull-through"
+        "single-leg-hip-thrust"
       ],
       "alternatives": [
         "dumbbell-feet-elevated-glute-bridge",
@@ -36006,10 +35516,7 @@
         "frog-pump",
         "glute-bridge"
       ],
-      "harder": [
-        "single-leg-dumbbell-romanian-deadlift",
-        "single-leg-kettlebell-romanian-deadlift-deficit"
-      ],
+      "harder": [],
       "alternatives": [
         "band-pull-through",
         "dumbbell-figure-four-heels-elevated-hip-thrust",
@@ -36068,9 +35575,7 @@
         "snap-down-landing",
         "jump-squats"
       ],
-      "harder": [
-        "suspension-burpee"
-      ],
+      "harder": [],
       "alternatives": [
         "2-to-1-landing",
         "bounds",
@@ -36129,8 +35634,8 @@
         "weight"
       ],
       "easier": [
-        "band-good-morning",
-        "barbell-romanian-deadlift"
+        "kettlebell-swing",
+        "own-kettlebell-swing-american"
       ],
       "harder": [],
       "alternatives": [
@@ -36190,7 +35695,7 @@
       "easier": [],
       "harder": [
         "sissy-squat",
-        "barbell-banded-back-squat"
+        "reverse-hack-squat"
       ],
       "alternatives": [
         "kettlebell-goblet-squat",
@@ -36301,11 +35806,10 @@
       ],
       "easier": [
         "pause-squat",
-        "belt-squat"
+        "bodyweight-box-squat"
       ],
       "harder": [
-        "pistol-squat",
-        "single-leg-barbell-squat"
+        "pistol-squat"
       ],
       "alternatives": [
         "barbell-banded-back-squat",
@@ -36361,8 +35865,7 @@
       ],
       "easier": [],
       "harder": [
-        "band-good-morning",
-        "barbell-romanian-deadlift"
+        "single-leg-hip-thrust"
       ],
       "alternatives": [
         "band-romanian-deadlift",
@@ -36421,8 +35924,7 @@
         "machine-hack-squat"
       ],
       "harder": [
-        "pistol-squat",
-        "single-leg-barbell-squat"
+        "pistol-squat"
       ],
       "alternatives": [
         "barbell-banded-back-squat",
@@ -36554,11 +36056,9 @@
       ],
       "easier": [
         "jump-squats",
-        "box-jump"
+        "vertical-jump"
       ],
-      "harder": [
-        "suspension-burpee"
-      ],
+      "harder": [],
       "alternatives": [
         "box-jump",
         "suspension-burpee",
@@ -36742,10 +36242,7 @@
         "reps"
       ],
       "easier": [],
-      "harder": [
-        "push-jerk",
-        "split-jerk"
-      ],
+      "harder": [],
       "alternatives": [
         "machine-45-degree-single-leg-press",
         "push-jerk",
@@ -36809,9 +36306,7 @@
       "measure": [
         "reps"
       ],
-      "easier": [
-        "machine-hip-adduction"
-      ],
+      "easier": [],
       "harder": [],
       "alternatives": [
         "machine-hip-adduction"
@@ -36864,13 +36359,8 @@
       "measure": [
         "reps"
       ],
-      "easier": [
-        "band-leg-curl",
-        "cable-single-leg-laying-leg-curl"
-      ],
-      "harder": [
-        "nordic-hamstring-curl"
-      ],
+      "easier": [],
+      "harder": [],
       "alternatives": [
         "hamstring-curl",
         "stability-ball-leg-curl",
@@ -36928,8 +36418,8 @@
       ],
       "easier": [],
       "harder": [
-        "barbell-bench-press",
-        "barbell-floor-press"
+        "own-hand-release-push-up",
+        "push-up-plus"
       ],
       "alternatives": [
         "bodyweight-knee-push-ups",
@@ -37007,9 +36497,7 @@
         "chest-supported-t-bar-row",
         "hammer-strength-iso-lateral-row"
       ],
-      "harder": [
-        "weighted-pull-ups"
-      ],
+      "harder": [],
       "alternatives": [
         "barbell-bent-over-row-overhand",
         "pendlay-row",
@@ -37087,10 +36575,7 @@
         "bodyweight-reverse-lunge",
         "forward-lunge"
       ],
-      "harder": [
-        "barbell-bulgarian-split-squat",
-        "suspension-lunge"
-      ],
+      "harder": [],
       "alternatives": [
         "barbell-front-rack-step-up-knee-drive",
         "barbell-split-squat",
@@ -37214,7 +36699,6 @@
       ],
       "easier": [],
       "harder": [
-        "barbell-close-grip-bench-press",
         "own-hand-release-push-up"
       ],
       "alternatives": [
@@ -37289,8 +36773,8 @@
       ],
       "easier": [],
       "harder": [
-        "barbell-bench-press",
-        "barbell-floor-press"
+        "own-hand-release-push-up",
+        "push-up-plus"
       ],
       "alternatives": [
         "bodyweight-knee-push-ups",
@@ -37366,7 +36850,7 @@
       "easier": [],
       "harder": [
         "sissy-squat",
-        "barbell-banded-back-squat"
+        "reverse-hack-squat"
       ],
       "alternatives": [
         "kettlebell-goblet-squat",
@@ -37424,8 +36908,8 @@
       ],
       "easier": [],
       "harder": [
-        "barbell-bench-press",
-        "barbell-floor-press"
+        "own-hand-release-push-up",
+        "push-up-plus"
       ],
       "alternatives": [
         "bodyweight-knee-push-ups",
@@ -37627,10 +37111,7 @@
         "smith-machine-overhead-press",
         "smith-machine-seated-overhead-press"
       ],
-      "harder": [
-        "behind-the-neck-press",
-        "own-handstand-push-up"
-      ],
+      "harder": [],
       "alternatives": [
         "anti-gravity-press",
         "arnold-press",
@@ -37688,7 +37169,7 @@
       "easier": [],
       "harder": [
         "sissy-squat",
-        "barbell-banded-back-squat"
+        "reverse-hack-squat"
       ],
       "alternatives": [
         "kettlebell-goblet-squat",
@@ -37816,10 +37297,7 @@
         "frog-pump",
         "glute-bridge"
       ],
-      "harder": [
-        "single-leg-dumbbell-romanian-deadlift",
-        "single-leg-kettlebell-romanian-deadlift-deficit"
-      ],
+      "harder": [],
       "alternatives": [
         "band-pull-through",
         "dumbbell-figure-four-heels-elevated-hip-thrust",
@@ -38013,10 +37491,7 @@
         "reps",
         "weight"
       ],
-      "easier": [
-        "dumbbell-single-arm-upright-row",
-        "dumbbell-upright-row"
-      ],
+      "easier": [],
       "harder": [
         "barbell-upright-row"
       ],
@@ -38161,8 +37636,7 @@
       ],
       "easier": [],
       "harder": [
-        "barbell-curl",
-        "barbell-drag-curl"
+        "zottman-curl"
       ],
       "alternatives": [
         "alternating-hammer-curl",
@@ -38215,8 +37689,7 @@
         "time"
       ],
       "easier": [
-        "half-kneeling-hip-flexor-rock",
-        "suspension-half-kneeling-hip-flexor-stretch"
+        "half-kneeling-hip-flexor-rock"
       ],
       "harder": [],
       "alternatives": [
@@ -38276,13 +37749,9 @@
         "reps",
         "weight"
       ],
-      "easier": [
-        "band-overhead-press",
-        "cable-overhead-press"
-      ],
+      "easier": [],
       "harder": [
-        "behind-the-neck-press",
-        "man-maker"
+        "behind-the-neck-press"
       ],
       "alternatives": [
         "dumbbell-thruster",
@@ -38410,8 +37879,8 @@
         "reps"
       ],
       "easier": [
-        "arc-trainer",
-        "cycling-cooldown"
+        "own-shuttle-run",
+        "jumping-jack"
       ],
       "harder": [],
       "alternatives": [
@@ -38468,10 +37937,7 @@
         "reps"
       ],
       "easier": [],
-      "harder": [
-        "barbell-banded-back-squat",
-        "barbell-hack-squat"
-      ],
+      "harder": [],
       "alternatives": [
         "belt-squat",
         "kettlebell-goblet-squat",
@@ -38531,8 +37997,7 @@
         "push-up"
       ],
       "harder": [
-        "archer-push-up",
-        "suspension-single-arm-chest-press"
+        "archer-push-up"
       ],
       "alternatives": [
         "barbell-bench-press",
@@ -38604,13 +38069,8 @@
       "measure": [
         "reps"
       ],
-      "easier": [
-        "band-leg-curl",
-        "cable-single-leg-laying-leg-curl"
-      ],
-      "harder": [
-        "nordic-hamstring-curl"
-      ],
+      "easier": [],
+      "harder": [],
       "alternatives": [
         "hamstring-curl",
         "slider-leg-curl",
@@ -38668,7 +38128,7 @@
       ],
       "easier": [
         "elliptical",
-        "incline-treadmill-walk"
+        "trail-run"
       ],
       "harder": [],
       "alternatives": [
@@ -38816,9 +38276,7 @@
         "bodyweight-russian-twist",
         "cable-wood-chopper"
       ],
-      "harder": [
-        "band-wood-chopper"
-      ],
+      "harder": [],
       "alternatives": [
         "suspension-resisted-rotation",
         "dumbbell-russian-twist",
@@ -39282,8 +38740,8 @@
       ],
       "easier": [],
       "harder": [
-        "stair-climber",
-        "running-intervals"
+        "running-intervals",
+        "cycling-intervals"
       ],
       "alternatives": [
         "elliptical",
@@ -39337,11 +38795,10 @@
       ],
       "easier": [
         "pause-squat",
-        "belt-squat"
+        "bodyweight-box-squat"
       ],
       "harder": [
-        "pistol-squat",
-        "single-leg-barbell-squat"
+        "pistol-squat"
       ],
       "alternatives": [
         "barbell-banded-back-squat",
@@ -39522,10 +38979,7 @@
         "reps"
       ],
       "easier": [],
-      "harder": [
-        "barbell-bent-over-row",
-        "barbell-pullover"
-      ],
+      "harder": [],
       "alternatives": [
         "backpack-row",
         "band-assisted-pull-up",
@@ -39580,14 +39034,8 @@
         "reps",
         "weight"
       ],
-      "easier": [
-        "backpack-row",
-        "band-assisted-pull-up"
-      ],
-      "harder": [
-        "weighted-pull-ups",
-        "l-sit-pull-up"
-      ],
+      "easier": [],
+      "harder": [],
       "alternatives": [
         "barbell-bent-over-row",
         "chin-ups",
@@ -39862,11 +39310,10 @@
       ],
       "easier": [
         "bodyweight-squat",
-        "band-squat"
+        "pause-squat"
       ],
       "harder": [
-        "pistol-squat",
-        "dumbbell-overhead-squat"
+        "pistol-squat"
       ],
       "alternatives": [
         "assisted-pistol-squat",
@@ -39928,8 +39375,7 @@
         "forward-lunge"
       ],
       "harder": [
-        "suspension-lunge",
-        "barbell-bulgarian-split-squat"
+        "suspension-lunge"
       ],
       "alternatives": [
         "barbell-front-rack-step-up-knee-drive",
@@ -40049,10 +39495,7 @@
         "bodyweight-deadlift",
         "good-mornings"
       ],
-      "harder": [
-        "single-leg-dumbbell-romanian-deadlift",
-        "single-leg-kettlebell-romanian-deadlift-deficit"
-      ],
+      "harder": [],
       "alternatives": [
         "band-good-morning",
         "barbell-romanian-deadlift",
@@ -40109,11 +39552,10 @@
       ],
       "easier": [
         "bodyweight-squat",
-        "band-squat"
+        "pause-squat"
       ],
       "harder": [
-        "pistol-squat",
-        "dumbbell-overhead-squat"
+        "pistol-squat"
       ],
       "alternatives": [
         "assisted-pistol-squat",
@@ -40407,10 +39849,7 @@
       "measure": [
         "reps"
       ],
-      "easier": [
-        "cable-high-to-low-fly",
-        "cable-bench-chest-fly"
-      ],
+      "easier": [],
       "harder": [],
       "alternatives": [
         "cable-low-to-high-fly",
@@ -40645,8 +40084,7 @@
         "forward-lunge"
       ],
       "harder": [
-        "suspension-lunge",
-        "barbell-bulgarian-split-squat"
+        "suspension-lunge"
       ],
       "alternatives": [
         "barbell-front-rack-step-up-knee-drive",
@@ -40703,13 +40141,9 @@
         "reps"
       ],
       "easier": [
-        "suspension-y-raise",
-        "own-band-pull-apart"
+        "suspension-y-raise"
       ],
-      "harder": [
-        "barbell-upright-row",
-        "weighted-pull-ups"
-      ],
+      "harder": [],
       "alternatives": [
         "suspension-split-fly",
         "own-band-pull-apart",
@@ -40766,7 +40200,7 @@
       ],
       "easier": [
         "own-hand-release-push-up",
-        "dumbbell-close-grip-push-up"
+        "suspension-chest-press"
       ],
       "harder": [],
       "alternatives": [
@@ -40893,13 +40327,8 @@
       "measure": [
         "reps"
       ],
-      "easier": [
-        "band-leg-curl",
-        "cable-single-leg-laying-leg-curl"
-      ],
-      "harder": [
-        "nordic-hamstring-curl"
-      ],
+      "easier": [],
+      "harder": [],
       "alternatives": [
         "hamstring-curl",
         "slider-leg-curl",
@@ -41083,10 +40512,7 @@
         "bodyweight-deadlift",
         "good-mornings"
       ],
-      "harder": [
-        "single-leg-dumbbell-romanian-deadlift",
-        "single-leg-kettlebell-romanian-deadlift-deficit"
-      ],
+      "harder": [],
       "alternatives": [
         "band-good-morning",
         "barbell-romanian-deadlift",
@@ -41143,7 +40569,7 @@
       "easier": [],
       "harder": [
         "pike-push-up",
-        "anti-gravity-press"
+        "push-up-plus"
       ],
       "alternatives": [
         "band-overhead-press",
@@ -41253,13 +40679,8 @@
       "measure": [
         "reps"
       ],
-      "easier": [
-        "cable-seated-single-arm-row",
-        "chest-supported-dumbbell-row"
-      ],
-      "harder": [
-        "weighted-pull-ups"
-      ],
+      "easier": [],
+      "harder": [],
       "alternatives": [
         "barbell-bent-over-row-overhand",
         "pendlay-row",
@@ -41315,8 +40736,7 @@
         "reps"
       ],
       "easier": [
-        "pike-push-up",
-        "anti-gravity-press"
+        "pike-push-up"
       ],
       "harder": [],
       "alternatives": [
@@ -41489,10 +40909,7 @@
       "measure": [
         "reps"
       ],
-      "easier": [
-        "reverse-grip-tricep-pushdown",
-        "single-arm-overhead-cable-extension"
-      ],
+      "easier": [],
       "harder": [],
       "alternatives": [
         "reverse-grip-tricep-pushdown",
@@ -41727,13 +41144,8 @@
       "measure": [
         "reps"
       ],
-      "easier": [
-        "cable-seated-single-arm-row",
-        "chest-supported-dumbbell-row"
-      ],
-      "harder": [
-        "weighted-pull-ups"
-      ],
+      "easier": [],
+      "harder": [],
       "alternatives": [
         "barbell-bent-over-row-overhand",
         "pendlay-row",
@@ -41788,12 +41200,9 @@
         "reps"
       ],
       "easier": [
-        "bodyweight-russian-twist",
-        "cable-wood-chopper"
+        "bodyweight-russian-twist"
       ],
-      "harder": [
-        "band-wood-chopper"
-      ],
+      "harder": [],
       "alternatives": [
         "standing-cable-chop",
         "cable-chop",
@@ -41903,14 +41312,8 @@
       "measure": [
         "reps"
       ],
-      "easier": [
-        "backpack-row",
-        "band-assisted-pull-up"
-      ],
-      "harder": [
-        "weighted-pull-ups",
-        "l-sit-pull-up"
-      ],
+      "easier": [],
+      "harder": [],
       "alternatives": [
         "barbell-bent-over-row",
         "barbell-pullover",
@@ -41981,12 +41384,9 @@
         "reps"
       ],
       "easier": [
-        "dumbbell-single-arm-upright-row",
-        "dumbbell-upright-row"
+        "suspension-y-raise"
       ],
-      "harder": [
-        "barbell-upright-row"
-      ],
+      "harder": [],
       "alternatives": [
         "ez-bar-upright-row",
         "dumbbell-single-arm-upright-row",
@@ -42102,10 +41502,7 @@
       "measure": [
         "reps"
       ],
-      "easier": [
-        "alternating-hammer-curl",
-        "backpack-curls"
-      ],
+      "easier": [],
       "harder": [],
       "alternatives": [
         "barbell-curl",
@@ -42222,14 +41619,8 @@
       "measure": [
         "reps"
       ],
-      "easier": [
-        "backpack-row",
-        "band-assisted-pull-up"
-      ],
-      "harder": [
-        "weighted-pull-ups",
-        "l-sit-pull-up"
-      ],
+      "easier": [],
+      "harder": [],
       "alternatives": [
         "barbell-bent-over-row",
         "barbell-pullover",
@@ -42346,13 +41737,9 @@
         "reps"
       ],
       "easier": [
-        "suspension-y-raise",
-        "own-band-pull-apart"
+        "suspension-y-raise"
       ],
-      "harder": [
-        "barbell-upright-row",
-        "weighted-pull-ups"
-      ],
+      "harder": [],
       "alternatives": [
         "suspension-face-pull",
         "own-band-pull-apart",
@@ -42413,8 +41800,7 @@
         "forward-lunge"
       ],
       "harder": [
-        "suspension-lunge",
-        "barbell-bulgarian-split-squat"
+        "suspension-lunge"
       ],
       "alternatives": [
         "barbell-front-rack-step-up-knee-drive",
@@ -42470,8 +41856,8 @@
       ],
       "easier": [],
       "harder": [
-        "barbell-banded-back-squat",
-        "barbell-hack-squat"
+        "suspension-assisted-single-leg-squat",
+        "cossack-squat"
       ],
       "alternatives": [
         "belt-squat",
@@ -42531,10 +41917,7 @@
         "reps"
       ],
       "easier": [],
-      "harder": [
-        "barbell-banded-back-squat",
-        "barbell-hack-squat"
-      ],
+      "harder": [],
       "alternatives": [
         "belt-squat",
         "kettlebell-goblet-squat",
@@ -42592,10 +41975,7 @@
       "measure": [
         "reps"
       ],
-      "easier": [
-        "reverse-grip-tricep-pushdown",
-        "single-arm-overhead-cable-extension"
-      ],
+      "easier": [],
       "harder": [],
       "alternatives": [
         "reverse-grip-tricep-pushdown",
@@ -42651,12 +42031,9 @@
         "reps"
       ],
       "easier": [
-        "dumbbell-single-arm-upright-row",
-        "dumbbell-upright-row"
+        "suspension-y-raise"
       ],
-      "harder": [
-        "barbell-upright-row"
-      ],
+      "harder": [],
       "alternatives": [
         "ez-bar-upright-row",
         "dumbbell-single-arm-upright-row",
@@ -42711,12 +42088,9 @@
         "reps"
       ],
       "easier": [
-        "dumbbell-single-arm-upright-row",
-        "dumbbell-upright-row"
+        "suspension-y-raise"
       ],
-      "harder": [
-        "barbell-upright-row"
-      ],
+      "harder": [],
       "alternatives": [
         "ez-bar-upright-row",
         "dumbbell-single-arm-upright-row",
@@ -42772,8 +42146,8 @@
       ],
       "easier": [],
       "harder": [
-        "barbell-rear-delt-row",
-        "cable-single-arm-rear-delt-row"
+        "suspension-face-pull",
+        "suspension-shoulder-scarecrow"
       ],
       "alternatives": [
         "band-high-face-pull",
@@ -42834,8 +42208,7 @@
       ],
       "easier": [],
       "harder": [
-        "dumbbell-seated-overhead-tricep-extension",
-        "barbell-skullcrusher"
+        "dumbbell-seated-overhead-tricep-extension"
       ],
       "alternatives": [
         "band-tricep-kickbacks",
@@ -43134,10 +42507,7 @@
         "reps"
       ],
       "easier": [],
-      "harder": [
-        "barbell-bent-over-row",
-        "barbell-pullover"
-      ],
+      "harder": [],
       "alternatives": [
         "backpack-row",
         "band-assisted-pull-up",
@@ -43239,10 +42609,7 @@
         "time"
       ],
       "easier": [],
-      "harder": [
-        "barbell-curl",
-        "barbell-drag-curl"
-      ],
+      "harder": [],
       "alternatives": [
         "alternating-hammer-curl",
         "backpack-curls",
@@ -43297,10 +42664,7 @@
         "reps"
       ],
       "easier": [],
-      "harder": [
-        "hamstring-curl",
-        "slider-leg-curl"
-      ],
+      "harder": [],
       "alternatives": [
         "band-leg-curl",
         "cable-single-leg-laying-leg-curl",
@@ -43359,7 +42723,7 @@
       "easier": [],
       "harder": [
         "running-intervals",
-        "tempo-run"
+        "high-knees-running"
       ],
       "alternatives": [
         "hiking",
@@ -43682,9 +43046,7 @@
         "vertical-jump",
         "jump-squats"
       ],
-      "harder": [
-        "suspension-burpee"
-      ],
+      "harder": [],
       "alternatives": [
         "box-jump",
         "vertical-jump",
@@ -43760,10 +43122,7 @@
         "kettlebell-push-press",
         "single-arm-kettlebell-military-press-to-side"
       ],
-      "harder": [
-        "behind-the-neck-press",
-        "own-handstand-push-up"
-      ],
+      "harder": [],
       "alternatives": [
         "anti-gravity-press",
         "arnold-press",
@@ -43831,14 +43190,8 @@
         "reps",
         "weight"
       ],
-      "easier": [
-        "backpack-row",
-        "band-assisted-pull-up"
-      ],
-      "harder": [
-        "weighted-pull-ups",
-        "l-sit-pull-up"
-      ],
+      "easier": [],
+      "harder": [],
       "alternatives": [
         "barbell-pullover",
         "chin-ups",
@@ -43896,8 +43249,7 @@
         "dead-bug"
       ],
       "harder": [
-        "rkc-plank",
-        "bench-dragon-flag"
+        "rkc-plank"
       ],
       "alternatives": [
         "dead-bug-weighted",
@@ -44148,12 +43500,9 @@
       ],
       "easier": [
         "split-squat-isometric-hold",
-        "plate-forward-lunge"
+        "bodyweight-reverse-lunge"
       ],
-      "harder": [
-        "barbell-walking-lunge",
-        "dumbbell-walking-lunges"
-      ],
+      "harder": [],
       "alternatives": [
         "barbell-forward-lunges",
         "barbell-lunge",
@@ -44214,12 +43563,10 @@
         "reps"
       ],
       "easier": [
-        "bodyweight-squat",
-        "band-squat"
+        "bodyweight-squat"
       ],
       "harder": [
-        "pistol-squat",
-        "dumbbell-overhead-squat"
+        "pistol-squat"
       ],
       "alternatives": [
         "barbell-thruster",
@@ -44271,8 +43618,7 @@
       ],
       "easier": [],
       "harder": [
-        "barbell-banded-back-squat",
-        "barbell-hack-squat"
+        "cossack-squat"
       ],
       "alternatives": [
         "belt-squat",
@@ -44334,8 +43680,7 @@
         "dead-bug"
       ],
       "harder": [
-        "rkc-plank",
-        "bench-dragon-flag"
+        "rkc-plank"
       ],
       "alternatives": [
         "dead-bug-weighted",
@@ -44393,8 +43738,8 @@
         "reps"
       ],
       "easier": [
-        "barbell-bent-over-row",
-        "barbell-pullover"
+        "chin-ups",
+        "neutral-grip-pull-up"
       ],
       "harder": [],
       "alternatives": [
@@ -44472,8 +43817,7 @@
         "push-up"
       ],
       "harder": [
-        "archer-push-up",
-        "suspension-single-arm-chest-press"
+        "archer-push-up"
       ],
       "alternatives": [
         "barbell-floor-press",
@@ -44622,10 +43966,7 @@
         "reps"
       ],
       "easier": [],
-      "harder": [
-        "barbell-bent-over-row",
-        "barbell-pullover"
-      ],
+      "harder": [],
       "alternatives": [
         "backpack-row",
         "band-assisted-pull-up",
@@ -44698,12 +44039,8 @@
       "measure": [
         "reps"
       ],
-      "easier": [
-        "backpack-row",
-        "band-assisted-pull-up"
-      ],
+      "easier": [],
       "harder": [
-        "weighted-pull-ups",
         "l-sit-pull-up"
       ],
       "alternatives": [
@@ -44779,10 +44116,7 @@
         "reps"
       ],
       "easier": [],
-      "harder": [
-        "barbell-bent-over-row-overhand",
-        "pendlay-row"
-      ],
+      "harder": [],
       "alternatives": [
         "chest-supported-dumbbell-row",
         "chest-supported-t-bar-row",
@@ -44840,8 +44174,8 @@
       ],
       "easier": [],
       "harder": [
-        "barbell-bench-press",
-        "barbell-floor-press"
+        "own-hand-release-push-up",
+        "push-up-plus"
       ],
       "alternatives": [
         "bodyweight-knee-push-ups",
@@ -44915,8 +44249,8 @@
       ],
       "easier": [],
       "harder": [
-        "barbell-bench-press",
-        "barbell-floor-press"
+        "own-hand-release-push-up",
+        "push-up-plus"
       ],
       "alternatives": [
         "cable-bench-press",
@@ -45117,14 +44451,8 @@
         "reps",
         "weight"
       ],
-      "easier": [
-        "backpack-row",
-        "band-assisted-pull-up"
-      ],
-      "harder": [
-        "weighted-pull-ups",
-        "l-sit-pull-up"
-      ],
+      "easier": [],
+      "harder": [],
       "alternatives": [
         "barbell-pullover",
         "chin-ups",
@@ -45188,10 +44516,7 @@
         "dumbbell-single-arm-neutral-overhead-press",
         "single-arm-dumbbell-overhead-press"
       ],
-      "harder": [
-        "behind-the-neck-press",
-        "own-handstand-push-up"
-      ],
+      "harder": [],
       "alternatives": [
         "anti-gravity-press",
         "arnold-press",
@@ -45251,11 +44576,10 @@
       ],
       "easier": [
         "bodyweight-squat",
-        "band-squat"
+        "pause-squat"
       ],
       "harder": [
-        "pistol-squat",
-        "dumbbell-overhead-squat"
+        "pistol-squat"
       ],
       "alternatives": [
         "assisted-pistol-squat",

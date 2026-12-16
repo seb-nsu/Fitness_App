@@ -12,7 +12,7 @@ Rechner plant, Handy spielt ab.
 | `CLAUDE.md` | Regeln für Claude-Code-Sitzungen in diesem Projekt |
 | `docs/Konzept-v3.md` | Maßgebliches Konzept (Architektur, Paket, Generator, Sicherheit, Roadmap) |
 | `docs/Entscheidungen.md` | Getroffene Entscheidungen mit Begründung und verworfenen Alternativen |
-| `docs/Datenformate.md` | Entwurf der Datenformate (Übung, Ort, Paket, Ergebnis) |
+| `docs/Datenformate.md` | Datenformate (Übung, Orte und Vorlieben, Paket, Ergebnis, Datenordner) |
 | `docs/Ergaenzungsliste.md` | Übungen, die in den Quellen fehlen und selbst gepflegt werden |
 | `docs/Phase-0-Prompt.md` | Startprompt für die erste Claude-Code-Sitzung |
 | `docs/abnahme-phase-0.md` | Abnahme des Players auf dem iPhone (zum Ankreuzen) |
@@ -59,10 +59,11 @@ pnpm make-link -- --base https://seb-nsu.github.io/<repo>/
 3. **Datenordner am PC:** einen leeren Ordner anlegen, z. B. `E:\Claude\Fitcore-Daten`. Nicht im Code-Repo, nicht im OneDrive-Eingang.
 4. `pnpm studio` starten, `http://localhost:5180` in **Edge** öffnen.
 5. Datenordner wählen → „Als FITCORE-Datenordner einrichten“. Eingangsordner wählen: `OneDrive\FITCORE-Eingang`.
-6. Edge fragt beim ersten Mal, ob der Zugriff dauerhaft gelten soll: „Bei jedem Besuch zulassen“ wählen, sonst kommt nach jedem Neustart der Knopf „Zugriff erlauben“.
+6. Unter „Orte“ einmal „Orte aus Vorlage anlegen“ und die Gewichte eintragen (Kurzhanteln zuhause und Arbeit, Kettlebell Arbeit). Speichern nicht vergessen.
+7. Edge fragt beim ersten Mal, ob der Zugriff dauerhaft gelten soll: „Bei jedem Besuch zulassen“ wählen, sonst kommt nach jedem Neustart der Knopf „Zugriff erlauben“.
 
 Beim Start liest das Studio den Eingang automatisch ein. Übernommene Dateien landen in `FITCORE-Eingang\erledigt`, ungültige in `FITCORE-Eingang\fehlerhaft`. Damit Ergebnisse einem Workout-Namen zugeordnet werden, die Paketdatei (z. B. `examples/paket-arbeit.json`) einmal über „Paketdatei hinzufügen“ übernehmen; ab Phase 5 legt das Studio Pakete selbst dort ab.
 
 ## Stand
 
-Phase 0 (Player) abgeschlossen und auf GitHub Pages. Phase 1 (Studio-Gerüst, Datenordner, Ergebnis-Import aus OneDrive) gebaut.
+Phase 0 (Player) abgeschlossen und auf GitHub Pages. Phase 1 (Studio-Gerüst, Datenordner, Ergebnis-Import aus OneDrive) gebaut. Phase 2 (Übungskatalog, 710 Übungen, Reiter „Übungen“) gemergt. Phase 3 (Orte, Equipment, Gewichte, Vorlieben, Reiter „Orte“) gebaut.

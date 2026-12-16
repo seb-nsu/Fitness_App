@@ -251,8 +251,10 @@ export function linkRelations(list: Exercise[]): Exercise[] {
   return list.map((e) => {
     const rank = DIFF_RANK[e.difficulty];
     const sameKit = (c: Exercise) => (sameEquipment(e, c) || c.equipment[0] === "bodyweight" ? 0.3 : 0);
-    const easier = byScore(e, list.filter((c) => DIFF_RANK[c.difficulty] === rank - 1), sameKit).slice(0, 2);
-    const harder = byScore(e, list.filter((c) => DIFF_RANK[c.difficulty] === rank + 1), sameKit).slice(0, 2);
+    // Progressions use the same kit (or none): an easier push-up is not a barbell bench press.
+    const kit = (c: Exercise) => c.equipment.every((q) => q === "bodyweight" || e.equipment.includes(q));
+    const easier = byScore(e, list.filter((c) => DIFF_RANK[c.difficulty] === rank - 1 && kit(c)), sameKit).slice(0, 2);
+    const harder = byScore(e, list.filter((c) => DIFF_RANK[c.difficulty] === rank + 1 && kit(c)), sameKit).slice(0, 2);
     const alternatives = byScore(e, list, (c) => (sameEquipment(e, c) ? 0 : 0.4) + (c.difficulty === e.difficulty ? 0.2 : 0)).slice(0, 3);
     return { ...e, easier, harder, alternatives };
   });

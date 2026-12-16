@@ -101,3 +101,24 @@ button.chip { padding: 2px 8px; margin: 0 6px 4px 0; font-size: 0.85rem; border-
 [hidden] { display: none !important; }
 button.chip { white-space: normal; text-align: left; }
 .detail dd { min-width: 0; overflow-wrap: anywhere; }
+.actions { display: flex; gap: 8px; }
+.field { display: flex; flex-direction: column; gap: 4px; margin-bottom: 8px; }
+.field label { color: var(--muted); font-size: 0.85rem; }
+input[type="text"] {
+  font: inherit;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 6px 10px;
+}
+input[aria-invalid="true"] { border-color: var(--bad); }
+input.weights { width: 160px; }
+h3 { font-size: 1rem; margin: 16px 0 8px; }
+.options { display: flex; flex-wrap: wrap; gap: 6px 16px; }
+table.equipment td { padding: 5px 8px; vertical-align: middle; }
+table.equipment tr.off { color: var(--muted); }
+.pref { display: flex; align-items: center; gap: 12px; margin: 8px 0; }
+.loc { display: block; }
+.loc.ok { color: var(--ok); }
+.loc.no { color: var(--muted); }
