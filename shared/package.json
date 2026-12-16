@@ -2,7 +2,7 @@
   "name": "@fitcore/shared",
   "private": true,
   "type": "module",
-  "exports": { ".": "./src/index.ts", "./exercise": "./src/exercise.ts", "./profile": "./src/profile.ts", "./settings": "./src/settings.ts", "./generator": "./src/generator.ts" },
+  "exports": { ".": "./src/index.ts", "./exercise": "./src/exercise.ts", "./profile": "./src/profile.ts", "./settings": "./src/settings.ts", "./generator": "./src/generator.ts", "./stats": "./src/stats.ts" },
   "scripts": {
     "test": "vitest run",
     "typecheck": "tsc -p tsconfig.json"
