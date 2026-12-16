@@ -15,7 +15,7 @@ import type { Folder } from "./folder.ts";
 
 export type FileLoad<T> = { state: "missing" } | { state: "ok"; data: T } | { state: "invalid"; reason: string };
 
-async function load<T>(folder: Folder, name: string, max: number, parse: (v: unknown) => { success: true; data: T } | { success: false; error: { issues: { path: PropertyKey[]; message: string }[] } }): Promise<FileLoad<T>> {
+export async function loadJson<T>(folder: Folder, name: string, max: number, parse: (v: unknown) => { success: true; data: T } | { success: false; error: { issues: { path: PropertyKey[]; message: string }[] } }): Promise<FileLoad<T>> {
   if (!(await folder.hasFile(name))) return { state: "missing" };
   let json: unknown;
   try {
@@ -32,7 +32,7 @@ async function load<T>(folder: Folder, name: string, max: number, parse: (v: unk
 const write = (folder: Folder, name: string, data: unknown) => folder.writeText(name, `${JSON.stringify(data, null, 2)}\n`);
 
 export function loadLocations(folder: Folder): Promise<FileLoad<LocationsFile>> {
-  return load(folder, LOCATIONS_FILE, MAX_LOCATIONS_FILE_BYTES, (v) => locationsFileSchema.safeParse(v));
+  return loadJson(folder, LOCATIONS_FILE, MAX_LOCATIONS_FILE_BYTES, (v) => locationsFileSchema.safeParse(v));
 }
 
 export async function saveLocations(folder: Folder, file: LocationsFile): Promise<void> {
@@ -40,7 +40,7 @@ export async function saveLocations(folder: Folder, file: LocationsFile): Promis
 }
 
 export function loadPreferences(folder: Folder): Promise<FileLoad<PreferencesFile>> {
-  return load(folder, PREFERENCES_FILE, MAX_PREFERENCES_FILE_BYTES, (v) => preferencesFileSchema.safeParse(v));
+  return loadJson(folder, PREFERENCES_FILE, MAX_PREFERENCES_FILE_BYTES, (v) => preferencesFileSchema.safeParse(v));
 }
 
 /** Sets one exercise's entry; "normal" and not mastered removes it, so the file only holds deviations. */

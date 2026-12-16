@@ -143,6 +143,8 @@ Eigener Ordner, getrennt vom öffentlichen Code-Repo (Entscheidung 18). Schemata
   historie/<jahr>/<id>.json   HistoryEntry, ein Training pro Datei
   orte.json                   Orte mit Equipment, Gewichten, Bedingungen (seit Phase 3)
   vorlieben.json              Vorliebe und „beherrscht“ je Übung (seit Phase 3)
+  einstellungen.json          Generator, Design, Player-Adresse (seit Phase 4)
+  pakete/details/<paketId>.json  Was der Generator zum Paket wusste (seit Phase 4)
 ```
 
 ```ts
@@ -156,3 +158,45 @@ type HistoryEntry = {
 ```
 
 Grenzen beim Lesen: Ergebnis 256 KB, Paket 512 KB, Historien-Datei 512 KB.
+
+## Einstellungen (Datenordner, seit Phase 4)
+
+Schema in `shared/src/settings.ts`, bearbeitet im Studio unter „Einstellungen“. Fehlt die Datei, gelten die Vorschläge aus dem Konzept (`defaultSettings()`).
+
+```ts
+// einstellungen.json
+type SettingsFile = {
+  v: 1;
+  generator: {
+    packageSize: number;                 // 6–12, Standard 8
+    mix: Record<Kind, number>;           // Anteile je Art, Standard metcon 3, strength 2, bodyweight 2, hybrid 0, easy 1
+    targetMix: Record<Kind, number>;     // Prozent über historyDays, Standard 40 Kraft / 35 Metcon / 15 Bodyweight / 10 Locker
+    balanceWithHistory: boolean;         // Paket Richtung Ziel-Mix verschieben
+    maxShift: number;                    // höchstens so viele Plätze (Standard 2)
+    historyDays: number;                 // Standard 14
+    windows: [number, number][];         // Zeitfenster in Minuten, Standard [30,45], [45,60]
+    formats: ("amrap" | "emom" | "fortime")[];
+    safety: {
+      maxJumpExercises: number;          // je Workout im Hauptteil, Standard 2
+      maxLoadedHinges: number;           // Standard 2
+      maxOverhead: number;               // Standard 2
+      maxHingeRepsAfterHeavy: number;    // Standard 10
+      heavyDayRecoveryDays: number;      // Standard 2
+      advancedOnlyIfMastered: boolean;   // Standard true
+      complaintDays: number;             // Standard 7
+    };
+  };
+  design: { theme: "dark" | "light"; accent: "orange" | "red" | "green" | "blue" };   // nur Studio
+  playerUrl: string;                     // https, Standard https://seb-nsu.github.io/Fitness_App/
+};
+
+// pakete/details/<paketId>.json – nur im Datenordner, nie im Paket
+type PackageDetails = {
+  v: 1; packageId: string; seed: string; locationId: string; window: [number, number];
+  workouts: { id: string; kind: Kind; load: 1 | 2 | 3; patterns: Pattern[];
+              items: { block: number; item: number; id: ExerciseId; alt: ExerciseId[] }[];
+              reasons: string[] }[];      // Begründung, kann Beschwerden nennen
+};
+```
+
+Die Details-Datei verbindet Ergebnisse über `packageId` + `workoutId` mit Übungs-IDs und Bewegungsmustern. Daraus liest der Generator die Historie (Muster, Beintage). Ältere Pakete ohne Details zählen nur mit ihrer Art.
