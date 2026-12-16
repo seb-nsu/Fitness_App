@@ -123,7 +123,7 @@ type Result = {
   packageId: string; workoutId: string;
   started: string; finished: string;  // ISO
   score?: { rounds?: number; reps?: number; timeSec?: number; text?: string };
-  items: { block: number; item: number; swappedTo?: number; kg?: number; reps?: number[]; note?: string }[];
+  items: { block: number; item: number; swappedTo?: number; kg?: number; reps?: number[]; note?: string }[];  // seit Phase 5: kg = benutzte Last, reps = Wdh. je Satz (Kraftblöcke)
   rpe?: number;               // 1–10
   complaint?: { area: string; note?: string };  // wird nur in die Historie übernommen
   note?: string;

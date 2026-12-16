@@ -155,3 +155,4 @@ button.swatch[aria-pressed="true"] { border-color: var(--text); }
 .saved .ok { color: var(--ok); }
 .saved textarea { width: 100%; font: 0.8rem Consolas, monospace; color: var(--text); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 8px; overflow-wrap: anywhere; }
 .grid-form > select, .grid-form > input[type="text"] { justify-self: start; }
+.qr canvas { width: 280px; height: 280px; image-rendering: pixelated; border-radius: 8px; }

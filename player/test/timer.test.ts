@@ -1,11 +1,14 @@
 import { describe, expect, it } from "vitest";
 import {
   LEAD_IN_MS,
+  clockCuesBetween,
+  clockView,
   cueTimeline,
   cuesBetween,
   formatClock,
   pauseTimer,
   resumeTimer,
+  startClock,
   startTimer,
   stopTimer,
   timerView,
@@ -98,5 +101,29 @@ describe("formatClock", () => {
     expect(formatClock(65_400)).toBe("1:05");
     expect(formatClock(65_400, true)).toBe("1:06");
     expect(formatClock(20 * min)).toBe("20:00");
+  });
+});
+
+describe("Countdown (Satzpause, Zeit-Übung)", () => {
+  it("Pause startet sofort und endet mit „Weiter“", () => {
+    const c = startClock("rest:1", "Pause", "rest", 90_000, 1_000_000);
+    expect(clockView(c, 1_000_000).phase).toBe("running");
+    expect(clockView(c, 1_000_000 + 30_000).displayMs).toBe(60_000);
+    expect(clockView(c, 1_000_000 + 95_000)).toEqual({ phase: "done", displayMs: 0, progress: 1 });
+    const end = clockCuesBetween(c, 1_000_000 + 89_500, 1_000_000 + 90_100);
+    expect(end.map((x) => x.kind)).toEqual(["end"]);
+    expect(end[0]).toMatchObject({ say: "Weiter" });
+  });
+
+  it("Zeit-Übung hat 3 s Vorlauf mit „Los“", () => {
+    const c = startClock("2.0", "Plank", "work", 45_000, 0);
+    expect(clockView(c, 1_000)).toMatchObject({ phase: "lead-in", displayMs: 2_000 });
+    expect(clockCuesBetween(c, 2_900, 3_100).map((x) => x.kind)).toEqual(["go"]);
+    expect(clockView(c, 3_000 + 45_000).phase).toBe("done");
+  });
+
+  it("spielt nach dem Schlafen keine alten Töne nach", () => {
+    const c = startClock("rest:1", "Pause", "rest", 60_000, 0);
+    expect(clockCuesBetween(c, 10_000, 70_000)).toEqual([]);
   });
 });

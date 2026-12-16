@@ -1,10 +1,15 @@
 import { useEffect, useRef, useState } from "react";
 import { resultSchema, type Block, type Package, type PackageWorkout, type Result } from "@fitcore/shared";
 import { ItemRows } from "./Items.tsx";
-import { addResult, type Session, type Settings } from "./storage.ts";
+import { addResult, DEFAULT_REST_SEC, type Session, type Settings } from "./storage.ts";
+import { completeSet, itemKey, resultItems, setsDone, shownItem, undoSet } from "./sets.ts";
 import { beep, keepScreenOn, onWakeLockStatus, speak, unlockAudio, type WakeLockStatus } from "./device.ts";
 import { blockSummary, kindLabel, timedFormat } from "./format.ts";
 import {
+  clockCuesBetween,
+  clockView,
+  startClock,
+  type Clock,
   cuesBetween,
   elapsedMs,
   formatClock,
@@ -57,7 +62,8 @@ export function SessionView(props: {
     const cfg = timerConfig(w.b[Number(bi)]!);
     return cfg && timerView(cfg, t, Date.now()).phase !== "done";
   });
-  const now = useNow(running);
+  const clockRunning = !!session.clock && clockView(session.clock, Date.now()).phase !== "done";
+  const now = useNow(running || clockRunning);
 
   // Keep the screen on for the whole session (rest between sets included).
   useEffect(() => {
@@ -90,6 +96,28 @@ export function SessionView(props: {
     }
   }, [now, session.timers, w.b, settings.sound, settings.speech]);
 
+  const lastClockCheck = useRef<number | null>(null);
+  useEffect(() => {
+    const c = session.clock;
+    const prev = lastClockCheck.current;
+    lastClockCheck.current = now;
+    if (!c || prev === null) return;
+    for (const cue of clockCuesBetween(c, prev, now)) {
+      if (settings.sound) beep(cue.kind === "say" ? "tick" : cue.kind);
+      if (settings.speech && "say" in cue) speak(cue.say);
+      if (cue.kind !== "tick") {
+        setFlash(cue.kind);
+        setTimeout(() => setFlash(null), 600);
+      }
+    }
+  }, [now, session.clock, settings.sound, settings.speech]);
+
+  const setClock = (clock: Clock | null) => props.onChange({ ...session, clock });
+  const startWork = (key: string, label: string, seconds: number) => {
+    unlockAudio();
+    setClock(startClock(key, label, "work", seconds * 1000, Date.now()));
+  };
+
   const setTimer = (bi: number, t: TimerState) => props.onChange({ ...session, timers: { ...session.timers, [bi]: t } });
 
   const onSwap = (key: string, alt: number | null) => {
@@ -111,6 +139,7 @@ export function SessionView(props: {
         </h1>
         <span className={`wake ${wake === "aktiv" ? "on" : "off"}`}>{wake === "aktiv" ? "☀︎ Bildschirm bleibt an" : `☾ Wach halten: ${wake}`}</span>
       </div>
+      {session.clock && <ClockPanel clock={session.clock} now={now} onChange={setClock} />}
       {w.b.map((b, bi) => {
         const cfg = timerConfig(b);
         return (
@@ -128,7 +157,19 @@ export function SessionView(props: {
                 onRounds={(r) => props.onChange({ ...session, rounds: r })}
               />
             )}
-            <ItemRows block={bi} items={b.x} swaps={session.swaps} onSwap={onSwap} />
+            {b.fmt === "sets" && (
+              <SetTracker
+                block={b}
+                blockIndex={bi}
+                session={session}
+                onDone={(entries) => {
+                  unlockAudio();
+                  props.onChange(completeSet(session, bi, b, entries, settings.restSec ?? DEFAULT_REST_SEC, Date.now()));
+                }}
+                onUndo={() => props.onChange(undoSet(session, bi, b))}
+              />
+            )}
+            <ItemRows block={bi} items={b.x} swaps={session.swaps} onSwap={onSwap} onTimed={cfg ? undefined : startWork} activeClock={session.clock?.key} />
           </section>
         );
       })}
@@ -239,6 +280,114 @@ function TimerPanel(props: {
   );
 }
 
+function ClockPanel(props: { clock: Clock; now: number; onChange: (c: Clock | null) => void }) {
+  const { clock } = props;
+  const v = clockView(clock, props.now);
+  return (
+    <div className={`timer clock phase-${v.phase === "done" ? "done" : v.phase}`}>
+      <div className="timer-label">
+        {clock.label}
+        {v.phase === "lead-in" && " – gleich"}
+        {v.phase === "done" && (clock.kind === "rest" ? " – weiter geht's" : " – fertig")}
+      </div>
+      <div className="timer-big">{formatClock(v.displayMs, true)}</div>
+      <div className="progress">
+        <div style={{ width: `${v.progress * 100}%` }} />
+      </div>
+      <div className="timer-actions">
+        {clock.kind === "rest" && v.phase !== "done" && (
+          <button className="secondary" onClick={() => props.onChange({ ...clock, durationMs: clock.durationMs + 15_000 })}>
+            +15 s
+          </button>
+        )}
+        <button className={v.phase === "done" ? "primary" : "secondary"} onClick={() => props.onChange(null)}>
+          {v.phase === "done" ? "OK" : clock.kind === "rest" ? "Pause überspringen" : "Stopp"}
+        </button>
+      </div>
+    </div>
+  );
+}
+
+const numberOrUndefined = (s: string): number | undefined => {
+  const t = s.trim().replace(",", ".");
+  if (!t) return undefined;
+  const n = Number(t);
+  return Number.isFinite(n) && n >= 0 && n <= 1000 ? n : undefined;
+};
+
+function SetTracker(props: {
+  block: Block;
+  blockIndex: number;
+  session: Session;
+  onDone: (entries: { item: number; reps?: number; kg?: number }[]) => void;
+  onUndo: () => void;
+}) {
+  const { block, blockIndex: bi, session } = props;
+  const total = block.rounds ?? 1;
+  const done = setsDone(session, bi);
+  // Inputs start with the plan (or the last logged load); key includes the swap so a new choice resets them.
+  const shown = block.x.map((_, i) => shownItem(block, bi, i, session.swaps));
+  const swapKey = block.x.map((_, i) => session.swaps[itemKey(bi, i)] ?? "-").join(",");
+  const [kg, setKg] = useState<Record<number, string>>({});
+  const [reps, setReps] = useState<Record<number, string>>({});
+  useEffect(() => {
+    setKg({});
+    setReps({});
+  }, [swapKey]);
+  const kgValue = (i: number) => kg[i] ?? String(session.log?.[itemKey(bi, i)]?.kg ?? shown[i]!.kg ?? "").replace(".", ",");
+  const repsValue = (i: number) => reps[i] ?? (shown[i]!.r !== undefined ? String(shown[i]!.r) : "");
+
+  return (
+    <div className="sets">
+      <div className="sets-head">{done >= total ? `Alle ${total} Sätze erledigt ✓` : `Satz ${done + 1} von ${total}`}</div>
+      {shown.map((x, i) => {
+        const log = session.log?.[itemKey(bi, i)];
+        return (
+          <div key={i} className="set-row">
+            <div className="set-name">{x.n}</div>
+            <div className="set-inputs">
+              {x.r !== undefined && (
+                <label>
+                  <input inputMode="decimal" value={kgValue(i)} onChange={(e) => setKg({ ...kg, [i]: e.target.value })} aria-label={`${x.n} kg`} /> kg
+                </label>
+              )}
+              {x.r !== undefined && (
+                <label>
+                  <input inputMode="numeric" value={repsValue(i)} onChange={(e) => setReps({ ...reps, [i]: e.target.value })} aria-label={`${x.n} Wdh`} /> Wdh
+                </label>
+              )}
+              {x.r === undefined && x.s !== undefined && <span className="muted">{x.s} s</span>}
+            </div>
+            {log?.reps?.length ? <div className="muted small">erledigt: {log.reps.join(" · ")}</div> : null}
+          </div>
+        );
+      })}
+      <div className="timer-actions">
+        <button
+          className="primary big-tap"
+          disabled={done >= total}
+          onClick={() =>
+            props.onDone(
+              shown.map((x, i) => ({
+                item: i,
+                reps: x.r !== undefined ? numberOrUndefined(repsValue(i)) : undefined,
+                kg: numberOrUndefined(kgValue(i)),
+              })),
+            )
+          }
+        >
+          Satz {Math.min(done + 1, total)} fertig
+        </button>
+        {done > 0 && (
+          <button className="secondary" onClick={props.onUndo}>
+            Rückgängig
+          </button>
+        )}
+      </div>
+    </div>
+  );
+}
+
 function mainTimed(w: PackageWorkout, session: Session) {
   for (let bi = 0; bi < w.b.length; bi++) {
     const b = w.b[bi]!;
@@ -265,6 +414,16 @@ function ResultForm(props: { pkg: Package; workout: PackageWorkout; session: Ses
   const [complaintNote, setComplaintNote] = useState("");
   const [note, setNote] = useState("");
   const [error, setError] = useState<string | null>(null);
+  // Loads in timed blocks (sets are logged during the session): planned value, editable.
+  const loaded = w.b.flatMap((b, bi) =>
+    b.fmt === "sets" || b.t === "warmup" || b.t === "cooldown"
+      ? []
+      : b.x.flatMap((_, ii) => {
+          const x = shownItem(b, bi, ii, session.swaps);
+          return x.kg !== undefined ? [{ key: itemKey(bi, ii), name: x.n, kg: x.kg }] : [];
+        }),
+  );
+  const [kgText, setKgText] = useState<Record<string, string>>(() => Object.fromEntries(loaded.map((l) => [l.key, String(l.kg).replace(".", ",")])));
 
   const parseTime = (s: string): number | undefined => {
     const m = /^(\d{1,3}):([0-5]\d)$/.exec(s.trim());
@@ -288,10 +447,15 @@ function ResultForm(props: { pkg: Package; workout: PackageWorkout; session: Ses
       started: session.started,
       finished: new Date().toISOString(),
       score: hasScore ? score : undefined,
-      items: Object.entries(session.swaps).map(([key, alt]) => {
-        const [block, item] = key.split(".").map(Number);
-        return { block: block!, item: item!, swappedTo: alt };
-      }),
+      items: resultItems(
+        session,
+        Object.fromEntries(
+          loaded.flatMap((l) => {
+            const n = numberOrUndefined(kgText[l.key] ?? "");
+            return n !== undefined && n !== l.kg ? [[l.key, n]] : [];
+          }),
+        ),
+      ),
       rpe,
       complaint: complaintArea.trim() ? { area: complaintArea.trim(), note: complaintNote.trim() || undefined } : undefined,
       note: note.trim() || undefined,
@@ -333,6 +497,19 @@ function ResultForm(props: { pkg: Package; workout: PackageWorkout; session: Ses
             Zeit (m:ss, leer wenn Zeitlimit erreicht)
             <input inputMode="numeric" value={timeText} onChange={(e) => setTimeText(e.target.value)} placeholder="12:34" />
           </label>
+        )}
+        {loaded.length > 0 && (
+          <fieldset className="kg-list">
+            <legend>Gewichte (nur ändern, wenn anders als geplant)</legend>
+            {loaded.map((l) => (
+              <label key={l.key} className="kg-row">
+                <span>{l.name}</span>
+                <span>
+                  <input inputMode="decimal" value={kgText[l.key] ?? ""} onChange={(e) => setKgText({ ...kgText, [l.key]: e.target.value })} /> kg
+                </span>
+              </label>
+            ))}
+          </fieldset>
         )}
         <label>
           Ergebnis als Text (optional)

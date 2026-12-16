@@ -124,3 +124,46 @@ export function formatClock(ms: number, roundUp = false): string {
   const sec = totalSec % 60;
   return `${min}:${String(sec).padStart(2, "0")}`;
 }
+
+// ---------- Countdown for rest between sets and for timed exercises ----------
+
+/** One countdown at a time: rest after a set or a timed exercise (e.g. 45 s plank). */
+export type Clock = {
+  /** "rest:<block>" or "<block>.<item>" */
+  key: string;
+  label: string;
+  /** Time of "Los" (a timed exercise gets a short lead-in, so this can lie in the future). */
+  startedAt: number;
+  durationMs: number;
+  kind: "rest" | "work";
+};
+
+export const CLOCK_LEAD_IN_MS = 3_000;
+
+export function startClock(key: string, label: string, kind: Clock["kind"], durationMs: number, now: number): Clock {
+  return { key, label, kind, durationMs, startedAt: kind === "work" ? now + CLOCK_LEAD_IN_MS : now };
+}
+
+export function clockView(c: Clock, now: number): { phase: "lead-in" | "running" | "done"; displayMs: number; progress: number } {
+  const t = now - c.startedAt;
+  if (t < 0) return { phase: "lead-in", displayMs: -t, progress: 0 };
+  if (t >= c.durationMs) return { phase: "done", displayMs: 0, progress: 1 };
+  return { phase: "running", displayMs: c.durationMs - t, progress: t / c.durationMs };
+}
+
+export function clockCues(c: Clock): Cue[] {
+  const d = c.durationMs;
+  const cues: Cue[] = [];
+  if (c.kind === "work") cues.push({ kind: "tick", at: -2000 }, { kind: "tick", at: -1000 }, { kind: "go", at: 0, say: "Los" });
+  for (const s of [3000, 2000, 1000]) if (d - s > 0) cues.push({ kind: "tick", at: d - s });
+  cues.push({ kind: "end", at: d, say: c.kind === "rest" ? "Weiter" : "Fertig" });
+  return cues;
+}
+
+/** Cues of a clock between two checks; nothing after a long gap (app was asleep). */
+export function clockCuesBetween(c: Clock, fromNow: number, toNow: number): Cue[] {
+  if (toNow <= fromNow || toNow - fromNow > MAX_CUE_GAP_MS) return [];
+  const from = fromNow - c.startedAt;
+  const to = toNow - c.startedAt;
+  return clockCues(c).filter((cue) => cue.at > from && cue.at <= to);
+}

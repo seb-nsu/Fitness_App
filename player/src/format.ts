@@ -50,9 +50,9 @@ export function prescription(item: Item | Alternative): string {
 
 export function blockSummary(block: Block): string {
   const parts = [blockLabel[block.t]];
-  if (block.fmt) parts.push(formatLabel[block.fmt]);
+  if (block.fmt && block.fmt !== "sets") parts.push(formatLabel[block.fmt]);
   if (block.cap) parts.push(`${block.cap} Min.`);
-  if (block.rounds) parts.push(`${block.rounds} Runden`);
+  if (block.rounds) parts.push(block.fmt === "sets" ? `${block.rounds} Sätze` : `${block.rounds} Runden`);
   return parts.join(" · ");
 }
 

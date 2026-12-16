@@ -2,7 +2,15 @@ import { useState } from "react";
 import type { PackageWorkout } from "@fitcore/shared";
 import { prescription } from "./format.ts";
 
-export function ItemRows(props: { block: number; items: PackageWorkout["b"][number]["x"]; swaps: Record<string, number>; onSwap?: (key: string, alt: number | null) => void }) {
+export function ItemRows(props: {
+  block: number;
+  items: PackageWorkout["b"][number]["x"];
+  swaps: Record<string, number>;
+  onSwap?: (key: string, alt: number | null) => void;
+  /** Timed exercises outside AMRAP/EMOM/For Time get a countdown button. */
+  onTimed?: (key: string, label: string, seconds: number) => void;
+  activeClock?: string | undefined;
+}) {
   return (
     <ul className="items">
       {props.items.map((item, i) => {
@@ -16,6 +24,11 @@ export function ItemRows(props: { block: number; items: PackageWorkout["b"][numb
               <span className="item-rx">{prescription(shown)}</span>
             </div>
             {chosen !== undefined && <div className="muted small">statt {item.n}</div>}
+            {props.onTimed && shown.s !== undefined && (
+              <button className={`chip timed ${props.activeClock === key ? "on" : ""}`} onClick={() => props.onTimed!(key, shown.n, shown.s!)}>
+                ▶ {shown.s} s
+              </button>
+            )}
             {item.cue && chosen === undefined && <div className="cue">{item.cue}</div>}
             {item.alt && props.onSwap && (
               <div className="alts">
