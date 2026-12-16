@@ -1,0 +1,34 @@
+{
+  "v": 1,
+  "equipment": [
+    "Bodyweight",
+    "Dumbbell",
+    "Kettlebell",
+    "Band",
+    "Slider",
+    "Chair",
+    "Wall",
+    "Towel"
+  ],
+  "include": [],
+  "exclude": {
+    "backstroke-swim": "Schwimmen, kein Becken",
+    "breaststroke-swim": "Schwimmen, kein Becken",
+    "butterfly-swim": "Schwimmen, kein Becken",
+    "freestyle-swim": "Schwimmen, kein Becken",
+    "swim-kick-drill": "Schwimmen, kein Becken",
+    "swim-pull-drill": "Schwimmen, kein Becken",
+    "swim-sprint-intervals": "Schwimmen, kein Becken",
+    "knee-to-wall-ankle-dorsiflexion-test": "Messtest, keine Trainingsübung",
+    "timed-side-hop-test": "Messtest, keine Trainingsübung",
+    "plyometric-push-up-test": "Messtest, keine Trainingsübung",
+    "band-internal-rotation-endurance-test": "Messtest, keine Trainingsübung",
+    "seated-hip-rotation-range-test": "Messtest, keine Trainingsübung",
+    "supine-overhead-shoulder-flexion-test": "Messtest, keine Trainingsübung",
+    "knee-flexion-extension-range-of-motion": "Reha-Übung",
+    "wide-push-ups": "Doppelt zu wide-push-up",
+    "open-book-rotations": "Doppelt zu open-book-rotation",
+    "turkish-get-up": "Doppelt zu kettlebell-turkish-get-up",
+    "eccentric-nordic-assisted": "Braucht eine zweite Person"
+  }
+}

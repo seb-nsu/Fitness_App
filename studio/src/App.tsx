@@ -23,6 +23,7 @@ import {
   saveHandle,
   type FolderRole,
 } from "./handles.ts";
+import { ExerciseBrowser } from "./ExerciseBrowser.tsx";
 import { formatDateTime, formatScore, kindLabel, swapCount, trainingMinutes } from "./format.ts";
 
 interface FolderSlot {
@@ -68,6 +69,7 @@ function Studio() {
   const [report, setReport] = useState<ImportReport | null>(null);
   const [history, setHistory] = useState<HistoryLoad | null>(null);
   const [packageCount, setPackageCount] = useState(0);
+  const [view, setView] = useState<"training" | "exercises">("training");
 
   const ready = data.granted && dataState === "ready";
   const canImport = ready && inbox.granted;
@@ -241,6 +243,19 @@ function Studio() {
         <p className="muted">Rechner plant, Handy spielt ab.</p>
       </header>
 
+      <nav className="tabs">
+        <button aria-current={view === "training" ? "page" : undefined} onClick={() => setView("training")}>
+          Training
+        </button>
+        <button aria-current={view === "exercises" ? "page" : undefined} onClick={() => setView("exercises")}>
+          Übungen
+        </button>
+      </nav>
+
+      {view === "exercises" && <ExerciseBrowser />}
+
+      <div className="stack" hidden={view !== "training"}>
+
       {error && (
         <p className="banner error" role="alert">
           {error}
@@ -331,6 +346,7 @@ function Studio() {
       )}
 
       {ready && history && <HistoryTable history={history} />}
+      </div>
     </div>
   );
 }

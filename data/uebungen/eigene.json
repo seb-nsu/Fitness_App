@@ -1,0 +1,841 @@
+{
+  "v": 1,
+  "exercises": [
+    {
+      "id": "own-row-erg",
+      "nameDe": "Rudern (Rudergerät)",
+      "nameEn": "Row (Rowing Machine)",
+      "aliases": [
+        "Rowing",
+        "Row Erg",
+        "Concept2 Row",
+        "Rudergerät"
+      ],
+      "patterns": [
+        "Cardio",
+        "Pull"
+      ],
+      "equipment": [
+        "rower"
+      ],
+      "difficulty": "beginner",
+      "unilateral": false,
+      "primaryMuscles": [
+        "Back",
+        "Quadriceps",
+        "Glutes"
+      ],
+      "secondaryMuscles": [
+        "Hamstrings",
+        "Biceps",
+        "Core",
+        "Shoulders"
+      ],
+      "met": 7,
+      "load": "medium",
+      "noise": "medium",
+      "space": "large",
+      "floor": false,
+      "measure": [
+        "distance",
+        "calories",
+        "time"
+      ],
+      "cueDe": "Beine – Hüfte – Arme, zurück in umgekehrter Reihenfolge",
+      "descriptionDe": "Rudern am Rudergerät als Ausdauer- oder Metcon-Baustein. Vorgaben in Metern, Kalorien oder Zeit.",
+      "fedb": "Rowing_Stationary"
+    },
+    {
+      "id": "own-row-erg-intervals",
+      "nameDe": "Ruder-Intervalle",
+      "nameEn": "Row Intervals",
+      "aliases": [
+        "Rowing Intervals"
+      ],
+      "patterns": [
+        "Cardio",
+        "Pull"
+      ],
+      "equipment": [
+        "rower"
+      ],
+      "difficulty": "intermediate",
+      "unilateral": false,
+      "primaryMuscles": [
+        "Back",
+        "Quadriceps",
+        "Glutes"
+      ],
+      "secondaryMuscles": [
+        "Hamstrings",
+        "Biceps",
+        "Core"
+      ],
+      "met": 8.5,
+      "load": "high",
+      "noise": "medium",
+      "space": "large",
+      "floor": false,
+      "measure": [
+        "distance",
+        "calories",
+        "time"
+      ],
+      "cueDe": "Arbeitsphasen hart, Pausen locker weiterrudern",
+      "descriptionDe": "Wechsel aus harten Ruderstrecken (z. B. 250 m oder 30 s) und lockeren Pausen."
+    },
+    {
+      "id": "own-treadmill-run",
+      "nameDe": "Laufen (Laufband)",
+      "nameEn": "Treadmill Run",
+      "patterns": [
+        "Cardio"
+      ],
+      "equipment": [
+        "treadmill"
+      ],
+      "difficulty": "beginner",
+      "unilateral": false,
+      "primaryMuscles": [
+        "Quadriceps",
+        "Calves"
+      ],
+      "secondaryMuscles": [
+        "Hamstrings",
+        "Glutes"
+      ],
+      "met": 8.3,
+      "load": "medium",
+      "impact": true,
+      "noise": "medium",
+      "space": "large",
+      "floor": false,
+      "measure": [
+        "time",
+        "distance"
+      ],
+      "cueDe": "Aufrecht, kurze Schritte, ruhig atmen",
+      "descriptionDe": "Gleichmäßiges Laufen oder Intervalle auf dem Laufband.",
+      "fedb": "Running_Treadmill"
+    },
+    {
+      "id": "own-treadmill-incline-walk",
+      "nameDe": "Steigungsgehen (Laufband)",
+      "nameEn": "Treadmill Incline Walk",
+      "patterns": [
+        "Cardio"
+      ],
+      "equipment": [
+        "treadmill"
+      ],
+      "difficulty": "beginner",
+      "unilateral": false,
+      "primaryMuscles": [
+        "Glutes",
+        "Calves"
+      ],
+      "secondaryMuscles": [
+        "Hamstrings",
+        "Quadriceps"
+      ],
+      "met": 6,
+      "load": "low",
+      "impact": false,
+      "noise": "low",
+      "space": "large",
+      "floor": false,
+      "measure": [
+        "time",
+        "distance"
+      ],
+      "cueDe": "Nicht am Geländer festhalten",
+      "descriptionDe": "Zügiges Gehen mit 8–15 % Steigung, gelenkschonend.",
+      "fedb": "Walking_Treadmill"
+    },
+    {
+      "id": "own-double-unders",
+      "nameDe": "Double Unders",
+      "nameEn": "Double Unders",
+      "aliases": [
+        "Doppelsprünge",
+        "DU"
+      ],
+      "patterns": [
+        "Cardio",
+        "Plyometric"
+      ],
+      "equipment": [
+        "jump-rope"
+      ],
+      "difficulty": "advanced",
+      "unilateral": false,
+      "primaryMuscles": [
+        "Calves"
+      ],
+      "secondaryMuscles": [
+        "Shoulders",
+        "Forearms",
+        "Core"
+      ],
+      "met": 12,
+      "load": "high",
+      "measure": [
+        "reps",
+        "time"
+      ],
+      "secondsPerRep": 0.6,
+      "cueDe": "Etwas höher springen, Seil aus den Handgelenken drehen",
+      "descriptionDe": "Seilspringen, bei dem das Seil pro Sprung zweimal unter den Füßen durchläuft."
+    },
+    {
+      "id": "own-kettlebell-swing-american",
+      "nameDe": "Kettlebell Swing amerikanisch",
+      "nameEn": "American Kettlebell Swing",
+      "aliases": [
+        "American Swing",
+        "KB Swing über Kopf"
+      ],
+      "patterns": [
+        "Hinge"
+      ],
+      "equipment": [
+        "kettlebell"
+      ],
+      "implements": 1,
+      "difficulty": "intermediate",
+      "unilateral": false,
+      "primaryMuscles": [
+        "Glutes",
+        "Hamstrings"
+      ],
+      "secondaryMuscles": [
+        "Shoulders",
+        "Core",
+        "Lower Back"
+      ],
+      "met": 9.8,
+      "secondsPerRep": 2.5,
+      "cueDe": "Hüfte schnappt, Glocke bis über den Kopf, kein Hohlkreuz",
+      "descriptionDe": "Swing bis über den Kopf, Arme oben gestreckt. Nur bei freier Schulterbeweglichkeit."
+    },
+    {
+      "id": "own-kettlebell-single-arm-swing",
+      "nameDe": "Einarmiger Kettlebell Swing",
+      "nameEn": "Single-Arm Kettlebell Swing",
+      "aliases": [
+        "One-Arm Kettlebell Swing"
+      ],
+      "patterns": [
+        "Hinge",
+        "Rotation"
+      ],
+      "equipment": [
+        "kettlebell"
+      ],
+      "implements": 1,
+      "difficulty": "intermediate",
+      "unilateral": true,
+      "primaryMuscles": [
+        "Glutes",
+        "Hamstrings"
+      ],
+      "secondaryMuscles": [
+        "Core",
+        "Forearms",
+        "Shoulders"
+      ],
+      "met": 9.8,
+      "secondsPerRep": 2.5,
+      "cueDe": "Schultern gerade halten, Rumpf nicht mitdrehen",
+      "descriptionDe": "Russischer Swing mit einer Hand. Macht eine leichte Kettlebell anspruchsvoller.",
+      "fedb": "One-Arm_Kettlebell_Swings"
+    },
+    {
+      "id": "own-kettlebell-clean",
+      "nameDe": "Einarmiger Kettlebell Clean",
+      "nameEn": "Single-Arm Kettlebell Clean",
+      "patterns": [
+        "Hinge",
+        "Pull"
+      ],
+      "equipment": [
+        "kettlebell"
+      ],
+      "implements": 1,
+      "difficulty": "intermediate",
+      "unilateral": true,
+      "primaryMuscles": [
+        "Glutes",
+        "Hamstrings"
+      ],
+      "secondaryMuscles": [
+        "Back",
+        "Forearms",
+        "Shoulders",
+        "Core"
+      ],
+      "met": 9,
+      "secondsPerRep": 2.5,
+      "cueDe": "Glocke eng am Körper führen, weich in die Rack-Position",
+      "descriptionDe": "Die Kettlebell aus dem Schwung in die Rack-Position an der Schulter bringen.",
+      "fedb": "One-Arm_Kettlebell_Clean"
+    },
+    {
+      "id": "own-kettlebell-snatch",
+      "nameDe": "Kettlebell Snatch",
+      "nameEn": "Kettlebell Snatch",
+      "aliases": [
+        "Kettlebell Reißen"
+      ],
+      "patterns": [
+        "Hinge",
+        "Pull",
+        "Push"
+      ],
+      "equipment": [
+        "kettlebell"
+      ],
+      "implements": 1,
+      "difficulty": "advanced",
+      "unilateral": true,
+      "primaryMuscles": [
+        "Glutes",
+        "Hamstrings",
+        "Shoulders"
+      ],
+      "secondaryMuscles": [
+        "Back",
+        "Core",
+        "Forearms"
+      ],
+      "met": 10,
+      "secondsPerRep": 3,
+      "cueDe": "Hand oben durchstoßen, Glocke nicht auf den Unterarm schlagen lassen",
+      "descriptionDe": "Die Kettlebell in einer Bewegung vom Schwung bis über Kopf bringen."
+    },
+    {
+      "id": "own-dumbbell-hang-clean",
+      "nameDe": "Kurzhantel Hang Clean",
+      "nameEn": "Dumbbell Hang Clean",
+      "patterns": [
+        "Hinge",
+        "Pull"
+      ],
+      "equipment": [
+        "dumbbell"
+      ],
+      "implements": 2,
+      "difficulty": "intermediate",
+      "unilateral": false,
+      "primaryMuscles": [
+        "Glutes",
+        "Hamstrings",
+        "Trapezius"
+      ],
+      "secondaryMuscles": [
+        "Quadriceps",
+        "Shoulders",
+        "Forearms"
+      ],
+      "met": 8,
+      "secondsPerRep": 2.5,
+      "cueDe": "Aus der Hüfte springen, Ellbogen schnell nach vorn",
+      "descriptionDe": "Hanteln aus dem Hang über den Knien explosiv auf die Schultern umsetzen."
+    },
+    {
+      "id": "own-dumbbell-renegade-row",
+      "nameDe": "Renegade Row mit Kurzhanteln",
+      "nameEn": "Dumbbell Renegade Row",
+      "patterns": [
+        "Pull",
+        "Core"
+      ],
+      "equipment": [
+        "dumbbell"
+      ],
+      "implements": 2,
+      "difficulty": "intermediate",
+      "unilateral": true,
+      "primaryMuscles": [
+        "Back"
+      ],
+      "secondaryMuscles": [
+        "Core",
+        "Biceps",
+        "Shoulders"
+      ],
+      "met": 6,
+      "cueDe": "Füße breit, Hüfte bleibt parallel zum Boden",
+      "descriptionDe": "Im hohen Stütz auf zwei Kurzhanteln abwechselnd rudern.",
+      "fedb": "Alternating_Renegade_Row"
+    },
+    {
+      "id": "own-slider-reverse-lunge",
+      "nameDe": "Ausfallschritt rückwärts mit Gleitpad",
+      "nameEn": "Slider Reverse Lunge",
+      "patterns": [
+        "Lunge"
+      ],
+      "equipment": [
+        "slider"
+      ],
+      "difficulty": "beginner",
+      "unilateral": true,
+      "primaryMuscles": [
+        "Quadriceps",
+        "Glutes"
+      ],
+      "secondaryMuscles": [
+        "Hamstrings",
+        "Adductors"
+      ],
+      "met": 4,
+      "noise": "low",
+      "space": "small",
+      "cueDe": "Gewicht auf dem vorderen Bein, hinteres Bein gleitet nur",
+      "descriptionDe": "Rückwärtiger Ausfallschritt, bei dem der hintere Fuß auf dem Gleitpad nach hinten gleitet."
+    },
+    {
+      "id": "own-slider-lateral-lunge",
+      "nameDe": "Seitlicher Ausfallschritt mit Gleitpad",
+      "nameEn": "Slider Lateral Lunge",
+      "patterns": [
+        "Lunge",
+        "Mobility"
+      ],
+      "equipment": [
+        "slider"
+      ],
+      "difficulty": "beginner",
+      "unilateral": true,
+      "primaryMuscles": [
+        "Quadriceps",
+        "Glutes",
+        "Adductors"
+      ],
+      "secondaryMuscles": [
+        "Hamstrings"
+      ],
+      "met": 4,
+      "space": "small",
+      "cueDe": "Hüfte nach hinten, Knie über dem Fuß",
+      "descriptionDe": "Ein Fuß gleitet zur Seite, das Standbein beugt sich wie bei der Kosakenkniebeuge."
+    },
+    {
+      "id": "own-slider-mountain-climber",
+      "nameDe": "Mountain Climber mit Gleitpads",
+      "nameEn": "Slider Mountain Climber",
+      "patterns": [
+        "Core",
+        "Cardio"
+      ],
+      "equipment": [
+        "slider"
+      ],
+      "difficulty": "intermediate",
+      "unilateral": false,
+      "primaryMuscles": [
+        "Core"
+      ],
+      "secondaryMuscles": [
+        "Shoulders",
+        "Quadriceps"
+      ],
+      "met": 8,
+      "noise": "low",
+      "space": "medium",
+      "floor": true,
+      "measure": [
+        "reps",
+        "time"
+      ],
+      "secondsPerRep": 1,
+      "cueDe": "Schultern über den Händen, Füße gleiten statt zu springen",
+      "descriptionDe": "Leise Mountain-Climber-Variante: die Füße gleiten auf den Pads abwechselnd zur Brust."
+    },
+    {
+      "id": "own-slider-pike",
+      "nameDe": "Pike mit Gleitpads",
+      "nameEn": "Slider Pike",
+      "patterns": [
+        "Core"
+      ],
+      "equipment": [
+        "slider"
+      ],
+      "difficulty": "advanced",
+      "unilateral": false,
+      "primaryMuscles": [
+        "Core"
+      ],
+      "secondaryMuscles": [
+        "Shoulders"
+      ],
+      "met": 5,
+      "floor": true,
+      "secondsPerRep": 3,
+      "cueDe": "Beine gestreckt, Hüfte hoch zum Himmel ziehen",
+      "descriptionDe": "Aus dem hohen Stütz die Füße auf den Pads zu den Händen ziehen, bis die Hüfte oben ist."
+    },
+    {
+      "id": "own-slider-knee-tuck",
+      "nameDe": "Knee Tuck mit Gleitpads",
+      "nameEn": "Slider Knee Tuck",
+      "patterns": [
+        "Core"
+      ],
+      "equipment": [
+        "slider"
+      ],
+      "difficulty": "intermediate",
+      "unilateral": false,
+      "primaryMuscles": [
+        "Core"
+      ],
+      "secondaryMuscles": [
+        "Shoulders",
+        "Quadriceps"
+      ],
+      "met": 5,
+      "floor": true,
+      "secondsPerRep": 2.5,
+      "cueDe": "Rücken rund, Knie zur Brust, nicht durchhängen",
+      "descriptionDe": "Aus dem hohen Stütz beide Knie auf den Pads zur Brust ziehen."
+    },
+    {
+      "id": "own-band-pull-apart",
+      "nameDe": "Band Pull Apart",
+      "nameEn": "Band Pull Apart",
+      "aliases": [
+        "Band auseinanderziehen"
+      ],
+      "patterns": [
+        "Pull",
+        "Isolation"
+      ],
+      "equipment": [
+        "band"
+      ],
+      "difficulty": "beginner",
+      "unilateral": false,
+      "primaryMuscles": [
+        "Shoulders",
+        "Back"
+      ],
+      "secondaryMuscles": [
+        "Trapezius"
+      ],
+      "met": 3,
+      "secondsPerRep": 2,
+      "cueDe": "Arme gestreckt, Schulterblätter zusammen, Rippen unten",
+      "descriptionDe": "Band vor der Brust mit gestreckten Armen auseinanderziehen.",
+      "fedb": "Band_Pull_Apart"
+    },
+    {
+      "id": "own-band-chest-press",
+      "nameDe": "Brustpresse mit Band",
+      "nameEn": "Band Chest Press",
+      "patterns": [
+        "Push"
+      ],
+      "equipment": [
+        "band"
+      ],
+      "difficulty": "beginner",
+      "unilateral": false,
+      "primaryMuscles": [
+        "Chest"
+      ],
+      "secondaryMuscles": [
+        "Triceps",
+        "Shoulders"
+      ],
+      "met": 3.5,
+      "cueDe": "Band hinter dem Rücken, Schulterblätter bleiben hinten",
+      "descriptionDe": "Stehend nach vorn drücken, Band läuft hinter dem Rücken oder ist hinter dir befestigt."
+    },
+    {
+      "id": "own-burpee-lateral-over-line",
+      "nameDe": "Burpee seitlich über Linie",
+      "nameEn": "Lateral Burpee Over Line",
+      "aliases": [
+        "Burpee Over the Bar ohne Stange"
+      ],
+      "patterns": [
+        "Cardio",
+        "Plyometric",
+        "Push"
+      ],
+      "equipment": [
+        "bodyweight"
+      ],
+      "difficulty": "intermediate",
+      "unilateral": false,
+      "primaryMuscles": [
+        "Chest",
+        "Quadriceps"
+      ],
+      "secondaryMuscles": [
+        "Triceps",
+        "Shoulders",
+        "Core",
+        "Calves"
+      ],
+      "met": 10,
+      "secondsPerRep": 4,
+      "cueDe": "Brust zum Boden, beidbeinig seitlich über die Linie springen",
+      "descriptionDe": "Burpee mit Brust am Boden, danach seitlicher Sprung über eine Linie am Boden."
+    },
+    {
+      "id": "own-burpee-no-jump",
+      "nameDe": "Burpee ohne Sprung (leise)",
+      "nameEn": "Step-Back Burpee",
+      "aliases": [
+        "Leiser Burpee",
+        "Burpee ohne Springen"
+      ],
+      "patterns": [
+        "Cardio",
+        "Push"
+      ],
+      "equipment": [
+        "bodyweight"
+      ],
+      "difficulty": "beginner",
+      "unilateral": false,
+      "primaryMuscles": [
+        "Chest",
+        "Quadriceps"
+      ],
+      "secondaryMuscles": [
+        "Triceps",
+        "Shoulders",
+        "Core"
+      ],
+      "met": 7,
+      "impact": false,
+      "noise": "low",
+      "secondsPerRep": 5,
+      "cueDe": "Füße nacheinander zurücksetzen und wieder heranholen",
+      "descriptionDe": "Burpee ohne Absprung und ohne Hüpfen: Füße schrittweise zurück und vor. Für die Arbeit."
+    },
+    {
+      "id": "own-burpee-chest-to-floor",
+      "nameDe": "Burpee (CrossFit-Standard)",
+      "nameEn": "Burpee (Chest to Floor)",
+      "aliases": [
+        "Burpee",
+        "Chest-to-Floor Burpee"
+      ],
+      "patterns": [
+        "Cardio",
+        "Plyometric",
+        "Push"
+      ],
+      "equipment": [
+        "bodyweight"
+      ],
+      "difficulty": "intermediate",
+      "unilateral": false,
+      "primaryMuscles": [
+        "Chest",
+        "Quadriceps"
+      ],
+      "secondaryMuscles": [
+        "Triceps",
+        "Shoulders",
+        "Core",
+        "Calves"
+      ],
+      "met": 10,
+      "secondsPerRep": 3.5,
+      "cueDe": "Brust und Oberschenkel am Boden, oben kleiner Sprung mit Klatschen über Kopf",
+      "descriptionDe": "Burpee mit Brust am Boden und Strecksprung am Ende."
+    },
+    {
+      "id": "own-shuttle-run",
+      "nameDe": "Pendellauf",
+      "nameEn": "Shuttle Run",
+      "patterns": [
+        "Cardio"
+      ],
+      "equipment": [
+        "bodyweight"
+      ],
+      "difficulty": "beginner",
+      "unilateral": false,
+      "primaryMuscles": [
+        "Quadriceps",
+        "Calves"
+      ],
+      "secondaryMuscles": [
+        "Glutes",
+        "Hamstrings"
+      ],
+      "met": 9,
+      "load": "medium",
+      "impact": true,
+      "noise": "high",
+      "space": "large",
+      "floor": false,
+      "measure": [
+        "distance",
+        "time"
+      ],
+      "cueDe": "Tief abbremsen, an der Wende mit der Hand den Boden berühren",
+      "descriptionDe": "Hin- und Herlaufen zwischen zwei Markierungen, z. B. 10 m. Draußen."
+    },
+    {
+      "id": "own-sprint",
+      "nameDe": "Sprints",
+      "nameEn": "Sprints",
+      "aliases": [
+        "Wind Sprints",
+        "Steigerungsläufe"
+      ],
+      "patterns": [
+        "Cardio",
+        "Plyometric"
+      ],
+      "equipment": [
+        "bodyweight"
+      ],
+      "difficulty": "intermediate",
+      "unilateral": false,
+      "primaryMuscles": [
+        "Hamstrings",
+        "Glutes",
+        "Quadriceps"
+      ],
+      "secondaryMuscles": [
+        "Calves",
+        "Core"
+      ],
+      "met": 11,
+      "load": "high",
+      "space": "large",
+      "measure": [
+        "distance",
+        "time"
+      ],
+      "cueDe": "Gut aufwärmen, erst Steigerungsläufe, dann volle Sprints",
+      "descriptionDe": "Kurze Sprints über 30–100 m mit Gehpause. Draußen.",
+      "fedb": "Wind_Sprints"
+    },
+    {
+      "id": "own-chair-dip",
+      "nameDe": "Dips am Stuhl",
+      "nameEn": "Chair Dip",
+      "aliases": [
+        "Bench Dip",
+        "Trizeps-Dips"
+      ],
+      "patterns": [
+        "Push"
+      ],
+      "equipment": [
+        "chair"
+      ],
+      "difficulty": "beginner",
+      "unilateral": false,
+      "primaryMuscles": [
+        "Triceps"
+      ],
+      "secondaryMuscles": [
+        "Chest",
+        "Shoulders"
+      ],
+      "met": 4,
+      "floor": false,
+      "cueDe": "Stuhl gegen die Wand, Ellbogen zeigen nach hinten, nur bis 90°",
+      "descriptionDe": "Hände auf der Stuhlkante, Körper vor dem Stuhl absenken und hochdrücken. Stuhl muss fest stehen.",
+      "fedb": "Bench_Dips"
+    },
+    {
+      "id": "own-hand-release-push-up",
+      "nameDe": "Hand-Release-Liegestütz",
+      "nameEn": "Hand Release Push-up",
+      "aliases": [
+        "HRPU"
+      ],
+      "patterns": [
+        "Push"
+      ],
+      "equipment": [
+        "bodyweight"
+      ],
+      "difficulty": "intermediate",
+      "unilateral": false,
+      "primaryMuscles": [
+        "Chest",
+        "Triceps"
+      ],
+      "secondaryMuscles": [
+        "Shoulders",
+        "Core"
+      ],
+      "met": 5,
+      "secondsPerRep": 3,
+      "cueDe": "Unten Hände kurz abheben, Körper bleibt eine Linie",
+      "descriptionDe": "Liegestütz bis ganz auf den Boden, Hände kurz lösen, dann hochdrücken. Saubere Wiederholungen im Metcon."
+    },
+    {
+      "id": "own-plank-shoulder-tap",
+      "nameDe": "Schultertippen im Stütz",
+      "nameEn": "Plank Shoulder Tap",
+      "patterns": [
+        "Core"
+      ],
+      "equipment": [
+        "bodyweight"
+      ],
+      "difficulty": "beginner",
+      "unilateral": false,
+      "primaryMuscles": [
+        "Core"
+      ],
+      "secondaryMuscles": [
+        "Shoulders",
+        "Chest"
+      ],
+      "met": 4,
+      "measure": [
+        "reps",
+        "time"
+      ],
+      "secondsPerRep": 1.5,
+      "cueDe": "Füße breit, Hüfte wackelt nicht",
+      "descriptionDe": "Im hohen Stütz abwechselnd mit einer Hand die gegenüberliegende Schulter berühren."
+    },
+    {
+      "id": "own-inchworm",
+      "nameDe": "Inchworm",
+      "nameEn": "Inchworm",
+      "aliases": [
+        "Raupe",
+        "Walkout"
+      ],
+      "patterns": [
+        "Mobility",
+        "Core"
+      ],
+      "equipment": [
+        "bodyweight"
+      ],
+      "difficulty": "beginner",
+      "unilateral": false,
+      "primaryMuscles": [
+        "Hamstrings",
+        "Core"
+      ],
+      "secondaryMuscles": [
+        "Shoulders"
+      ],
+      "met": 3.5,
+      "secondsPerRep": 6,
+      "cueDe": "Mit den Händen nach vorn laufen bis zum Stütz, zurück mit gestreckten Beinen",
+      "descriptionDe": "Aufwärmübung: aus dem Stand mit den Händen in den Stütz laufen und zurück.",
+      "fedb": "Inchworm"
+    }
+  ]
+}

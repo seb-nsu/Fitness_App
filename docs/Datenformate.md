@@ -2,32 +2,47 @@
 
 Grundlage für `shared/` (TypeScript-Typen + Zod-Schemata). Jede Datei bzw. jedes Paket trägt `schemaVersion`. Alle IDs sind UUIDs, außer Übungs-IDs (Slug aus movekit oder `own-<slug>`).
 
-## Übung (`data/uebungen/*.json`, nur Studio)
+## Übung (`data/uebungen/uebungen.json`, nur Studio)
+
+Seit Phase 2. Schema in `shared/src/exercise.ts`, Aufbau in `shared/src/exercise-build.ts`. Die Datei wird erzeugt (`pnpm build:uebungen`) und nicht von Hand geändert; ein Test prüft, dass sie zum Stand der Quellen passt. Gepflegt werden drei Dateien daneben, siehe `data/uebungen/README.md`.
 
 ```ts
+type ExerciseCatalog = {
+  v: 1;
+  note: string;
+  sources: { dataset: "movekit" | "free-exercise-db" | "own"; name: string; url: string; license: string; retrieved: string; attribution?: string }[];
+  exercises: Exercise[];      // nach id sortiert
+};
+
 type Exercise = {
   id: string;                 // movekit-Slug oder "own-<slug>"
   nameDe: string; nameEn: string; aliases: string[];
   patterns: Pattern[];        // Squat | Hinge | Push | Pull | Lunge | Core | Carry | Cardio | Plyometric | Rotation | Mobility | Stretch | Isolation | HipAbduction
-  equipment: string[];        // Schlüssel aus equipment-Katalog
+  equipment: EquipmentKey[];  // z. B. "dumbbell", "kettlebell", "band", "slider", "rower"; "bodyweight" nur allein
+  implements?: 1 | 2;         // 2 = ein Paar (zwei Kurzhanteln)
   difficulty: "beginner" | "intermediate" | "advanced";
   unilateral: boolean;
-  primaryMuscles: string[]; secondaryMuscles: string[];
-  // selbst gepflegt (KI-vorbefüllt, geprüft):
+  primaryMuscles: Muscle[]; secondaryMuscles: Muscle[];   // movekit-Muskelnamen, deutsche Labels in shared
+  met?: number;
+  // per Regel vorbefüllt, in korrekturen.json überschreibbar:
   load: "low" | "medium" | "high";
   impact: boolean;            // Springen
   noise: "low" | "medium" | "high";
   space: "small" | "medium" | "large";
   floor: boolean;             // Bodenkontakt nötig
   secondsPerRep?: number;
-  measure: ("reps" | "time" | "distance" | "calories" | "weight")[];
-  easier: string[]; harder: string[]; alternatives: string[];
-  cueDe?: string;             // eine Zeile Ausführungshinweis
-  source: { dataset: string; id: string; license: string }[];
-  mastered?: boolean;         // vom Nutzer
-  preference?: "favorite" | "normal" | "dislike" | "excluded";
+  measure: ("reps" | "time" | "distance" | "calories" | "weight")[];   // erste = Standard
+  easier: string[]; harder: string[]; alternatives: string[];        // IDs im Katalog
+  cueDe?: string;             // eine Zeile Ausführungshinweis, geht später ins Paket
+  descriptionDe?: string;     // movekit-Beschreibung (deutsch)
+  instructionsEn?: string[];  // Free Exercise DB
+  imagesFedb?: string[];      // Bildpfade in der Free Exercise DB, nicht mitgeliefert
+  reviewed: boolean;          // true, wenn ein Mensch die Zusatzfelder geprüft hat
+  source: { dataset: string; id: string; license: string; url?: string }[];
 };
 ```
+
+Nicht im Katalog: `mastered` und `preference`. Das sind persönliche Angaben und gehören in den Datenordner (Phase 3, Entscheidung 18).
 
 ## Ort (`data/orte.json`)
 
