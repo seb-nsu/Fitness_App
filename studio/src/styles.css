@@ -156,3 +156,28 @@ button.swatch[aria-pressed="true"] { border-color: var(--text); }
 .saved textarea { width: 100%; font: 0.8rem Consolas, monospace; color: var(--text); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 8px; overflow-wrap: anywhere; }
 .grid-form > select, .grid-form > input[type="text"] { justify-self: start; }
 .qr canvas { width: 280px; height: 280px; image-rendering: pixelated; border-radius: 8px; }
+
+/* Phase 6: Statistik */
+.tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 12px 0 16px; }
+.tile { border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; }
+.tile-value { font-size: 1.8rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.split-even { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
+.calendar { display: flex; gap: 3px; }
+.cal-days, .cal-week { display: grid; grid-template-rows: repeat(7, 14px); gap: 3px; }
+.cal-days span { line-height: 14px; font-size: 0.7rem; padding-right: 4px; }
+.cal-cell { width: 14px; height: 14px; border-radius: 3px; background: var(--line); }
+.cal-cell.c1 { background: color-mix(in srgb, var(--accent) 55%, var(--card)); }
+.cal-cell.c2 { background: var(--accent); }
+.bars { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
+.bar-row { display: grid; grid-template-columns: 130px 1fr 130px; gap: 10px; align-items: center; font-size: 0.9rem; }
+.bar-label { color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bar-track { position: relative; height: 12px; background: var(--line); border-radius: 4px; }
+.bar-fill { position: absolute; left: 0; top: 0; bottom: 0; background: var(--accent); border-radius: 4px; }
+.bar-marker { position: absolute; top: -3px; bottom: -3px; width: 2px; background: var(--text); }
+.bar-text { font-variant-numeric: tabular-nums; }
+svg.chart { width: 100%; height: auto; display: block; }
+svg.chart .grid { stroke: var(--line); stroke-width: 1; }
+svg.chart .axis { fill: var(--muted); font-size: 11px; }
+svg.chart .series { fill: none; stroke: var(--accent); stroke-width: 2; }
+svg.chart .dot { fill: var(--accent); stroke: var(--card); stroke-width: 2; pointer-events: none; }
+svg.chart .hit { fill: transparent; cursor: default; }

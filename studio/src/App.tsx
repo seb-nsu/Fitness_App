@@ -28,6 +28,7 @@ import { ExerciseBrowser } from "./ExerciseBrowser.tsx";
 import { LocationsView } from "./LocationsView.tsx";
 import { PackageView } from "./PackageView.tsx";
 import { SettingsView } from "./SettingsView.tsx";
+import { StatsView } from "./StatsView.tsx";
 import { applyDesign, loadSettings, saveSettings } from "./settings.ts";
 import { defaultSettings, type SettingsFile } from "@fitcore/shared/settings";
 import { loadCatalog, type CatalogLoad } from "./exercises.ts";
@@ -86,7 +87,7 @@ function Studio() {
   const [report, setReport] = useState<ImportReport | null>(null);
   const [history, setHistory] = useState<HistoryLoad | null>(null);
   const [packageCount, setPackageCount] = useState(0);
-  const [view, setView] = useState<"training" | "package" | "exercises" | "locations" | "settings">("training");
+  const [view, setView] = useState<"training" | "package" | "stats" | "exercises" | "locations" | "settings">("training");
   const [settings, setSettings] = useState<FileLoad<SettingsFile> | null>(null);
   const [catalog, setCatalog] = useState<CatalogLoad | null>(null);
   const [locations, setLocations] = useState<FileLoad<LocationsFile> | null>(null);
@@ -336,6 +337,9 @@ function Studio() {
         <button aria-current={view === "package" ? "page" : undefined} onClick={() => setView("package")}>
           Paket
         </button>
+        <button aria-current={view === "stats" ? "page" : undefined} onClick={() => setView("stats")}>
+          Statistik
+        </button>
         <button aria-current={view === "exercises" ? "page" : undefined} onClick={() => setView("exercises")}>
           Übungen
         </button>
@@ -372,6 +376,16 @@ function Studio() {
           settings={activeSettings}
           history={history?.entries ?? NO_ENTRIES}
           onSaved={async () => dataFolder && setPackageCount(await countPackages(dataFolder))}
+        />
+      )}
+
+      {view === "stats" && (
+        <StatsView
+          canRead={ready}
+          data={ready ? dataFolder : null}
+          history={history?.entries ?? NO_ENTRIES}
+          exercises={catalog?.ok ? catalog.catalog.exercises : null}
+          settings={activeSettings}
         />
       )}
 

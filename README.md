@@ -67,7 +67,7 @@ Beim Start liest das Studio den Eingang automatisch ein. Übernommene Dateien la
 
 ## Stand
 
-Phase 0 (Player) abgeschlossen und auf GitHub Pages. Phase 1 (Studio-Gerüst, Datenordner, Ergebnis-Import aus OneDrive) gebaut. Phase 2 (Übungskatalog, 710 Übungen, Reiter „Übungen“) gemergt. Phase 3 (Orte, Equipment, Gewichte, Vorlieben, Reiter „Orte“) gemergt. Phase 4 (Generator, Reiter „Paket“ und „Einstellungen“) gemergt. Phase 5 (QR-Code im Studio, Player: Kraftsätze mit Pausen-Timer, Zeit-Übungen mit Countdown, kg und Wdh. im Ergebnis) gebaut.
+Phase 0 (Player) abgeschlossen und auf GitHub Pages. Phase 1 (Studio-Gerüst, Datenordner, Ergebnis-Import aus OneDrive) gebaut. Phase 2 (Übungskatalog, 710 Übungen, Reiter „Übungen“) gemergt. Phase 3 (Orte, Equipment, Gewichte, Vorlieben, Reiter „Orte“) gemergt. Phase 4 (Generator, Reiter „Paket“ und „Einstellungen“) gemergt. Phase 5 (QR-Code im Studio, Player: Kraftsätze mit Pausen-Timer, Zeit-Übungen mit Countdown, kg und Wdh. im Ergebnis) gebaut. Phase 6 (Reiter „Statistik“: Kalender, Ziel-Mix Ist/Soll, Gewichtsverlauf mit geschätztem 1RM, Rekorde, Volumen je Muskel, genutzte Alternativen; Bestwert im Paket) gebaut.
 
 ### Paket erzeugen (seit Phase 4)
 

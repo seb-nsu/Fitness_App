@@ -15,10 +15,17 @@ import {
 } from "@fitcore/shared/generator";
 import type { Location, PreferencesFile } from "@fitcore/shared/profile";
 import { formatLabels, type SettingsFile } from "@fitcore/shared/settings";
+import { workoutRecords } from "@fitcore/shared/stats";
 import type { Folder } from "./folder.ts";
 import { loadFacts, saveGenerated } from "./packages.ts";
 
 // Konzept-v3 3.1: choose location and time window, generate, curate (lock, regenerate), save and send.
+
+/** Konzept-v3 3.2: previous best for workouts done before (same name). */
+export function withBest(pkg: Package, history: readonly HistoryEntry[]): Package {
+  const best = new Map(workoutRecords(history).flatMap((r) => (r.best ? [[r.name, r.best.text] as const] : [])));
+  return { ...pkg, w: pkg.w.map((w) => (best.has(w.name) ? { ...w, best: best.get(w.name)!.slice(0, 80) } : w)) };
+}
 
 export function localDate(d: Date = new Date()): string {
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
@@ -170,7 +177,10 @@ export function PackageView(props: {
     if (!gen || !location || !props.data) return;
     setError(null);
     try {
-      const pkg = toPackage(gen, { id: crypto.randomUUID(), created: localDate(), locationName: location.name, workoutId: () => crypto.randomUUID() });
+      const pkg = withBest(
+        toPackage(gen, { id: crypto.randomUUID(), created: localDate(), locationName: location.name, workoutId: () => crypto.randomUUID() }),
+        props.history,
+      );
       await saveGenerated(props.data, pkg, toDetails(gen, pkg));
       const link = await buildLink(settings.playerUrl, pkg);
       let copied = false;

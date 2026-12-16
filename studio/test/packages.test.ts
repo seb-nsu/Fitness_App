@@ -7,7 +7,7 @@ import { defaultSettings } from "@fitcore/shared/settings";
 import type { HistoryEntry } from "@fitcore/shared";
 import { loadDetails, loadFacts, saveGenerated } from "../src/packages.ts";
 import { loadSettings, saveSettings } from "../src/settings.ts";
-import { blockTitle, localDate } from "../src/PackageView.tsx";
+import { blockTitle, localDate, withBest } from "../src/PackageView.tsx";
 import { MemoryFolder } from "./memoryFolder.ts";
 import { makeResult } from "./fixtures.ts";
 
@@ -85,5 +85,22 @@ describe("Anzeige", () => {
     expect(blockTitle({ t: "metcon", fmt: "fortime", cap: 28, rounds: 8, x: [{ n: "a" }] })).toBe("For Time · 8 Runden, max. 28′");
     expect(blockTitle({ t: "strength", fmt: "sets", rounds: 5, x: [{ n: "a" }] })).toBe("Kraft · 5 Sätze im Wechsel");
     expect(localDate(new Date(2026, 0, 5))).toBe("2026-01-05");
+  });
+});
+
+describe("Bestwert im Paket", () => {
+  it("übernimmt den Bestwert eines schon gemachten Workouts mit gleichem Namen", () => {
+    const { pkg } = generated();
+    const name = pkg.w[0]!.name;
+    const entry: HistoryEntry = {
+      v: 1,
+      importedAt: "2026-12-10T10:00:00Z",
+      sourceFile: "x.json",
+      workout: { name, kind: pkg.w[0]!.kind, loc: "Arbeit" },
+      result: makeResult({ score: { rounds: 7, reps: 4 } }),
+    };
+    const out = withBest(pkg, [entry]);
+    expect(out.w[0]!.best).toBe("7 Runden + 4");
+    expect(out.w[1]!.best).toBeUndefined();
   });
 });

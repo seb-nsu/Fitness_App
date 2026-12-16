@@ -9,7 +9,7 @@ import {
 } from "@fitcore/shared/generator";
 import { PACKAGES_DIR, type HistoryEntry, type Package } from "@fitcore/shared";
 import type { Folder } from "./folder.ts";
-import { savePackage } from "./data.ts";
+import { MAX_PACKAGE_FILE_BYTES, checkPackageText, savePackage } from "./data.ts";
 
 // Generated packages: pakete/<id>.json (as in the link) plus pakete/details/<id>.json
 // (exercise ids, patterns, reasons). The details stay in the data folder and never go to the phone.
@@ -48,4 +48,23 @@ export async function loadFacts(data: Folder, entries: readonly HistoryEntry[], 
   const recent = entries.filter((e) => Date.parse(e.result.finished) >= since);
   const details = await loadDetails(data, recent.map((e) => e.result.packageId));
   return historyFacts(recent, details, new Map(catalog.map((e) => [e.id, e])));
+}
+
+/** Reads pakete/<id>.json for the given ids. Missing or broken files are skipped. */
+export async function loadPackages(data: Folder, packageIds: Iterable<string>): Promise<Map<string, Package>> {
+  const out = new Map<string, Package>();
+  const dir = await data.folder(PACKAGES_DIR, false);
+  if (!dir) return out;
+  for (const id of new Set(packageIds)) {
+    if (!/^[0-9a-f-]{36}$/i.test(id)) continue;
+    const name = `${id}.json`;
+    if (!(await dir.hasFile(name))) continue;
+    try {
+      const check = checkPackageText(await dir.readText(name, MAX_PACKAGE_FILE_BYTES));
+      if (check.ok && check.pkg.id === id) out.set(id, check.pkg);
+    } catch {
+      // skip
+    }
+  }
+  return out;
 }
