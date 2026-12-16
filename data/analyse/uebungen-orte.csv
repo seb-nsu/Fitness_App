@@ -1,0 +1,698 @@
+﻿slug;name_de;name_en;muster;equipment;schwierigkeit;einseitig;zuhause;arbeit;free_exercise_db_id;zuordnung
+2-to-1-landing;Landung auf einem Bein aus dem beidbeinigen Stand;2-to-1 Landing;Plyometrie;Körpergewicht;Mit Vorerfahrung;ja;ja;ja;;
+90-90-hip-switches;90/90-Hüftwechsel;90/90 Hip Switches;Mobilität;Körpergewicht;Für Einsteiger;nein;ja;ja;;
+abdominals-stretch-variation-four;Bauchmuskeldehnung in Rückenlage auf dem Gymnastikball;Abdominals Stretch Variation Four;Dehnung;Gymnastikball;Für Einsteiger;nein;nein;nein;;
+abdominals-stretch-variation-one;Bauchmuskeldehnung in Bauchlage (Kobra);Abdominals Stretch Variation One;Mobilität;Körpergewicht;Für Einsteiger;nein;ja;ja;;
+abdominals-stretch-variation-three;Seitliche Bauchmuskeldehnung im Stand mit einem Arm über Kopf;Abdominals Stretch Variation Three;Dehnung;Körpergewicht;Für Einsteiger;nein;ja;ja;Standing_Lateral_Stretch;close
+abdominals-stretch-variation-two;Bauchmuskeldehnung im Stand mit beiden Armen über Kopf;Abdominals Stretch Variation Two;Mobilität;Körpergewicht;Für Einsteiger;nein;ja;ja;;
+adductor-groin-stretch;Adduktorendehnung im Grätschsitz;Adductor / Groin Stretch;Dehnung;Körpergewicht;Für Einsteiger;nein;ja;ja;;
+alternating-hammer-curl;Hammer Curl abwechselnd;Alternate Hammer Curl;Isolation;Kurzhantel;Für Einsteiger;ja;ja;ja;Alternate_Hammer_Curl;exact
+anti-gravity-press;Anti-Gravity Press;Anti-Gravity Press;Druck;Hantelbank, Kurzhantel;Mit Vorerfahrung;nein;nein;nein;;
+arc-trainer;Arc Trainer;Arc Trainer;Ausdauer;Maschine;Für Einsteiger;nein;nein;nein;;
+archer-push-up;Archer-Liegestütz;Archer Push-Up;Druck;Körpergewicht;Für Fortgeschrittene;ja;ja;ja;;
+arm-circles-front-back;Armkreisen (vorwärts und rückwärts);Arm Circles (Front & Back);Mobilität;Körpergewicht;Für Einsteiger;nein;ja;ja;Arm_Circles;alias
+arnold-press;Arnold Press;Arnold Press;Druck;Hantelbank, Kurzhantel;Mit Vorerfahrung;nein;nein;nein;Arnold_Dumbbell_Press;alias
+assault-bike;Air Bike;Assault Bike;Ausdauer;Maschine;Mit Vorerfahrung;nein;nein;nein;Fan_Bike;alias
+assisted-pistol-squat;Pistol Squat (mit Unterstützung);Pistol Squat (Assisted);Kniebeuge;Körpergewicht, Stange;Mit Vorerfahrung;ja;nein;nein;;
+b-stance-hip-thrust;B-Stance Hip Thrust;B-Stance Hip Thrust;Hüftscharnier, Isolation;Hantelbank, Körpergewicht;Mit Vorerfahrung;ja;nein;nein;;
+back-extension;Rückenstrecken auf der 45-Grad-Bank mit leichter Rückenrundung;Back Extension;Hüftscharnier;Hantelbank, Körpergewicht;Für Einsteiger;nein;nein;nein;;
+backpack-curls;Einarmiger Bizepscurl mit Rucksack;Backpack Curls;Isolation;Rucksack;Für Einsteiger;nein;nein;nein;;
+backpack-row;Vorgebeugtes Rudern mit Rucksack;Backpack Row;Zug;Rucksack;Für Einsteiger;nein;nein;nein;;
+backstroke-swim;Rückenschwimmen;Backstroke Swim;Ausdauer;Körpergewicht;Mit Vorerfahrung;nein;ja;ja;;
+band-assisted-pull-up;Klimmzug mit Widerstandsband;Band Assisted Pull-Up;Zug;Widerstandsband, Klimmzugstange;Für Einsteiger;nein;nein;nein;Band_Assisted_Pull-Up;exact
+band-curl;Bizepscurl mit Widerstandsband stehend;Band Curl;Isolation;Widerstandsband;Für Einsteiger;nein;ja;nein;;
+band-external-rotation;Außenrotation mit Widerstandsband;Band External Rotation;Isolation;Widerstandsband;Für Einsteiger;nein;ja;nein;External_Rotation_with_Band;exact
+band-glute-bridge;Beckenheben mit Widerstandsband;Band Glute Bridge;Hüftscharnier, Isolation;Widerstandsband;Für Einsteiger;nein;ja;nein;;
+band-good-morning;Good Morning mit Widerstandsband;Band Good Morning;Hüftscharnier;Widerstandsband;Mit Vorerfahrung;nein;ja;nein;Band_Good_Morning;exact
+band-high-face-pull;Hoher Face Pull mit Widerstandsband;Band High Face Pull;Zug;Widerstandsband;Für Einsteiger;nein;ja;nein;;
+band-hip-abduction;Hüftabduktion mit Widerstandsband;Band Hip Abduction;Hüftabduktion;Widerstandsband, Kniebeugenständer;Für Einsteiger;nein;nein;nein;;
+band-internal-rotation-endurance-test;Ausdauertest der Rotatorenmanschette (Innenrotation, Widerstandsband);Rotator Cuff Endurance Test (internal rotation, resistance band);Rotation;Widerstandsband;Für Einsteiger;nein;ja;nein;Internal_Rotation_with_Band;close
+band-kneeling-pulldown;Latzug mit Widerstandsband kniend;Band Kneeling Pulldown;Zug;Widerstandsband;Für Einsteiger;nein;ja;nein;;
+band-lateral-raise;Seitheben mit Widerstandsband;Band Lateral Raise;Isolation;Widerstandsband;Für Einsteiger;nein;ja;nein;Lateral_Raise_-_With_Bands;exact
+band-leg-curl;Beinbeugen mit Widerstandsband liegend;Band Leg Curl;Isolation;Widerstandsband, Hantelbank;Für Einsteiger;nein;nein;nein;;
+band-overhead-press;Schulterdrücken mit Widerstandsband;Band Overhead Press;Druck;Widerstandsband;Für Einsteiger;nein;ja;nein;Shoulder_Press_-_With_Bands;alias
+band-pull-through;Pull-Through mit Widerstandsband;Band Pull-Through;Hüftscharnier;Widerstandsband;Mit Vorerfahrung;nein;ja;nein;;
+band-pullover;Überzüge mit Widerstandsband;Band Pullover;Zug;Widerstandsband;Für Einsteiger;nein;ja;nein;;
+band-romanian-deadlift;Rumänisches Kreuzheben mit Widerstandsband;Band Romanian Deadlift;Hüftscharnier;Widerstandsband;Für Einsteiger;nein;ja;nein;;
+band-row;Rudern mit Widerstandsband stehend;Band Row;Zug;Widerstandsband;Für Einsteiger;nein;ja;nein;;
+band-seated-pulldown;Latzug mit Widerstandsband sitzend;Band Seated Pulldown;Zug;Widerstandsband;Für Einsteiger;nein;ja;nein;;
+band-shoulder-dislocates;Schulter-Pass-Through mit Widerstandsband;Band Shoulder Dislocates;Mobilität;Widerstandsband;Für Einsteiger;nein;ja;nein;;
+band-shrug;Shrugs mit Widerstandsband;Band Shrug;Isolation;Widerstandsband;Für Einsteiger;nein;ja;nein;;
+band-single-arm-lateral-raise;Einarmiges Seitheben mit Widerstandsband;Band Single Arm Lateral Raise;Isolation;Widerstandsband;Für Einsteiger;ja;ja;nein;;
+band-squat;Kniebeuge mit Widerstandsband;Band Squat;Kniebeuge;Widerstandsband;Für Einsteiger;nein;ja;nein;Squats_-_With_Bands;exact
+band-straight-arm-pulldown;Überzüge mit Widerstandsband und gestreckten Armen;Band Straight Arm Pulldown;Zug;Widerstandsband;Für Einsteiger;nein;ja;nein;;
+band-tricep-kickbacks;Trizeps-Kickback mit Widerstandsband;Band Tricep Kickbacks;Isolation;Widerstandsband;Für Einsteiger;nein;ja;nein;;
+band-wood-chopper;Holzhacker mit Widerstandsband;Band Wood Chopper;Rotation;Widerstandsband;Für Fortgeschrittene;nein;ja;nein;;
+banded-ankle-dorsiflexion-mobilization;Sprunggelenkmobilisation mit Widerstandsband;Banded Ankle Dorsiflexion Mobilization;Mobilität;Widerstandsband, Sprungbox;Für Einsteiger;nein;nein;nein;;
+banded-clamshell;Clamshell mit Widerstandsband;Banded Clamshell;Hüftabduktion;Widerstandsband;Für Einsteiger;ja;ja;nein;;
+banded-eccentric-tibialis-raise;Exzentrischer Tibialis Raise mit Widerstandsband;Banded Eccentric Tibialis Raise;Isolation;Widerstandsband;Für Einsteiger;nein;ja;nein;;
+banded-monster-walk;Monster Walk mit Widerstandsband;Banded Monster Walk;Hüftabduktion;Widerstandsband;Für Einsteiger;nein;ja;nein;Monster_Walk;alias
+barbell-banded-back-squat;Langhantel-Kniebeuge mit Widerstandsbändern;Barbell Banded Back Squat;Kniebeuge;Widerstandsband, Langhantel, Kniebeugenständer;Mit Vorerfahrung;nein;nein;nein;;
+barbell-behind-the-back-30-degree-shrug;30-Grad-Langhantel-Shrugs hinter dem Rücken;Barbell Behind The Back 30 Degree Shrug;Isolation;Langhantel;Für Einsteiger;nein;nein;nein;Barbell_Shrug_Behind_The_Back;alias
+barbell-bench-press;Langhantel-Bankdrücken;Barbell Bench Press;Druck;Langhantel, Hantelbank;Mit Vorerfahrung;nein;nein;nein;;
+barbell-bent-over-row;Vorgebeugtes Langhantelrudern im Untergriff;Barbell Bent Over Row;Zug;Langhantel;Mit Vorerfahrung;nein;nein;nein;Bent_Over_Barbell_Row;exact
+barbell-bent-over-row-overhand;Vorgebeugtes Langhantelrudern im Obergriff;Barbell Bent Over Row - Overhand;Zug;Langhantel;Mit Vorerfahrung;nein;nein;nein;;
+barbell-box-squats;Langhantel-Kniebeuge auf die Box;Box Squats;Kniebeuge;Langhantel, Sprungbox;Mit Vorerfahrung;nein;nein;nein;Box_Squat;exact
+barbell-bulgarian-split-squat;Bulgarian Split Squat mit Langhantel (hinterer Fuß auf der Bank);Barbell Bulgarian Split Squat;Ausfallschritt;Langhantel, Hantelbank;Für Fortgeschrittene;ja;nein;nein;;
+barbell-clean-and-jerk;Langhantel-Stoßen;Barbell Clean And Jerk;Zug, Druck;Langhantel;Mit Vorerfahrung;nein;nein;nein;Clean_and_Jerk;alias
+barbell-clean-and-press;Umsetzen und Drücken mit Langhantel;Barbell Clean And Press;Zug, Druck;Langhantel;Für Fortgeschrittene;nein;nein;nein;Clean_and_Press;alias
+barbell-close-grip-bench-press;Enges Langhantel-Bankdrücken;Barbell Close Grip Bench Press;Druck;Langhantel, Hantelbank;Mit Vorerfahrung;nein;nein;nein;Close-Grip_Barbell_Bench_Press;exact
+barbell-curl;Langhantel-Bizepscurl;Barbell Curl;Isolation;Langhantel;Mit Vorerfahrung;nein;nein;nein;Barbell_Curl;exact
+barbell-deadlift;Langhantel-Kreuzheben;Barbell Deadlift;Hüftscharnier;Langhantel;Mit Vorerfahrung;nein;nein;nein;Barbell_Deadlift;exact
+barbell-drag-curl;Drag Curl mit Langhantel;Barbell Drag Curl;Isolation;Langhantel;Mit Vorerfahrung;nein;nein;nein;Drag_Curl;alias
+barbell-floor-press;Floor Press mit Langhantel;Barbell Floor Press;Druck;Langhantel;Mit Vorerfahrung;nein;nein;nein;Floor_Press;close
+barbell-forward-lunges;Langhantel-Ausfallschritt nach vorn im Seitenwechsel;Barbell Lunges;Ausfallschritt;Langhantel;Mit Vorerfahrung;ja;nein;nein;Barbell_Lunge;exact
+barbell-front-rack-step-up-knee-drive;Langhantel-Step-up mit Kniehub in Front-Rack-Position;Barbell Front Rack Step Up Knee Drive;Ausfallschritt;Langhantel, Sprungbox;Mit Vorerfahrung;ja;nein;nein;;
+barbell-front-raise;Langhantel-Frontheben;Barbell Front Raise;Isolation;Langhantel;Für Einsteiger;nein;nein;nein;;
+barbell-glute-bridge;Langhantel-Beckenheben;Barbell Glute Bridge;Hüftscharnier, Isolation;Langhantel;Mit Vorerfahrung;nein;nein;nein;Barbell_Glute_Bridge;exact
+barbell-hack-squat;Hackenschmidt-Kniebeuge mit Langhantel;Barbell Hack Squat;Kniebeuge;Langhantel;Mit Vorerfahrung;nein;nein;nein;Barbell_Hack_Squat;exact
+barbell-high-incline-bench-press;Steiles Langhantel-Schrägbankdrücken;Barbell High Incline Bench Press;Druck;Langhantel, Hantelbank;Mit Vorerfahrung;nein;nein;nein;;
+barbell-hip-thrust;Hip Thrust mit Langhantel;Barbell Hip Thrust;Hüftscharnier, Isolation;Langhantel, Hantelbank;Mit Vorerfahrung;nein;nein;nein;Barbell_Hip_Thrust;exact
+barbell-incline-bench-press;Langhantel-Schrägbankdrücken;Barbell Incline Bench Press;Druck;Langhantel, Hantelbank, Kniebeugenständer;Mit Vorerfahrung;nein;nein;nein;;
+barbell-landmine-row;Einarmiges Langhantelrudern an der Landmine zur unteren Brust;Barbell Landmine Row;Zug;Langhantel, Landmine;Für Einsteiger;ja;nein;nein;;
+barbell-lunge;Ausfallschritt nach vorn mit beladener Langhantel;Barbell Lunge;Ausfallschritt;Langhantel;Mit Vorerfahrung;ja;nein;nein;;
+barbell-muscle-snatch;Muscle Snatch mit Langhantel;Barbell Muscle Snatch;Zug;Langhantel;Mit Vorerfahrung;nein;nein;nein;Muscle_Snatch;alias
+barbell-overhead-press;Langhantel-Schulterdrücken;Barbell Overhead Press;Druck;Langhantel;Mit Vorerfahrung;nein;nein;nein;;
+barbell-power-snatch;Langhantel-Standreißen aus dem tiefen Hang;Barbell Power Snatch;Zug;Langhantel;Mit Vorerfahrung;nein;nein;nein;Power_Snatch;alias
+barbell-pullover;Langhantel-Überzüge;Barbell Pullover;Zug;Langhantel, Hantelbank;Mit Vorerfahrung;nein;nein;nein;;
+barbell-rack-pull;Langhantel-Rack-Pull;Barbell Rack Pull;Hüftscharnier;Langhantel, Kniebeugenständer;Für Einsteiger;nein;nein;nein;Rack_Pull_with_Bands;close
+barbell-rear-delt-row;Langhantelrudern für die hintere Schulter;Barbell Rear Delt Row;Zug;Langhantel;Mit Vorerfahrung;nein;nein;nein;Barbell_Rear_Delt_Row;exact
+barbell-reverse-lunge;Langhantel-Ausfallschritt nach hinten;Barbell Reverse Lunge;Ausfallschritt;Langhantel;Mit Vorerfahrung;ja;nein;nein;;
+barbell-romanian-deadlift;Rumänisches Langhantel-Kreuzheben;Barbell Romanian Deadlift;Hüftscharnier;Langhantel;Mit Vorerfahrung;nein;nein;nein;Romanian_Deadlift;alias
+barbell-shrug;Langhantel-Shrugs;Barbell Shrug;Isolation;Langhantel;Für Einsteiger;nein;nein;nein;Barbell_Shrug;exact
+barbell-skullcrusher;Langhantel-Stirndrücken;Barbell Skullcrusher;Isolation;Langhantel, Hantelbank;Mit Vorerfahrung;nein;nein;nein;Lying_Triceps_Press;close
+barbell-snatch;Langhantel-Reißen;Barbell Snatch;Zug;Langhantel;Für Fortgeschrittene;nein;nein;nein;Snatch;alias
+barbell-spinal-jefferson-curl;Jefferson Curl mit Langhantel;Barbell Spinal Jefferson Curl;Dehnung;Langhantel;Mit Vorerfahrung;nein;nein;nein;;
+barbell-split-squat;Split Squat mit Langhantel;Barbell Split Squat;Ausfallschritt;Langhantel;Mit Vorerfahrung;ja;nein;nein;Barbell_Side_Split_Squat;close
+barbell-squat;Kniebeuge mit der Langhantel auf dem Rücken;Barbell Squat;Kniebeuge;Langhantel;Mit Vorerfahrung;nein;nein;nein;Barbell_Squat;exact
+barbell-step-up-knee-drive;Step-up mit Kniehub und Langhantel auf dem Rücken;Barbell Step Up Knee Drive;Ausfallschritt;Langhantel, Sprungbox;Mit Vorerfahrung;ja;nein;nein;;
+barbell-stiff-leg-deadlifts;Kreuzheben mit gestreckten Beinen und Langhantel;Barbell Stiff Leg Deadlifts;Hüftscharnier;Langhantel;Mit Vorerfahrung;nein;nein;nein;Stiff-Legged_Barbell_Deadlift;exact
+barbell-thruster;Thruster mit Langhantel;Barbell Thruster;Kniebeuge, Druck;Langhantel;Mit Vorerfahrung;nein;nein;nein;;
+barbell-upright-row;Aufrechtes Rudern mit Langhantel;Barbell Upright Row;Zug;Langhantel;Für Fortgeschrittene;nein;nein;nein;Upright_Barbell_Row;exact
+barbell-walking-lunge;Langhantel-Ausfallschritt im Gehen;Barbell Walking Lunge;Ausfallschritt;Langhantel;Für Fortgeschrittene;ja;nein;nein;Barbell_Walking_Lunge;exact
+barbell-wrist-curl;Langhantel-Handgelenkcurl;Barbell Wrist Curl;Isolation;Langhantel, Hantelbank;Für Einsteiger;nein;nein;nein;;
+battle-ropes;Battle Ropes;Battle Ropes;Ausdauer;Battle Ropes;Mit Vorerfahrung;nein;nein;nein;Battling_Ropes;alias
+bayesian-curl;Bayesian Curl;Bayesian Curl;Isolation;Kabelzug;Mit Vorerfahrung;nein;nein;nein;;
+bear-crawl;Bear Crawl;Bear Crawl;Ausdauer, Rumpf;Körpergewicht;Mit Vorerfahrung;nein;ja;ja;;
+behind-the-neck-press;Nackendrücken;Behind-the-Neck Press;Druck;Langhantel;Für Fortgeschrittene;nein;nein;nein;Push_Press_-_Behind_the_Neck;close
+belt-squat;Belt Squat;Belt Squat;Kniebeuge;Maschine;Für Einsteiger;nein;nein;nein;;
+bench-dips;Dips an der Hantelbank;Bench Dips;Druck;Hantelbank, Körpergewicht;Für Einsteiger;nein;nein;nein;Bench_Dips;exact
+bench-dragon-flag;Dragon Flag (an der Hantelbank verankert);Dragon Flag (bench-anchored);Rumpf;Hantelbank, Körpergewicht;Für Fortgeschrittene;nein;nein;nein;;
+bent-knee-soleus-raise;Wadenheben stehend mit gebeugten Knien;Bent-Knee Soleus Raise;Isolation;Körpergewicht, Sprungbox;Für Einsteiger;nein;nein;nein;;
+bicycle-crunches;Fahrrad-Crunch;Bicycle Crunches;Rumpf, Rotation;Körpergewicht;Für Einsteiger;nein;ja;ja;;
+bird-dog;Bird Dog;Bird Dog;Rumpf;Körpergewicht;Für Einsteiger;ja;ja;ja;;
+body-saw;Body Saw mit Gleitpads;Body Saw;Rumpf;Gleitpads;Für Fortgeschrittene;nein;ja;nein;;
+bodyweight-alternating-lateral-lunge;Seitlicher Ausfallschritt im Wechsel;Bodyweight Alternating Lateral Lunge;Ausfallschritt;Körpergewicht;Mit Vorerfahrung;ja;ja;ja;;
+bodyweight-alternating-reverse-lunges;Ausfallschritt nach hinten mit Körpergewicht im Seitenwechsel;Bodyweight Alternating Reverse Lunges;Ausfallschritt;Körpergewicht;Mit Vorerfahrung;ja;ja;ja;;
+bodyweight-box-squat;Kniebeuge auf die Box mit Körpergewicht;Bodyweight Box Squat;Kniebeuge;Körpergewicht, Sprungbox;Für Einsteiger;nein;nein;nein;;
+bodyweight-deadlift;Kreuzheben mit Körpergewicht;Bodyweight Deadlift;Hüftscharnier;Körpergewicht;Für Einsteiger;nein;ja;ja;;
+bodyweight-deficit-reverse-lunge;Ausfallschritt nach hinten aus dem Defizit;Bodyweight Deficit Reverse Lunge;Ausfallschritt;Körpergewicht, Sprungbox;Mit Vorerfahrung;ja;nein;nein;;
+bodyweight-donkey-calf-raise;Donkey Calf Raise mit Körpergewicht;Bodyweight Donkey Calf Raise;Isolation;Hantelbank, Körpergewicht, Sprungbox;Für Einsteiger;nein;nein;nein;Donkey_Calf_Raises;alias
+bodyweight-elevated-push-up;Defizit-Liegestütz auf zwei Boxen;Bodyweight Elevated Push Up;Druck;Körpergewicht, Sprungbox;Mit Vorerfahrung;nein;nein;nein;;
+bodyweight-hip-abduction;Hüftabduktion mit Körpergewicht;Bodyweight Hip Abduction;Hüftabduktion;Körpergewicht;Für Einsteiger;nein;ja;ja;Side_Leg_Raises;alias
+bodyweight-knee-push-ups;Knieliegestütz;Bodyweight Knee Push Ups;Druck;Körpergewicht;Für Einsteiger;nein;ja;ja;;
+bodyweight-reverse-lunge;Ausfallschritt nach hinten mit Körpergewicht (seitenweise);Bodyweight Reverse Lunge;Ausfallschritt;Körpergewicht;Für Einsteiger;ja;ja;ja;;
+bodyweight-russian-twist;Russian Twist mit Körpergewicht;Bodyweight Russian Twist;Rotation;Körpergewicht;Für Einsteiger;nein;ja;ja;Russian_Twist;close
+bodyweight-spinal-jefferson-curl;Jefferson Curl mit Körpergewicht;Bodyweight Spinal Jefferson Curl;Dehnung;Körpergewicht;Für Einsteiger;nein;ja;ja;;
+bodyweight-squat;Kniebeuge mit Körpergewicht;Bodyweight Squat;Kniebeuge;Körpergewicht;Für Einsteiger;nein;ja;ja;Bodyweight_Squat;exact
+bodyweight-squat-to-stand;Tiefe Kniebeuge im Wechsel mit Vorbeuge;Bodyweight Squat to Stand;Mobilität;Körpergewicht;Für Einsteiger;nein;ja;ja;;
+bodyweight-step-up;Step-up mit Körpergewicht auf die niedrige Box;Bodyweight Step-Up;Ausfallschritt;Körpergewicht, Sprungbox;Für Einsteiger;ja;nein;nein;;
+bounds;Diagonaler Sprunglauf;Bounds;Plyometrie;Körpergewicht;Mit Vorerfahrung;nein;ja;ja;;
+box-jump;Box Jump;Box Jump;Plyometrie;Körpergewicht, Sprungbox;Für Einsteiger;nein;nein;nein;;
+bradford-press;Bradford/Rocky Press;Bradford/Rocky Presses;Druck;Langhantel;Mit Vorerfahrung;nein;nein;nein;Bradford_Rocky_Presses;exact
+breaststroke-swim;Brustschwimmen;Breaststroke Swim;Ausdauer;Körpergewicht;Mit Vorerfahrung;nein;ja;ja;;
+broad-jump;Standweitsprung;Broad Jump;Plyometrie;Körpergewicht;Mit Vorerfahrung;nein;ja;ja;Side_Standing_Long_Jump;close
+broomstick-pass-throughs;Schulter-Pass-Through mit Besenstiel;Broomstick Pass-Throughs;Mobilität;Trainingsstab;Für Einsteiger;nein;nein;nein;;
+bulgarian-split-squat;Bulgarian Split Squat;Bulgarian Split Squat;Ausfallschritt;Hantelbank, Körpergewicht;Für Einsteiger;ja;nein;nein;;
+burpee;Burpee mit Liegestütz und Abschluss im Zehenstand;Burpee;Ausdauer;Körpergewicht;Mit Vorerfahrung;nein;ja;ja;Burpees;alias
+butterfly-swim;Delfinschwimmen;Butterfly Swim;Ausdauer;Körpergewicht;Für Fortgeschrittene;nein;ja;ja;;
+cable-30-degree-shrug;30-Grad-Shrugs am Kabelzug;Cable 30 Degree Shrug;Isolation;Kabelzug;Für Einsteiger;nein;nein;nein;Cable_Shrugs;alias
+cable-bar-curl;Bizepscurl am Kabelzug mit Stange;Cable Bar Curl;Isolation;Kabelzug;Für Einsteiger;nein;nein;nein;;
+cable-bar-face-pull;Face Pull am Kabelzug mit abgewinkelter Stange;Cable Bar Face Pull;Zug;Kabelzug;Für Einsteiger;nein;nein;nein;;
+cable-bar-pushdown;Trizepsdrücken am Kabelzug mit gerader Stange;Cable Bar Pushdown;Isolation;Kabelzug;Für Einsteiger;nein;nein;nein;;
+cable-bar-reverse-grip-curl;Reverse Curl am Kabelzug mit gerader Stange;Cable Bar Reverse Grip Curl;Isolation, Zug;Kabelzug;Für Einsteiger;nein;nein;nein;;
+cable-bench-chest-fly;Fliegende am Kabelzug sitzend;Cable Bench Chest Fly;Isolation;Hantelbank, Kabelzug;Für Einsteiger;nein;nein;nein;Flat_Bench_Cable_Flyes;alias
+cable-bench-press;Bankdrücken am Kabelzug;Cable Bench Press;Druck;Kabelzug;Für Einsteiger;nein;nein;nein;Seated_Cable_Shoulder_Press;close
+cable-bench-straight-leg-kickback;Glute Kickback mit gestrecktem Bein am Kabelzug (auf der Hantelbank);Cable Bench Straight Leg Kickback;Isolation;Hantelbank, Kabelzug;Für Einsteiger;ja;nein;nein;;
+cable-chest-press;Brustdrücken am Kabelzug stehend;Cable Chest Press;Druck;Kabelzug;Für Einsteiger;nein;nein;nein;Cable_Chest_Press;exact
+cable-chop;Holzhacker am Kabelzug von oben nach unten;Cable Chop;Rotation;Kabelzug;Mit Vorerfahrung;nein;nein;nein;;
+cable-crossover-rear-delt-fly;Reverse Fly am Kabelzug (über Kreuz, auf Schulterhöhe);Cable Rear Delt Fly (crossover, shoulder height);Isolation;Kabelzug;Für Einsteiger;nein;nein;nein;;
+cable-decline-bench-press;Negativdrücken am Kabelzug sitzend;Seated Cable Decline Press;Druck;Hantelbank, Kabelzug;Für Einsteiger;nein;nein;nein;;
+cable-external-rotation;Außenrotation am Kabelzug;Cable External Rotation;Isolation;Kabelzug;Für Einsteiger;nein;nein;nein;External_Rotation_with_Cable;exact
+cable-front-raise;Frontheben am Kabelzug;Cable Front Raise;Isolation;Kabelzug;Für Einsteiger;nein;nein;nein;Front_Cable_Raise;exact
+cable-high-to-low-fly;Fliegende am Kabelzug von oben nach unten;Cable High-to-Low Fly;Isolation, Druck;Kabelzug;Für Einsteiger;nein;nein;nein;;
+cable-hip-abduction;Hüftabduktion am Kabelzug mit Fersenführung;Cable Hip Abduction;Hüftabduktion, Isolation;Kabelzug;Für Einsteiger;nein;nein;nein;;
+cable-incline-bench-press;Schrägbankdrücken am Kabelzug;Cable Incline Bench Press;Druck;Hantelbank, Kabelzug;Für Einsteiger;nein;nein;nein;;
+cable-kickback;Glute Kickback am Kabelzug;Cable Kickback;Isolation;Kabelzug;Für Einsteiger;ja;nein;nein;;
+cable-low-single-arm-lateral-raise;Einarmiges Seitheben am unteren Kabelzug;Cable Low Single Arm Lateral Raise;Isolation;Kabelzug;Für Einsteiger;ja;nein;nein;Cable_Seated_Lateral_Raise;close
+cable-low-to-high-fly;Fliegende am Kabelzug von unten nach oben;Cable Low-to-High Fly;Isolation, Druck;Kabelzug;Mit Vorerfahrung;nein;nein;nein;;
+cable-overhead-press;Schulterdrücken am Kabelzug;Cable Overhead Press;Druck;Kabelzug;Für Einsteiger;nein;nein;nein;Alternating_Cable_Shoulder_Press;close
+cable-overhead-straight-bar-extensions;Trizepsstrecken über Kopf am Kabelzug mit gerader Stange;Cable Overhead Straight Bar Extensions;Isolation;Kabelzug;Für Einsteiger;nein;nein;nein;;
+cable-overhead-tricep-press;Trizepsstrecken über Kopf am Kabelzug mit Seil (tiefe Rolle);Cable Overhead Tricep Press;Isolation;Kabelzug;Mit Vorerfahrung;nein;nein;nein;;
+cable-pallof-press;Pallof Press am Kabelzug;Cable Pallof Press;Rumpf;Kabelzug;Für Einsteiger;nein;nein;nein;Pallof_Press;close
+cable-pec-fly;Butterfly am Kabelzug;Cable Pec Fly;Isolation;Kabelzug;Für Einsteiger;nein;nein;nein;;
+cable-pull-through;Pull-Through am Kabelzug;Cable Pull Through;Hüftscharnier;Kabelzug;Für Einsteiger;nein;nein;nein;Pull_Through;close
+cable-rope-hammer-curl;Hammer Curl am Kabelzug mit Seil;Cable Rope Hammer Curl;Isolation;Kabelzug;Für Einsteiger;nein;nein;nein;Cable_Hammer_Curls_-_Rope_Attachment;close
+cable-rope-kneeling-face-pull;Face Pull am Kabelzug mit Seil im Halbkniestand;Cable Rope Kneeling Face Pull;Zug;Kabelzug;Für Einsteiger;nein;nein;nein;;
+cable-rope-overhead-tricep-extension;Trizepsstrecken über Kopf am Kabelzug mit Seil (hohe Rolle);Cable Rope Overhead Tricep Extension;Isolation;Kabelzug;Für Einsteiger;nein;nein;nein;Cable_Rope_Overhead_Triceps_Extension;exact
+cable-rope-pullover;Überzüge am Kabelzug mit Seil;Cable Rope Pullover;Zug;Kabelzug;Für Einsteiger;nein;nein;nein;;
+cable-rope-pushdown;Trizepsdrücken am Kabelzug mit Seil;Cable Rope Pushdown;Isolation;Kabelzug;Für Einsteiger;nein;nein;nein;Triceps_Pushdown;close
+cable-rope-upright-row;Aufrechtes Rudern am Kabelzug mit Seil;Cable Rope Upright Row;Zug;Kabelzug;Für Einsteiger;nein;nein;nein;;
+cable-row-bar-standing-row;Rudern am Kabelzug im Neutralgriff stehend;Cable Row Bar Standing Row;Zug;Kabelzug;Für Einsteiger;nein;nein;nein;;
+cable-seated-rope-face-pull;Face Pull am Kabelzug mit Seil im Bodensitz;Cable Seated Rope Face Pull;Zug;Kabelzug;Für Einsteiger;nein;nein;nein;;
+cable-seated-single-arm-row;Einarmiges Rudern am Kabelzug sitzend;Seated Single-Arm Cable Row;Zug;Kabelzug;Für Einsteiger;ja;nein;nein;Seated_One-arm_Cable_Pulley_Rows;close
+cable-side-bend;Seitbeuge am Kabelzug;Cable Side Bend;Rumpf;Kabelzug;Für Einsteiger;ja;nein;nein;;
+cable-single-arm-high-row-bench-supported;Einarmiges Rudern am hohen Kabelzug, auf der Hantelbank sitzend (brustgestützt);Single-Arm High Cable Row, Seated on a Bench (chest-supported);Zug;Hantelbank, Kabelzug;Für Einsteiger;ja;nein;nein;;
+cable-single-arm-neutral-grip-row;Einarmiges Rudern am Kabelzug im Neutralgriff;Cable Single Arm Neutral Grip Row;Zug;Kabelzug;Für Einsteiger;ja;nein;nein;;
+cable-single-arm-rear-delt-row;Einarmiges Rudern am Kabelzug für die hintere Schulter;Cable Single Arm Rear Delt Row;Zug;Kabelzug;Mit Vorerfahrung;ja;nein;nein;Cable_Rope_Rear-Delt_Rows;close
+cable-single-arm-rope-pushdown;Einarmiges Trizepsdrücken am Kabelzug mit Seil;Cable Single Arm Rope Pushdown;Isolation;Kabelzug;Für Einsteiger;ja;nein;nein;;
+cable-single-arm-underhand-grip-row;Einarmiges Rudern am Kabelzug im Untergriff;Cable Single Arm Underhand Grip Row;Zug;Kabelzug;Für Einsteiger;ja;nein;nein;;
+cable-single-leg-laying-leg-curl;Einbeiniges Beinbeugen an der Maschine liegend;Machine Single Leg Lying Leg Curl;Isolation;Maschine;Für Einsteiger;ja;nein;nein;;
+cable-standing-low-to-high-wood-chopper;Holzhacker am Kabelzug stehend von unten nach oben;Cable Standing Low To High Wood Chopper;Rotation;Kabelzug;Mit Vorerfahrung;nein;nein;nein;;
+cable-standing-single-arm-chest-press;Einarmiges Brustdrücken am Kabelzug stehend;Cable Standing Single Arm Chest Press;Druck;Kabelzug;Für Einsteiger;ja;nein;nein;;
+cable-supinating-row;Einarmiges Rudern am Kabelzug mit Griffdrehung;Cable Supinating Row;Zug;Kabelzug;Für Einsteiger;nein;nein;nein;;
+cable-tricep-kickback;Einarmiger Trizeps-Kickback am Kabelzug;Cable Tricep Kickback;Isolation;Kabelzug;Für Einsteiger;ja;nein;nein;;
+cable-upright-row;Aufrechtes Rudern am Kabelzug;Cable Upright Row;Zug;Kabelzug;Für Einsteiger;nein;nein;nein;Upright_Cable_Row;exact
+cable-wood-chopper;Holzhacker am Kabelzug auf Brusthöhe;Cable Wood Chopper;Rotation;Kabelzug;Für Einsteiger;nein;nein;nein;;
+cable-wrist-curl;Handgelenkcurl am Kabelzug;Cable Wrist Curl;Isolation;Kabelzug;Für Einsteiger;nein;nein;nein;Cable_Wrist_Curl;exact
+calf-raise-seated;Wadenheben an der Maschine sitzend (Pause oben);Machine Seated Calf Raise;Isolation;Maschine;Für Einsteiger;nein;nein;nein;Seated_Calf_Raise;close
+captains-chair-knee-raise;Knieheben am Captain's Chair;Captain's Chair Knee Raise;Rumpf;Körpergewicht, Dip-Barren;Für Einsteiger;nein;nein;nein;;
+cat-camel;Katze-Kuh;Cat-Camel;Mobilität;Körpergewicht;Für Einsteiger;nein;ja;ja;;
+chest-supported-dumbbell-row;Brustgestütztes Kurzhantelrudern im Neutralgriff;Chest-Supported Dumbbell Row;Zug;Hantelbank, Kurzhantel;Für Einsteiger;nein;nein;nein;;
+chest-supported-t-bar-row;Brustgestütztes T-Bar-Rudern;Chest-Supported T-Bar Row;Zug;Maschine;Für Einsteiger;nein;nein;nein;Lying_T-Bar_Row;alias
+chin-ups;Klimmzug im Untergriff;Chin Ups;Zug;Körpergewicht, Klimmzugstange;Mit Vorerfahrung;nein;nein;nein;Chin-Up;exact
+close-grip-barbell-curl;Enger Langhantel-Bizepscurl;Close-Grip Barbell Curl;Isolation;Langhantel;Für Einsteiger;nein;nein;nein;Close-Grip_Standing_Barbell_Curl;close
+close-grip-incline-push-up;Enger Liegestütz mit erhöhten Händen;Incline Push-Up Close-Grip;Druck;Hantelbank, Körpergewicht;Für Einsteiger;nein;nein;nein;Incline_Push-Up_Close-Grip;exact
+controlled-forearm-pronation-supination;Kontrollierte Pronation und Supination des Unterarms;Controlled Forearm Pronation and Supination;Isolation;Kurzhantel;Für Einsteiger;nein;ja;ja;;
+copenhagen-plank;Copenhagen Plank;Copenhagen Plank;Rumpf;Hantelbank;Für Fortgeschrittene;ja;nein;nein;;
+cossack-squat;Kosaken-Kniebeuge;Cossack Squat;Kniebeuge, Mobilität;Körpergewicht;Mit Vorerfahrung;ja;ja;ja;;
+cross-body-cable-tricep-extension;Einarmiges diagonales Trizepsstrecken am Kabelzug;Cross-Body Cable Tricep Extension;Isolation;Kabelzug;Mit Vorerfahrung;ja;nein;nein;;
+cross-body-hammer-curl;Cross-Body Hammer Curl;Cross-Body Hammer Curl;Isolation;Kurzhantel;Für Einsteiger;ja;ja;ja;Cross_Body_Hammer_Curl;exact
+crunches;Crunch;Crunches;Rumpf;Körpergewicht;Für Einsteiger;nein;ja;ja;Crunches;exact
+cuban-press;Cuban Press;Cuban Press;Druck;Kurzhantel;Mit Vorerfahrung;nein;ja;ja;Cuban_Press;exact
+cycling-cooldown;Ausfahren auf dem Fahrrad;Cycling Cooldown;Ausdauer;Fahrrad;Für Einsteiger;nein;nein;nein;;
+cycling-intervals;Intervalltraining auf dem Fahrrad;Cycling Intervals;Ausdauer;Fahrrad;Mit Vorerfahrung;nein;nein;nein;;
+cycling-sprint;Sprint auf dem Fahrrad;Cycling Sprint;Ausdauer;Fahrrad;Mit Vorerfahrung;nein;nein;nein;;
+cycling-warmup;Einfahren auf dem Fahrrad;Cycling Warmup;Ausdauer;Fahrrad;Für Einsteiger;nein;nein;nein;;
+dead-bug;Dead Bug;Dead Bug;Rumpf;Körpergewicht;Für Einsteiger;ja;ja;ja;Dead_Bug;exact
+dead-bug-weighted;Dead Bug (mit Zusatzgewicht);Dead Bug (Weighted);Rumpf;Kurzhantel;Mit Vorerfahrung;ja;ja;ja;;
+dead-hang;Passives Hängen;Dead Hang;Isolation, Dehnung;Körpergewicht, Klimmzugstange;Für Einsteiger;nein;nein;nein;;
+decline-barbell-bench-press;Langhantel-Negativbankdrücken;Decline Barbell Bench Press;Druck;Langhantel, Hantelbank;Mit Vorerfahrung;nein;nein;nein;Decline_Barbell_Bench_Press;exact
+decline-crunch;Crunch auf der Negativbank;Decline Crunch;Rumpf;Hantelbank, Körpergewicht;Für Einsteiger;nein;nein;nein;Decline_Crunch;exact
+decline-machine-chest-press;Negativ-Brustpresse;Decline Machine Chest Press;Druck;Maschine;Für Einsteiger;nein;nein;nein;;
+decline-push-up;Negativ-Liegestütz;Decline Push Up;Druck;Körpergewicht, Sprungbox;Für Einsteiger;nein;nein;nein;Decline_Push-Up;exact
+decline-sit-up;Sit-up auf der Negativbank;Decline Sit-Up;Rumpf;Hantelbank, Körpergewicht;Für Einsteiger;nein;nein;nein;;
+deficit-barbell-romanian-deadlift;Rumänisches Langhantel-Kreuzheben aus dem Defizit;Romanian Deadlift from Deficit;Hüftscharnier;Langhantel, Hantelscheibe;Mit Vorerfahrung;nein;nein;nein;Romanian_Deadlift_from_Deficit;exact
+deficit-deadlift;Kreuzheben aus dem Defizit;Deficit Deadlift;Hüftscharnier;Langhantel, Sprungbox;Für Fortgeschrittene;nein;nein;nein;Deficit_Deadlift;exact
+deficit-dumbbell-romanian-deadlift;Rumänisches Kurzhantel-Kreuzheben aus dem Defizit;Deficit Dumbbell Romanian Deadlift;Hüftscharnier;Sprungbox, Kurzhantel;Mit Vorerfahrung;nein;nein;nein;;
+devil-press;Devil Press;Devil Press;Hüftscharnier, Druck;Kurzhantel;Für Fortgeschrittene;nein;ja;ja;;
+diamond-push-ups;Enger Liegestütz;Close-Grip Push-Up;Druck;Körpergewicht;Für Einsteiger;nein;ja;ja;;
+dip-bar-knee-raise;Knieheben am Dip-Barren;Dip-Bar Knee Raise;Rumpf;Körpergewicht, Dip-Barren;Für Einsteiger;nein;nein;nein;;
+double-kettlebell-clean-and-press;Kettlebell-Umsetzen und Drücken (zwei Kettlebells);Kettlebell Clean & Press (Double);Hüftscharnier, Druck;Kettlebell;Für Fortgeschrittene;nein;ja;ja;;
+dumbbell-alternating-forward-lunge;Abwechselnder Ausfallschritt nach vorn mit Kurzhanteln;Dumbbell Alternating Forward Lunge;Ausfallschritt;Kurzhantel;Mit Vorerfahrung;ja;ja;ja;;
+dumbbell-back-extension;Kurzhantel-Rückenstrecken auf der 45-Grad-Bank;Dumbbell Back Extension;Hüftscharnier;Hantelbank, Kurzhantel;Mit Vorerfahrung;nein;nein;nein;;
+dumbbell-bench-press;Kurzhantel-Bankdrücken;Dumbbell Bench Press;Druck;Hantelbank, Kurzhantel;Für Einsteiger;nein;nein;nein;Dumbbell_Bench_Press;exact
+dumbbell-bulgarian-split-squat;Bulgarian Split Squat mit Kurzhanteln;Dumbbell Bulgarian Split Squat;Kniebeuge;Sprungbox, Kurzhantel;Mit Vorerfahrung;ja;nein;nein;;
+dumbbell-chest-fly;Kurzhantel-Fliegende;Dumbbell Chest Fly;Isolation;Hantelbank, Kurzhantel;Für Einsteiger;nein;nein;nein;;
+dumbbell-close-grip-push-up;Enger Liegestütz auf einer Kurzhantel;Close-Grip Push-Up off a Dumbbell;Druck;Kurzhantel;Mit Vorerfahrung;nein;ja;ja;;
+dumbbell-concentration-curl;Konzentrationscurl mit Kurzhantel;Dumbbell Concentration Curl;Isolation;Hantelbank, Kurzhantel;Für Einsteiger;ja;nein;nein;Concentration_Curls;alias
+dumbbell-cossack-squat;Kurzhantel-Kosaken-Kniebeuge;Dumbbell Cossack Squat;Kniebeuge, Mobilität;Kurzhantel;Mit Vorerfahrung;ja;ja;ja;;
+dumbbell-cross-body-romanian-deadlift;Einarmiges rumänisches Kreuzheben mit Kurzhantel über Kreuz;Dumbbell Cross Body Romanian Deadlift;Hüftscharnier;Kurzhantel;Mit Vorerfahrung;ja;ja;ja;;
+dumbbell-curl;Kurzhantel-Bizepscurl stehend;Dumbbell Curl;Isolation;Kurzhantel;Für Einsteiger;nein;ja;ja;Dumbbell_Alternate_Bicep_Curl;close
+dumbbell-deadlift;Kurzhantel-Kreuzheben;Dumbbell Deadlift;Hüftscharnier;Kurzhantel;Für Einsteiger;nein;ja;ja;;
+dumbbell-decline-bench-press;Kurzhantel-Negativbankdrücken;Dumbbell Decline Bench Press;Druck;Hantelbank, Kurzhantel;Für Einsteiger;nein;nein;nein;Decline_Dumbbell_Bench_Press;exact
+dumbbell-decline-chest-fly;Kurzhantel-Fliegende auf der Negativbank;Dumbbell Decline Chest Fly;Isolation;Hantelbank, Kurzhantel;Für Einsteiger;nein;nein;nein;Decline_Dumbbell_Flyes;alias
+dumbbell-decline-crunch-behind-head;Negativ-Crunch mit Kurzhantel (hinter dem Kopf);Dumbbell Decline Crunch (Behind Head);Rumpf;Hantelbank, Kurzhantel;Mit Vorerfahrung;nein;nein;nein;;
+dumbbell-decline-skullcrusher;Kurzhantel-Stirndrücken auf der Negativbank;Dumbbell Decline Skullcrusher;Isolation;Hantelbank, Kurzhantel;Für Einsteiger;nein;nein;nein;Decline_Dumbbell_Triceps_Extension;alias
+dumbbell-farmer-carry;Farmer's Walk mit Kurzhanteln;Dumbbell Farmer Carry;Tragen;Kurzhantel;Für Einsteiger;nein;ja;ja;Farmers_Walk;close
+dumbbell-feet-elevated-glute-bridge;Kurzhantel-Beckenheben mit erhöhten Füßen;Dumbbell Feet Elevated Glute Bridge;Hüftscharnier;Sprungbox, Kurzhantel;Für Einsteiger;nein;nein;nein;;
+dumbbell-figure-four-heels-elevated-hip-thrust;Figure-Four Hip Thrust mit Kurzhantel und erhöhter Ferse;Dumbbell Figure Four Heels Elevated Hip Thrust;Hüftscharnier;Hantelbank, Kurzhantel, Hantelscheibe;Mit Vorerfahrung;ja;nein;nein;;
+dumbbell-front-raise;Kurzhantel-Frontheben;Dumbbell Front Raise;Isolation;Kurzhantel;Für Einsteiger;nein;ja;ja;Front_Dumbbell_Raise;exact
+dumbbell-front-squat;Kurzhantel-Frontkniebeuge;Dumbbell Front Squat;Kniebeuge;Kurzhantel;Für Einsteiger;nein;ja;ja;;
+dumbbell-front-squat-tempo;Kurzhantel-Frontkniebeuge (mit Tempovorgabe);Dumbbell Front Squat (Tempo);Kniebeuge;Kurzhantel;Mit Vorerfahrung;nein;ja;ja;;
+dumbbell-goblet-alternating-curtsy-lunge;Abwechselnder gekreuzter Goblet-Ausfallschritt mit Kurzhantel;Dumbbell Goblet Alternating Curtsy Lunge;Ausfallschritt;Kurzhantel;Mit Vorerfahrung;ja;ja;ja;;
+dumbbell-goblet-bulgarian-split-squat;Bulgarian Split Squat mit Kurzhantel im Goblet-Griff;Dumbbell Goblet Bulgarian Split Squat;Ausfallschritt;Hantelbank, Kurzhantel;Mit Vorerfahrung;ja;nein;nein;;
+dumbbell-goblet-forward-lunge;Goblet-Ausfallschritt nach vorn mit Kurzhantel;Dumbbell Goblet Forward Lunge;Ausfallschritt;Kurzhantel;Für Einsteiger;ja;ja;ja;;
+dumbbell-goblet-reverse-lunge;Ausfallschritt nach hinten mit Kurzhantel im Goblet-Griff;Dumbbell Goblet Reverse Lunge;Ausfallschritt;Kurzhantel;Für Einsteiger;ja;ja;ja;;
+dumbbell-goblet-split-squat;Split Squat mit Kurzhantel im Goblet-Griff;Dumbbell Goblet Split Squat;Ausfallschritt;Kurzhantel;Für Einsteiger;ja;ja;ja;;
+dumbbell-goblet-squat;Goblet Squat mit Kurzhantel;Dumbbell Goblet Squat;Kniebeuge;Kurzhantel;Für Einsteiger;nein;ja;ja;;
+dumbbell-good-morning;Good Morning mit Kurzhantel;Dumbbell Good Morning;Hüftscharnier;Kurzhantel;Mit Vorerfahrung;nein;ja;ja;;
+dumbbell-halo;Kurzhantel-Halo;Dumbbell Halo;Mobilität;Kurzhantel;Mit Vorerfahrung;nein;ja;ja;;
+dumbbell-hammer-curl;Hammer Curl mit Kurzhanteln;Dumbbell Hammer Curl;Isolation;Kurzhantel;Für Einsteiger;nein;ja;ja;Hammer_Curls;close
+dumbbell-hammer-preacher-curl;Scott-Curl im Hammergriff mit Kurzhanteln;Dumbbell Hammer Preacher Curl;Isolation;Hantelbank, Kurzhantel;Für Einsteiger;nein;nein;nein;Preacher_Hammer_Dumbbell_Curl;exact
+dumbbell-heels-elevated-hip-thrust;Hip Thrust mit Kurzhantel und erhöhten Füßen;Dumbbell Feet-Elevated Hip Thrust;Hüftscharnier;Hantelbank, Kurzhantel, Hantelscheibe;Für Einsteiger;nein;nein;nein;;
+dumbbell-incline-bench-press;Kurzhantel-Schrägbankdrücken;Dumbbell Incline Bench Press;Druck;Hantelbank, Kurzhantel;Für Einsteiger;nein;nein;nein;Incline_Dumbbell_Press;alias
+dumbbell-incline-chest-fly;Kurzhantel-Fliegende auf der Schrägbank;Dumbbell Incline Chest Fly;Isolation;Hantelbank, Kurzhantel;Für Einsteiger;nein;nein;nein;Incline_Dumbbell_Flyes;alias
+dumbbell-incline-curl;Schrägbank-Curl mit Kurzhanteln;Dumbbell Incline Curl;Isolation;Hantelbank, Kurzhantel;Für Einsteiger;nein;nein;nein;Alternate_Incline_Dumbbell_Curl;close
+dumbbell-incline-front-raise;Kurzhantel-Frontheben auf der Schrägbank;Dumbbell Incline Front Raise;Isolation;Hantelbank, Kurzhantel;Für Einsteiger;nein;nein;nein;Front_Incline_Dumbbell_Raise;exact
+dumbbell-incline-hammer-curl;Schrägbank-Hammer-Curl mit Kurzhanteln;Dumbbell Incline Hammer Curl;Isolation;Hantelbank, Kurzhantel;Für Einsteiger;nein;nein;nein;Incline_Hammer_Curls;alias
+dumbbell-incline-row;Kurzhantelrudern auf der Schrägbank mit Zug zur Hüfte;Dumbbell Incline Row;Zug;Hantelbank, Kurzhantel;Für Einsteiger;nein;nein;nein;Dumbbell_Incline_Row;exact
+dumbbell-lateral-lunge;Seitlicher Ausfallschritt mit Kurzhanteln;Dumbbell Lateral Lunge;Ausfallschritt;Kurzhantel;Für Einsteiger;ja;ja;ja;;
+dumbbell-lateral-raise;Kurzhantel-Seitheben stehend;Dumbbell Lateral Raise;Isolation;Kurzhantel;Für Einsteiger;nein;ja;ja;;
+dumbbell-laying-reverse-fly;Brustgestütztes Kurzhantelrudern für die hintere Schulter;Chest-Supported Dumbbell Rear-Delt Row;Zug;Hantelbank, Kurzhantel;Für Einsteiger;nein;nein;nein;;
+dumbbell-leg-curl;Kurzhantel-Beinbeugen in Bauchlage auf der Flachbank;Dumbbell Leg Curl;Isolation;Hantelbank, Kurzhantel;Für Einsteiger;nein;nein;nein;;
+dumbbell-lying-single-arm-rear-lateral-raise;Einarmiges Kurzhantel-Seitheben liegend (hintere Schulter);Dumbbell Lying One-Arm Rear Lateral Raise;Isolation;Hantelbank, Kurzhantel;Mit Vorerfahrung;ja;nein;nein;Dumbbell_Lying_One-Arm_Rear_Lateral_Raise;exact
+dumbbell-neutral-grip-bent-over-row;Vorgebeugtes Kurzhantelrudern im Neutralgriff;Bent Over Two-Dumbbell Row Palms In;Zug;Kurzhantel;Für Einsteiger;nein;ja;ja;Bent_Over_Two-Dumbbell_Row;close
+dumbbell-neutral-high-incline-bench-press;Steiles Kurzhantel-Schrägbankdrücken im Neutralgriff;Dumbbell Neutral High Incline Bench Press;Druck;Hantelbank, Kurzhantel;Für Einsteiger;nein;nein;nein;;
+dumbbell-overhead-squat;Overhead Squat mit Kurzhanteln;Dumbbell Overhead Squat;Kniebeuge;Kurzhantel;Für Fortgeschrittene;nein;ja;ja;;
+dumbbell-preacher-curl;Scott-Curl mit Kurzhanteln;Dumbbell Preacher Curl;Isolation;Hantelbank, Kurzhantel;Für Einsteiger;nein;nein;nein;One_Arm_Dumbbell_Preacher_Curl;close
+dumbbell-pullover;Kurzhantel-Überzüge;Dumbbell Pullover;Zug;Hantelbank, Kurzhantel;Mit Vorerfahrung;nein;nein;nein;;
+dumbbell-push-press;Push Press mit Kurzhanteln;Dumbbell Push Press;Druck;Kurzhantel;Mit Vorerfahrung;nein;ja;ja;;
+dumbbell-rear-delt-fly;Reverse Fly mit Kurzhanteln im vorgebeugten Stand;Dumbbell Rear Delt Fly;Isolation;Kurzhantel;Für Einsteiger;nein;ja;ja;;
+dumbbell-reverse-lunge;Kurzhantel-Ausfallschritt nach hinten;Dumbbell Rear Lunge;Ausfallschritt;Kurzhantel;Mit Vorerfahrung;ja;ja;ja;Dumbbell_Rear_Lunge;exact
+dumbbell-row-bilateral;Beidarmiges Kurzhantelrudern vorgebeugt;Dumbbell Row Bilateral;Zug;Kurzhantel;Für Einsteiger;nein;ja;ja;;
+dumbbell-row-unilateral;Einarmiges Kurzhantelrudern mit Hand und Knie auf der Bank;Dumbbell Row Unilateral;Zug;Hantelbank, Kurzhantel;Für Einsteiger;ja;nein;nein;;
+dumbbell-russian-twist;Russian Twist mit Kurzhantel;Dumbbell Russian Twist;Rotation;Kurzhantel;Mit Vorerfahrung;nein;ja;ja;;
+dumbbell-seated-full-lateral-raise;Kurzhantel-Seitheben sitzend bis über Kopf;Dumbbell Seated Full Lateral Raise;Isolation;Hantelbank, Kurzhantel;Für Einsteiger;nein;nein;nein;Seated_Side_Lateral_Raise;alias
+dumbbell-seated-lateral-raises;Kurzhantel-Seitheben sitzend;Dumbbell Seated Lateral Raises;Isolation;Hantelbank, Kurzhantel;Für Einsteiger;nein;nein;nein;;
+dumbbell-seated-overhead-press;Kurzhantel-Schulterdrücken sitzend;Dumbbell Seated Overhead Press;Druck;Hantelbank, Kurzhantel;Für Einsteiger;nein;nein;nein;Dumbbell_Shoulder_Press;close
+dumbbell-seated-overhead-tricep-extension;Beidhändiges Kurzhantel-Trizepsstrecken über Kopf sitzend;Dumbbell Seated Overhead Tricep Extension;Isolation;Hantelbank, Kurzhantel;Mit Vorerfahrung;nein;nein;nein;;
+dumbbell-seated-rear-delt-fly;Reverse Fly mit Kurzhanteln sitzend;Dumbbell Seated Rear Delt Fly;Isolation;Sprungbox, Kurzhantel;Für Einsteiger;nein;nein;nein;;
+dumbbell-seated-shrug;Kurzhantel-Shrugs sitzend;Dumbbell Seated Shrug;Isolation;Hantelbank, Kurzhantel;Für Einsteiger;nein;nein;nein;;
+dumbbell-shrug;Kurzhantel-Shrugs stehend;Dumbbell Shrug;Isolation;Kurzhantel;Für Einsteiger;nein;ja;ja;Dumbbell_Shrug;exact
+dumbbell-side-bend;Kurzhantel-Seitbeuge;Dumbbell Side Bend;Rumpf;Kurzhantel;Für Einsteiger;ja;ja;ja;Dumbbell_Side_Bend;exact
+dumbbell-side-plank;Kurzhantel-Seitstütz;Dumbbell Side Plank;Rumpf;Kurzhantel;Mit Vorerfahrung;ja;ja;ja;;
+dumbbell-single-arm-chest-press;Einarmiges Kurzhantel-Bankdrücken (freie Hand an der Hüfte);Dumbbell Single Arm Chest Press;Druck;Hantelbank, Kurzhantel;Für Einsteiger;ja;nein;nein;;
+dumbbell-single-arm-clean-and-press;Einarmiges Umsetzen und Drücken mit Kurzhantel;Dumbbell Single Arm Clean And Press;Hüftscharnier, Druck;Kurzhantel;Für Fortgeschrittene;ja;ja;ja;;
+dumbbell-single-arm-incline-bench-preacher-curl;Einarmiger Scott-Curl mit Kurzhantel an der Schrägbanklehne;Single-Arm Dumbbell Preacher Curl on an Incline Bench Backrest;Isolation;Hantelbank, Kurzhantel;Für Einsteiger;ja;nein;nein;;
+dumbbell-single-arm-neutral-overhead-press;Einarmiges Kurzhantel-Schulterdrücken im Neutralgriff;Dumbbell Single Arm Neutral Overhead Press;Druck;Kurzhantel;Für Einsteiger;ja;ja;ja;Standing_Palm-In_One-Arm_Dumbbell_Press;alias
+dumbbell-single-arm-row;Einarmiges Kurzhantelrudern im Schrittstand mit Hand auf der Bank;Dumbbell Single Arm Row;Zug;Hantelbank, Kurzhantel;Für Einsteiger;ja;nein;nein;One-Arm_Dumbbell_Row;exact
+dumbbell-single-arm-upright-row;Einarmiges aufrechtes Rudern mit Kurzhantel;Dumbbell Single Arm Upright Row;Zug;Kurzhantel;Für Einsteiger;ja;ja;ja;Dumbbell_One-Arm_Upright_Row;exact
+dumbbell-single-leg-calf-raise;Einbeiniges Kurzhantel-Wadenheben;Dumbbell Single Leg Calf Raise;Isolation;Kurzhantel, Kniebeugenständer, Hantelscheibe;Für Einsteiger;ja;nein;nein;Calf_Raise_On_A_Dumbbell;close
+dumbbell-single-leg-hip-thrust;Einbeiniger Hip Thrust mit Kurzhantel;Dumbbell Single Leg Hip Thrust;Hüftscharnier, Isolation;Hantelbank, Kurzhantel;Mit Vorerfahrung;ja;nein;nein;;
+dumbbell-situp;Kurzhantel-Sit-up;Dumbbell Situp;Rumpf;Kurzhantel;Mit Vorerfahrung;nein;ja;ja;;
+dumbbell-skullcrusher;Kurzhantel-Stirndrücken;Dumbbell Skullcrusher;Isolation;Hantelbank, Kurzhantel;Für Einsteiger;nein;nein;nein;Lying_Dumbbell_Tricep_Extension;alias
+dumbbell-spinal-jefferson-curl;Jefferson Curl mit Kurzhanteln;Dumbbell Spinal Jefferson Curl;Dehnung;Kurzhantel;Mit Vorerfahrung;nein;ja;ja;;
+dumbbell-squat;Kurzhantel-Kniebeuge;Dumbbell Squat;Kniebeuge;Kurzhantel;Mit Vorerfahrung;nein;ja;ja;Dumbbell_Squat;exact
+dumbbell-standing-single-arm-curl;Einarmiger Kurzhantel-Bizepscurl stehend;Dumbbell Standing Single Arm Curl;Isolation;Kurzhantel;Für Einsteiger;ja;ja;ja;;
+dumbbell-standing-single-arm-hammer-curl;Einarmiger Hammer Curl stehend mit Kurzhantel;Dumbbell Standing Single Arm Hammer Curl;Isolation;Kurzhantel;Für Einsteiger;ja;ja;ja;;
+dumbbell-step-up-high;Kurzhantel-Step-up mit Kniehub (hohe Box);Dumbbell Step-Up (High);Ausfallschritt;Sprungbox, Kurzhantel;Mit Vorerfahrung;ja;nein;nein;;
+dumbbell-step-up-low;Kurzhantel-Step-up (niedrige Box);Dumbbell Step-Up (Low);Ausfallschritt;Sprungbox, Kurzhantel;Für Einsteiger;ja;nein;nein;Dumbbell_Step_Ups;alias
+dumbbell-stiff-leg-deadlift;Kurzhantel-Kreuzheben mit gestreckten Beinen;Stiff-Legged Dumbbell Deadlift;Hüftscharnier;Kurzhantel;Mit Vorerfahrung;nein;ja;ja;Stiff-Legged_Dumbbell_Deadlift;exact
+dumbbell-suitcase-carry;Suitcase Carry mit Kurzhantel;Dumbbell Suitcase Carry;Tragen;Kurzhantel;Mit Vorerfahrung;ja;ja;ja;;
+dumbbell-sumo-squat;Kurzhantel-Sumo-Kniebeuge;Dumbbell Sumo Squat;Kniebeuge;Kurzhantel;Für Einsteiger;nein;ja;ja;Plie_Dumbbell_Squat;alias
+dumbbell-superman;Kurzhantel-Superman;Dumbbell Superman;Rumpf;Kurzhantel, Wand;Für Einsteiger;nein;ja;ja;;
+dumbbell-thruster;Thruster mit Kurzhanteln;Dumbbell Thruster;Druck;Kurzhantel;Mit Vorerfahrung;nein;ja;ja;;
+dumbbell-tibialis-raise;Tibialis Raise mit Kurzhantel;Dumbbell Tibialis Raise;Isolation;Hantelbank, Kurzhantel;Für Einsteiger;nein;nein;nein;;
+dumbbell-tricep-kickback;Kurzhantel-Trizeps-Kickback;Dumbbell Tricep Kickback;Isolation;Kurzhantel;Für Einsteiger;ja;ja;ja;Tricep_Dumbbell_Kickback;exact
+dumbbell-turkish-get-up;Turkish Get-up mit Kurzhantel;Turkish Get-Up (Dumbbell);Rumpf, Mobilität;Kurzhantel;Mit Vorerfahrung;ja;ja;ja;;
+dumbbell-upright-row;Aufrechtes Rudern mit Kurzhanteln;Dumbbell Upright Row;Zug;Kurzhantel;Für Einsteiger;nein;ja;ja;Standing_Dumbbell_Upright_Row;alias
+dumbbell-walking-lunges;Kurzhantel-Ausfallschritt im Gehen;Dumbbell Walking Lunges;Ausfallschritt;Kurzhantel;Für Fortgeschrittene;ja;ja;ja;;
+dumbbell-windmill;Kurzhantel-Windmill;Dumbbell Windmill;Hüftscharnier, Rotation;Kurzhantel;Mit Vorerfahrung;ja;ja;ja;;
+dumbbell-wrist-curl;Kurzhantel-Handgelenkcurl;Dumbbell Wrist Curl;Isolation;Hantelbank, Kurzhantel;Für Einsteiger;nein;nein;nein;Seated_Dumbbell_Palms-Up_Wrist_Curl;close
+dumbbell-wrist-extension;Kurzhantel-Handgelenkstrecken;Dumbbell Wrist Extension;Isolation;Hantelbank, Kurzhantel;Für Einsteiger;nein;nein;nein;Seated_Dumbbell_Palms-Down_Wrist_Curl;close
+eccentric-calf-lowers;Exzentrisches Fersenabsenken;Eccentric Calf Lowers;Isolation;Körpergewicht, Sprungbox;Für Einsteiger;nein;nein;nein;;
+eccentric-nordic-assisted;Nordic Hamstring Curl exzentrisch (mit Unterstützung);Eccentric Nordic (Assisted);Isolation;Körpergewicht;Für Fortgeschrittene;nein;ja;ja;;
+elbow-side-plank;Seitstütz auf dem Unterarm;Elbow Side Plank;Rumpf;Körpergewicht;Für Einsteiger;ja;ja;ja;Side_Bridge;alias
+elliptical;Crosstrainer;Elliptical;Ausdauer;Maschine;Für Einsteiger;nein;nein;nein;Elliptical_Trainer;alias
+ez-bar-preacher-curl;Scott-Curl mit SZ-Stange;EZ Bar Preacher Curl;Isolation;Langhantel, Hantelbank;Für Einsteiger;nein;nein;nein;;
+ez-bar-reverse-preacher-curl;Scott-Curl im Obergriff mit SZ-Stange;EZ Bar Reverse Preacher Curl;Isolation;Langhantel, Hantelbank;Für Einsteiger;nein;nein;nein;;
+ez-bar-skullcrusher;Stirndrücken mit SZ-Stange;EZ Bar Skullcrusher;Isolation;Langhantel, Hantelbank;Für Einsteiger;nein;nein;nein;EZ-Bar_Skullcrusher;exact
+ez-bar-upright-row;Aufrechtes Rudern mit SZ-Stange;EZ-Bar Upright Row;Zug;Langhantel;Mit Vorerfahrung;nein;nein;nein;;
+fire-hydrants;Fire Hydrant;Fire Hydrants;Hüftabduktion;Körpergewicht;Für Einsteiger;nein;ja;ja;;
+floor-press;Floor Press mit Kurzhanteln;Floor Press;Druck;Kurzhantel;Für Einsteiger;nein;ja;ja;Dumbbell_Floor_Press;alias
+foot-assisted-pull-up;Klimmzug mit Fußunterstützung;Foot-Assisted Pull-Up;Zug;Langhantel, Kniebeugenständer;Für Einsteiger;nein;nein;nein;;
+forward-lunge;Ausfallschritt nach vorn;Forward Lunge;Ausfallschritt;Körpergewicht;Für Einsteiger;ja;ja;ja;;
+freestyle-swim;Kraulschwimmen;Freestyle Swim;Ausdauer;Körpergewicht;Mit Vorerfahrung;nein;ja;ja;;
+frog-pump;Frog Pump;Frog Pump;Hüftscharnier;Körpergewicht;Für Einsteiger;nein;ja;ja;;
+frog-rock-backs;Dynamische Froschdehnung;Frog Rock-Backs;Mobilität, Dehnung;Körpergewicht;Für Einsteiger;nein;ja;ja;;
+front-foot-elevated-split-squat;Split Squat mit Kurzhanteln und erhöhtem vorderem Fuß;Front-Foot-Elevated Split Squat;Ausfallschritt;Sprungbox, Kurzhantel;Mit Vorerfahrung;ja;nein;nein;;
+front-plank;Plank auf den Unterarmen;Front Plank on Elbows;Rumpf;Körpergewicht;Für Einsteiger;nein;ja;ja;Plank;alias
+front-raise-and-pullover;Frontheben und Überzüge;Front Raise And Pullover;Isolation;Kurzhantel;Mit Vorerfahrung;nein;ja;ja;;
+front-squat;Frontkniebeuge;Front Squat;Kniebeuge;Langhantel;Mit Vorerfahrung;nein;nein;nein;Front_Barbell_Squat;alias
+glute-bridge;Beckenheben;Glute Bridge;Hüftscharnier;Körpergewicht;Für Einsteiger;nein;ja;ja;;
+glute-kickback-machine;Glute Kickback an der Maschine;Glute Kickback Machine;Isolation;Maschine;Für Einsteiger;ja;nein;nein;;
+goblet-squat-prying-hold;Goblet Squat mit Kettlebell (Hüftöffnung im tiefen Sitz);Goblet Squat Prying Hold;Kniebeuge, Mobilität;Kettlebell;Für Einsteiger;nein;ja;ja;;
+good-mornings;Good Morning mit Körpergewicht;Good Mornings;Hüftscharnier;Körpergewicht;Für Einsteiger;nein;ja;ja;;
+half-kneeling-hip-flexor-rock;Dynamische Hüftbeuger-Dehnung halbkniend;Half-Kneeling Hip Flexor Rock;Dehnung, Mobilität;Körpergewicht;Für Einsteiger;nein;ja;ja;Kneeling_Hip_Flexor;close
+hammer-strength-high-row;High Row an der Maschine von Hammer Strength;Hammer Strength High Row;Zug;Maschine;Für Einsteiger;nein;nein;nein;;
+hammer-strength-iso-lateral-bench-press;Iso-laterales Bankdrücken an der Maschine sitzend (Hammer Strength);Iso-Lateral Bench Press (Hammer Strength);Druck;Maschine;Für Einsteiger;nein;nein;nein;;
+hammer-strength-iso-lateral-row;Iso-Lateral-Rudern an der Maschine von Hammer Strength;Hammer Strength Iso-Lateral Row;Zug;Maschine;Für Einsteiger;nein;nein;nein;;
+hammer-strength-single-arm-high-row;Einarmige High Row an der Maschine von Hammer Strength;Single-Arm Hammer Strength High Row;Zug;Maschine;Für Einsteiger;ja;nein;nein;;
+hammer-strength-single-arm-iso-lateral-row;Einarmiges Iso-Lateral-Rudern an der Maschine von Hammer Strength;Single-Arm Hammer Strength Iso-Lateral Row;Zug;Maschine;Für Einsteiger;ja;nein;nein;;
+hamstring-curl;Kurzhantel-Beinbeugen in Bauchlage am Boden;Hamstring Curl;Isolation;Kurzhantel;Mit Vorerfahrung;nein;ja;ja;;
+hand-plank;Plank auf den Händen;Hand Plank;Rumpf;Körpergewicht;Für Einsteiger;nein;ja;ja;;
+hang-clean;Umsetzen aus dem Hang;Hang Clean;Hüftscharnier, Zug;Langhantel;Mit Vorerfahrung;nein;nein;nein;Hang_Clean;exact
+hang-power-clean;Standumsetzen aus dem Hang;Hang Power Clean;Hüftscharnier, Zug;Langhantel;Mit Vorerfahrung;nein;nein;nein;;
+hang-snatch;Reißen aus dem Hang;Hang Snatch;Hüftscharnier, Zug;Langhantel;Für Fortgeschrittene;nein;nein;nein;Hang_Snatch;exact
+hanging-knee-raises;Hängendes Knieheben;Hanging Knee Raises;Rumpf;Körpergewicht, Klimmzugstange;Für Einsteiger;nein;nein;nein;;
+hanging-leg-raise;Hängendes Beinheben;Hanging Leg Raise;Rumpf;Körpergewicht, Klimmzugstange;Mit Vorerfahrung;nein;nein;nein;Hanging_Leg_Raise;exact
+heel-and-toe-walks;Fersen- und Zehengang;Heel and Toe Walks;Mobilität;Körpergewicht;Für Einsteiger;nein;ja;ja;;
+heel-elevated-dumbbell-front-squat;Kurzhantel-Frontkniebeuge mit erhöhten Fersen;Heel Elevated Dumbbell Front Squat;Kniebeuge;Kurzhantel, Hantelscheibe;Mit Vorerfahrung;nein;nein;nein;;
+high-knees-running;Kniehebelauf;High-Knees Running;Ausdauer, Plyometrie;Körpergewicht;Mit Vorerfahrung;nein;ja;ja;;
+hiking;Wandern;Hiking;Ausdauer;Körpergewicht, Stange;Für Einsteiger;nein;nein;nein;;
+hill-climb-repeats;Bergintervalle auf dem Fahrrad;Hill Climb Repeats;Ausdauer;Fahrrad;Mit Vorerfahrung;nein;nein;nein;;
+hip-circles;Hüftkreisen;Hip Circles;Mobilität;Körpergewicht;Für Einsteiger;nein;ja;ja;Standing_Hip_Circles;alias
+hip-hinge-drill;Hüftscharnier-Drill;Hip Hinge Drill;Hüftscharnier;Körpergewicht;Für Einsteiger;nein;ja;ja;;
+hip-hinge-speed-romanian-deadlift;Explosives rumänisches Kurzhantel-Kreuzheben;Hip Hinge Speed Romanian Deadlift;Hüftscharnier;Kurzhantel;Mit Vorerfahrung;nein;ja;ja;;
+hollow-body-hold;Hollow Body Hold;Hollow Body Hold;Rumpf;Körpergewicht;Mit Vorerfahrung;nein;ja;ja;;
+horizontal-leg-press-calf-press;Wadendrücken an der horizontalen Beinpresse;Calf Press;Isolation;Maschine;Für Einsteiger;nein;nein;nein;Calf_Press;exact
+incline-dumbbell-fly-with-twist;Kurzhantel-Fliegende auf der Schrägbank mit Drehung;Incline Dumbbell Flyes With A Twist;Druck;Hantelbank, Kurzhantel;Mit Vorerfahrung;nein;nein;nein;Incline_Dumbbell_Flyes_-_With_A_Twist;exact
+incline-machine-chest-press;Schrägbank-Brustpresse;Incline Machine Chest Press;Druck;Maschine;Für Einsteiger;nein;nein;nein;;
+incline-push-up;Liegestütz mit erhöhten Händen;Incline Push Up;Druck;Körpergewicht, Sprungbox;Für Einsteiger;nein;nein;nein;Incline_Push-Up;exact
+incline-push-up-depth-jump;Negativ-Liegestütz mit Depth Jump;Decline Push-Up Depth Jump;Plyometrie, Druck;Körpergewicht, Sprungbox;Für Fortgeschrittene;nein;nein;nein;Incline_Push-Up_Depth_Jump;close
+incline-treadmill-walk;Gehen auf dem Laufband mit Steigung;Incline Treadmill Walk;Ausdauer;Maschine;Für Einsteiger;nein;nein;nein;;
+indoor-cycling-spin;Indoor Cycling (Indoor-Bike);Indoor Cycling (Spin Bike);Ausdauer;Maschine;Für Einsteiger;nein;nein;nein;;
+inverted-row;Umgekehrtes Rudern;Inverted Row;Zug;Langhantel, Körpergewicht, Kniebeugenständer;Für Einsteiger;nein;nein;nein;Inverted_Row;exact
+jm-press;JM Press;JM Press;Druck, Isolation;Langhantel, Hantelbank;Für Fortgeschrittene;nein;nein;nein;JM_Press;exact
+jump-rope;Seilspringen;Jump Rope;Ausdauer, Plyometrie;Körpergewicht;Für Einsteiger;nein;ja;ja;Rope_Jumping;alias
+jump-squats;Sprungkniebeuge;Jump Squats;Plyometrie;Körpergewicht;Für Einsteiger;nein;ja;ja;;
+jumping-jack;Hampelmann;Jumping Jack;Ausdauer, Plyometrie;Körpergewicht;Für Einsteiger;nein;ja;ja;Jumping_Jacks;alias
+kettlebell-alternating-curtsy-lunge;Abwechselnder gekreuzter Ausfallschritt mit Kettlebell;Kettlebell Alternating Curtsy Lunge;Ausfallschritt;Kettlebell;Mit Vorerfahrung;ja;ja;ja;;
+kettlebell-assisted-bulgarian-split-squat;Bulgarian Split Squat mit Kettlebell und Halt an einer Stange;Kettlebell Assisted Bulgarian Split Squat;Ausfallschritt;Hantelbank, Kettlebell, Stange;Für Einsteiger;ja;nein;nein;;
+kettlebell-bench-press;Kettlebell-Bankdrücken;Kettlebell Bench Press;Druck;Hantelbank, Kettlebell;Für Einsteiger;nein;nein;nein;;
+kettlebell-calf-raise;Kettlebell-Wadenheben;Kettlebell Calf Raise;Isolation;Kettlebell;Für Einsteiger;nein;ja;ja;;
+kettlebell-curl;Kettlebell-Curl;Kettlebell Curl;Isolation;Kettlebell;Für Einsteiger;nein;ja;ja;;
+kettlebell-farmers-carry;Farmer's Walk mit Kettlebells;Kettlebell Farmers Carry;Tragen;Kettlebell;Für Einsteiger;nein;ja;ja;;
+kettlebell-floor-press;Floor Press mit zwei Kettlebells;Double Kettlebell Floor Press;Druck;Kettlebell;Mit Vorerfahrung;nein;ja;ja;;
+kettlebell-front-raise;Kettlebell-Frontheben;Kettlebell Front Raise;Isolation;Kettlebell;Für Einsteiger;nein;ja;ja;;
+kettlebell-goblet-curl;Goblet Curl mit Kettlebell;Kettlebell Goblet Curl;Isolation;Kettlebell;Für Einsteiger;nein;ja;ja;;
+kettlebell-goblet-squat;Goblet Squat mit Kettlebell;Kettlebell Goblet Squat;Kniebeuge;Kettlebell;Für Einsteiger;nein;ja;ja;Goblet_Squat;close
+kettlebell-gorilla-row;Gorilla Row mit Kettlebells;Kettlebell Gorilla Row;Zug;Kettlebell;Mit Vorerfahrung;nein;ja;ja;;
+kettlebell-halo;Kettlebell Halo;Kettlebell Halo;Mobilität;Kettlebell;Mit Vorerfahrung;nein;ja;ja;Kettlebell_Halo;exact
+kettlebell-hip-thrust;Hip Thrust mit Kettlebell;Kettlebell Hip Thrust;Hüftscharnier;Hantelbank, Kettlebell;Für Einsteiger;nein;nein;nein;;
+kettlebell-incline-bench-press;Kettlebell-Schrägbankdrücken;Kettlebell Incline Bench Press;Druck;Hantelbank, Kettlebell;Für Einsteiger;nein;nein;nein;;
+kettlebell-push-press;Push Press mit Kettlebells;Kettlebell Push Press;Druck;Kettlebell;Für Einsteiger;nein;ja;ja;Double_Kettlebell_Push_Press;close
+kettlebell-renegade-rows;Renegade Row mit Kettlebells;Kettlebell Renegade Rows;Zug;Kettlebell;Mit Vorerfahrung;nein;ja;ja;;
+kettlebell-romanian-deadlift;Rumänisches Kreuzheben mit Kettlebell;Kettlebell Romanian Deadlift;Hüftscharnier;Kettlebell;Für Einsteiger;nein;ja;ja;;
+kettlebell-row;Beidarmiges vorgebeugtes Kettlebell-Rudern;Kettlebell Row;Zug;Kettlebell;Für Einsteiger;nein;ja;ja;;
+kettlebell-row-single;Einarmiges Kettlebell-Rudern mit der Hand auf der Bank;Kettlebell Row (Single);Zug;Hantelbank, Kettlebell;Für Einsteiger;ja;nein;nein;;
+kettlebell-seated-overhead-press;Kettlebell-Schulterdrücken sitzend;Kettlebell Seated Overhead Press;Druck;Hantelbank, Kettlebell;Für Einsteiger;nein;nein;nein;Kettlebell_Seated_Press;alias
+kettlebell-shrug;Kettlebell-Shrugs;Kettlebell Shrug;Isolation;Kettlebell;Für Einsteiger;nein;ja;ja;;
+kettlebell-single-arm-row;Einarmiges Kettlebell-Rudern mit Unterarm auf dem Oberschenkel;Kettlebell Single Arm Row;Zug;Kettlebell;Für Einsteiger;ja;ja;ja;One-Arm_Kettlebell_Row;exact
+kettlebell-spinal-jefferson-curl;Jefferson Curl mit Kettlebell;Kettlebell Spinal Jefferson Curl;Dehnung;Kettlebell;Mit Vorerfahrung;nein;ja;ja;;
+kettlebell-suitcase-carry;Suitcase Carry mit Kettlebell;Kettlebell Suitcase Carry;Tragen;Kettlebell;Mit Vorerfahrung;ja;ja;ja;;
+kettlebell-sumo-deadlift;Kettlebell-Sumo-Kreuzheben;Kettlebell Sumo Deadlift;Hüftscharnier;Kettlebell;Für Einsteiger;nein;ja;ja;;
+kettlebell-swing;Kettlebell Swing;Kettlebell Swing;Hüftscharnier;Kettlebell;Mit Vorerfahrung;nein;ja;ja;;
+kettlebell-thruster;Kettlebell-Thruster;Kettlebell Thruster;Druck;Kettlebell;Mit Vorerfahrung;nein;ja;ja;Kettlebell_Thruster;exact
+kettlebell-turkish-get-up;Turkish Get-up mit Kettlebell (Absenken in Rückenlage);Kettlebell Turkish Get-Up;Rumpf, Mobilität;Kettlebell;Mit Vorerfahrung;ja;ja;ja;;
+kettlebell-walking-lunges;Kettlebell-Ausfallschritt im Gehen;Kettlebell Walking Lunges;Ausfallschritt;Kettlebell;Für Fortgeschrittene;ja;ja;ja;;
+kettlebell-windmill;Kettlebell Windmill;Kettlebell Windmill;Hüftscharnier, Rotation;Kettlebell;Für Fortgeschrittene;ja;ja;ja;Kettlebell_Windmill;exact
+kickstand-dumbbell-romanian-deadlift;Rumänisches Kurzhantel-Kreuzheben im versetzten Stand;Kickstand Dumbbell Romanian Deadlift;Hüftscharnier;Kurzhantel;Mit Vorerfahrung;ja;ja;ja;;
+knee-flexion-extension-range-of-motion;Knie beugen und strecken im Sitzen;Knee Flexion / Extension Range of Motion;Isolation, Mobilität;Körpergewicht, Stuhl;Für Einsteiger;nein;ja;ja;;
+knee-to-wall-ankle-dorsiflexion-test;Knie-zur-Wand-Test im Halbkniestand (Dorsalextension unter Belastung);Knee-to-Wall Test (weight-bearing ankle dorsiflexion lunge);Mobilität;Körpergewicht, Wand;Für Einsteiger;ja;ja;ja;;
+kneeling-cable-crunch;Crunch am Kabelzug kniend;Kneeling Cable Crunch;Rumpf, Isolation;Kabelzug;Für Einsteiger;nein;nein;nein;Cable_Crunch;alias
+l-sit-hold-parallel-bars;L-Sitz (Barren);L-Sit Hold (parallel bars);Rumpf;Körpergewicht, Dip-Barren;Mit Vorerfahrung;nein;nein;nein;;
+l-sit-pull-up;Klimmzug im L-Sitz;L-Sit Pull-Up;Zug, Rumpf;Körpergewicht, Klimmzugstange;Für Fortgeschrittene;nein;nein;nein;;
+landmine-press;Beidhändiges Landmine-Drücken;Landmine Press;Druck;Langhantel, Landmine;Für Einsteiger;nein;nein;nein;;
+landmine-t-bar-rows;T-Bar-Rudern an der Landmine;Landmine T Bar Rows;Zug;Langhantel, Landmine;Für Einsteiger;nein;nein;nein;;
+lat-pulldown;Latzug im Obergriff bis knapp unter das Kinn;Lat Pulldown;Zug;Kabelzug;Für Einsteiger;nein;nein;nein;;
+lateral-raise-to-front-raise;Seitheben mit Übergang ins Frontheben;Side Laterals to Front Raise;Isolation;Kurzhantel;Für Einsteiger;nein;ja;ja;Side_Laterals_to_Front_Raise;exact
+leaning-cable-lateral-raise;Seitheben am Kabelzug in Schräglage;Leaning Cable Lateral Raise;Isolation;Kabelzug;Mit Vorerfahrung;ja;nein;nein;;
+leaning-single-arm-dumbbell-lateral-raise;Einarmiges Kurzhantel-Seitheben in Schräglage;Leaning Single Arm Lateral Raise;Isolation;Kurzhantel, Stange;Mit Vorerfahrung;ja;nein;nein;;
+leg-press-calf-raise;Wadenheben an der Beinpresse;Leg Press Calf Raise;Isolation;Maschine;Für Einsteiger;nein;nein;nein;;
+leg-swings;Beinschwingen an der Wand aus dem beidbeinigen Stand;Leg Swings;Mobilität;Körpergewicht, Wand;Für Einsteiger;nein;ja;ja;;
+leg-swings-front-to-back;Beinschwingen vor und zurück aus dem Einbeinstand;Leg Swings (Front-to-Back);Mobilität;Körpergewicht, Wand;Für Einsteiger;nein;ja;ja;;
+lever-incline-single-arm-chest-press;Einarmige Schrägbank-Brustpresse an der Hebelmaschine;Lever Incline Single Arm Chest Press;Druck;Maschine;Für Einsteiger;ja;nein;nein;;
+lever-lateral-wide-pulldown;Breiter Latzug an der hebelgeführten Maschine;Lever Lateral Wide Pulldown;Zug;Maschine;Für Einsteiger;nein;nein;nein;;
+lever-lying-chest-press-plate-loaded;Brustpresse liegend an der Hebelmaschine (mit Scheiben beladen);Lever Lying Chest Press (plate loaded);Druck;Maschine;Für Einsteiger;nein;nein;nein;;
+lever-romanian-deadlift-plate-loaded;Rumänisches Kreuzheben an der Hebelmaschine (mit Scheiben beladen);Machine Romanian Deadlift (plate-loaded lever);Hüftscharnier;Maschine;Für Einsteiger;nein;nein;nein;;
+loaded-wrist-extensor-eccentric;Exzentrisches Handgelenkstrecken mit Kurzhantel;Loaded Wrist-Extensor Eccentric;Isolation;Stuhl, Kurzhantel;Für Einsteiger;nein;ja;ja;;
+loaded-wrist-flexor-eccentric;Exzentrisches Handgelenkbeugen mit Kurzhantel;Loaded Wrist-Flexor Eccentric;Isolation;Stuhl, Kurzhantel;Für Einsteiger;nein;ja;ja;;
+long-run;Langer Lauf;Long Run;Ausdauer;Maschine;Mit Vorerfahrung;nein;nein;nein;;
+lunge-sprint;Sprinter-Ausfallschritt mit Kniehub;Lunge Sprint;Ausfallschritt;Körpergewicht;Mit Vorerfahrung;ja;ja;ja;;
+lunge-walking;Ausfallschritt im Gehen;Walking Lunge;Ausfallschritt;Körpergewicht;Mit Vorerfahrung;ja;ja;ja;Bodyweight_Walking_Lunge;close
+lying-cambered-barbell-row;Rudern mit gekröpfter Langhantel liegend;Lying Cambered Barbell Row;Zug;Langhantel, Hantelbank;Mit Vorerfahrung;nein;nein;nein;Lying_Cambered_Barbell_Row;exact
+lying-leg-curl;Beinbeugen an der Maschine liegend;Lying Leg Curl;Isolation;Maschine;Für Einsteiger;nein;nein;nein;Lying_Leg_Curls;exact
+lying-single-arm-lateral-raise;Einarmiges Kurzhantel-Seitheben in Seitenlage am Boden;Lying One-Arm Lateral Raise;Isolation;Kurzhantel;Für Einsteiger;ja;ja;ja;Lying_One-Arm_Lateral_Raise;exact
+lying-straight-leg-raise;Beinheben liegend, gestreckte Beine;Lying Leg Raise, straight legs;Rumpf;Körpergewicht;Für Einsteiger;nein;ja;ja;;
+machine-45-degree-back-extension;Rückenstrecken auf der 45-Grad-Bank mit geradem Rücken;Machine 45 Degree Back Extension;Hüftscharnier;Hantelbank, Körpergewicht;Für Einsteiger;nein;nein;nein;;
+machine-45-degree-single-leg-press;Einbeinige 45-Grad-Beinpresse;Single-Leg 45° Leg Press;Druck;Maschine;Für Einsteiger;ja;nein;nein;;
+machine-assisted-pull-up;Klimmzug mit Unterstützung an der Maschine;Machine Assisted Pull Up;Zug;Maschine;Für Einsteiger;nein;nein;nein;;
+machine-back-extension;Rückenstrecken an der Maschine sitzend;Machine Back Extension;Isolation;Maschine;Für Einsteiger;nein;nein;nein;;
+machine-cable-v-bar-push-downs;Trizepsdrücken am Kabelzug im Neutralgriff;Machine Cable V Bar Push Downs;Isolation;Kabelzug;Für Einsteiger;nein;nein;nein;;
+machine-chest-press;Brustpresse;Machine Chest Press;Druck;Maschine;Für Einsteiger;nein;nein;nein;;
+machine-crunch;Crunch an der Maschine;Machine Crunch;Rumpf;Maschine;Für Einsteiger;nein;nein;nein;Ab_Crunch_Machine;alias
+machine-dips;Dips an der Maschine;Machine Dips;Druck;Maschine;Für Einsteiger;nein;nein;nein;Dip_Machine;exact
+machine-face-pulls;Face Pull am Kabelzug mit Seil stehend;Cable Rope Face Pulls;Zug;Kabelzug;Für Einsteiger;nein;nein;nein;;
+machine-front-military-press;Military Press an der Maschine (mit Scheiben beladen);Machine Plate Loaded Front Military Press;Druck;Maschine;Für Einsteiger;nein;nein;nein;;
+machine-goblet-sissy-squat;Goblet Sissy Squat an der Maschine;Machine Goblet Sissy Squat;Kniebeuge;Kurzhantel, Maschine;Mit Vorerfahrung;nein;nein;nein;;
+machine-hack-squat;Hackenschmidt-Kniebeuge an der Maschine;Machine Hack Squat;Kniebeuge;Maschine;Für Einsteiger;nein;nein;nein;Hack_Squat;alias
+machine-hip-abduction;Hüftabduktion an der Maschine;Machine Hip Abduction;Hüftabduktion;Maschine;Für Einsteiger;nein;nein;nein;;
+machine-hip-adduction;Hüftadduktion an der Maschine;Machine Hip Adduction;Isolation;Maschine;Für Einsteiger;nein;nein;nein;;
+machine-hip-thrust;Hip Thrust an der Maschine;Machine Hip Thrust;Hüftscharnier;Maschine;Für Einsteiger;nein;nein;nein;;
+machine-horizontal-leg-press;Horizontale Beinpresse;Machine Horizontal Leg Press;Kniebeuge;Maschine;Für Einsteiger;nein;nein;nein;;
+machine-lat-pullover;Überzüge an der Maschine;Machine Lat Pullover;Zug;Maschine;Für Einsteiger;nein;nein;nein;;
+machine-lateral-raise;Seitheben an der Maschine;Machine Lateral Raise;Isolation;Maschine;Für Einsteiger;nein;nein;nein;;
+machine-leg-extension;Beinstrecken an der Maschine;Machine Leg Extension;Isolation;Maschine;Für Einsteiger;nein;nein;nein;Leg_Extensions;close
+machine-leg-press;45-Grad-Beinpresse;Machine Leg Press;Kniebeuge;Maschine;Für Einsteiger;nein;nein;nein;Leg_Press;close
+machine-neutral-row;Brustgestütztes Rudern an der Maschine im Neutralgriff;Machine Neutral Row;Zug;Maschine;Für Einsteiger;nein;nein;nein;;
+machine-pec-fly;Butterfly an der Maschine;Machine Pec Fly;Isolation;Maschine;Für Einsteiger;nein;nein;nein;;
+machine-plate-loaded-leg-extension;Beinstrecken an der Maschine (mit Scheiben beladen);Machine Plate Loaded Leg Extension;Isolation;Maschine;Für Einsteiger;nein;nein;nein;;
+machine-plate-loaded-t-bar-row;T-Bar-Rudern an der Maschine (mit Scheiben beladen);Machine Plate Loaded T Bar Row;Zug;Maschine;Mit Vorerfahrung;nein;nein;nein;;
+machine-preacher-curl;Scott-Curl an der Maschine;Machine Preacher Curl;Isolation;Maschine;Für Einsteiger;nein;nein;nein;Machine_Preacher_Curls;exact
+machine-pulldown;Latzug zur oberen Brust mit langsamer Rückführung;Machine Pulldown;Zug;Kabelzug;Für Einsteiger;nein;nein;nein;;
+machine-seated-cable-row;Rudern am Kabelzug sitzend;Machine Seated Cable Row;Zug;Kabelzug;Für Einsteiger;nein;nein;nein;Seated_Cable_Rows;close
+machine-seated-calf-raises;Wadenheben an der Maschine sitzend (Fersen tief absenken);Machine Seated Calf Raises;Isolation;Maschine;Für Einsteiger;nein;nein;nein;;
+machine-tricep-extension;Trizepsstrecken an der Maschine sitzend;Machine Tricep Extension;Isolation;Maschine;Für Einsteiger;nein;nein;nein;Machine_Triceps_Extension;exact
+machine-underhand-row;Brustgestütztes Rudern an der Maschine im Untergriff;Machine Underhand Row;Zug;Maschine;Für Einsteiger;nein;nein;nein;;
+man-maker;Man Maker;Man Maker;Druck, Zug;Kurzhantel;Für Fortgeschrittene;nein;ja;ja;;
+meadows-row;Meadows Row;Meadows Row;Zug;Langhantel, Landmine;Mit Vorerfahrung;ja;nein;nein;;
+medicine-ball-throw;Medizinballwurf;MB Throw;Druck, Plyometrie;Medizinball, Wand;Mit Vorerfahrung;nein;nein;nein;;
+mountain-climber;Mountain Climber;Mountain Climber;Rumpf, Ausdauer;Körpergewicht;Für Einsteiger;nein;ja;ja;Mountain_Climbers;alias
+muscle-up;Muscle-up;Muscle-up;Zug, Druck;Körpergewicht, Klimmzugstange;Für Fortgeschrittene;nein;nein;nein;Muscle_Up;exact
+narrow-pulldown;Enger Latzug am Kabelzug;Narrow Pulldown;Zug;Kabelzug;Für Einsteiger;nein;nein;nein;;
+neck-curl;Nackenbeugen mit Hantelscheibe liegend;Neck Curl;Isolation;Hantelbank, Hantelscheibe;Für Einsteiger;nein;nein;nein;;
+neck-extension;Nackenstrecken liegend;Neck Extension;Isolation;Hantelbank, Körpergewicht;Für Einsteiger;nein;nein;nein;;
+neutral-grip-dumbbell-bench-press;Kurzhantel-Bankdrücken im Neutralgriff;Neutral-Grip Dumbbell Bench Press;Druck;Hantelbank, Kurzhantel;Für Einsteiger;nein;nein;nein;Dumbbell_Bench_Press_with_Neutral_Grip;exact
+neutral-grip-lat-pulldown;Latzug im Neutralgriff;Neutral-Grip Lat Pulldown;Zug;Kabelzug;Für Einsteiger;nein;nein;nein;V-Bar_Pulldown;close
+neutral-grip-pull-up;Klimmzug im Neutralgriff;Neutral-Grip Pull-Up;Zug;Körpergewicht, Klimmzugstange;Mit Vorerfahrung;nein;nein;nein;;
+nordic-hamstring-curl;Nordic Hamstring Curl;Nordic Hamstring Curl;Isolation;Langhantel, Körpergewicht;Für Fortgeschrittene;nein;nein;nein;;
+open-book-rotation;Open-Book-Rotation in Seitlage;Open Book Rotation;Rotation, Mobilität;Handtuch;Für Einsteiger;nein;ja;ja;;
+open-book-rotations;Open-Book-Rotation in Seitlage mit Blick zur Hand;Open Book Rotations;Rotation, Mobilität;Handtuch;Für Einsteiger;nein;ja;ja;;
+overhead-hold-with-load;Überkopfhalten mit Kurzhanteln;Overhead Hold with Load;Druck;Kurzhantel;Mit Vorerfahrung;nein;ja;ja;;
+pallof-press;Pallof Press mit Widerstandsband;Pallof Press;Rumpf;Widerstandsband;Für Einsteiger;nein;ja;nein;;
+parallel-bar-support-hold;Stützhalten (auf Stühlen oder am Dip-Barren);Parallel Support Hold (chairs or parallel bars);Druck;Körpergewicht, Dip-Barren;Für Einsteiger;nein;nein;nein;;
+parralel-bar-dips;Dips am Barren;Parallel Bar Dips;Druck;Körpergewicht, Dip-Barren;Mit Vorerfahrung;nein;nein;nein;Parallel_Bar_Dip;exact
+pause-squat;Kniebeuge mit Pause;Pause Squat;Kniebeuge;Körpergewicht;Für Einsteiger;nein;ja;ja;;
+pendlay-row;Pendlay-Rudern;Pendlay Row;Zug;Langhantel;Mit Vorerfahrung;nein;nein;nein;;
+pendulum-squat-v-squat;Pendulum Squat;Pendulum Squat;Kniebeuge;Maschine;Für Einsteiger;nein;nein;nein;;
+pike-push-up;Pike-Liegestütz;Pike Push-Up;Druck;Körpergewicht;Mit Vorerfahrung;nein;ja;ja;;
+pilates-mermaid;Meerjungfrau;Mermaid;Mobilität, Dehnung;Körpergewicht;Für Einsteiger;nein;ja;ja;;
+pistol-squat;Pistol Squat;Pistol Squat;Kniebeuge;Körpergewicht;Für Fortgeschrittene;ja;ja;ja;;
+plate-forward-lunge;Hantelscheiben-Ausfallschritt nach vorn;Plate Forward Lunge;Ausfallschritt;Hantelscheibe;Für Einsteiger;ja;nein;nein;;
+plate-front-raise;Frontheben mit Hantelscheibe;Plate Front Raise;Isolation;Hantelscheibe;Für Einsteiger;nein;nein;nein;Front_Plate_Raise;exact
+plate-pinch;Zwei Hantelscheiben einhändig am oberen Rand halten;One-Hand Plate Hold;Isolation;Hantelscheibe;Für Einsteiger;ja;nein;nein;;
+plyometric-kettlebell-push-up;Plyometrischer Kettlebell-Liegestütz;Plyo Kettlebell Pushups;Druck, Plyometrie;Kettlebell;Für Fortgeschrittene;nein;ja;ja;Plyo_Kettlebell_Pushups;exact
+plyometric-push-up-test;Plyometrischer Liegestütz-Test (Hände verlassen den Boden);Plyometric Push-Up Test (hands off the floor);Druck, Plyometrie;Körpergewicht;Für Fortgeschrittene;nein;ja;ja;;
+pogo-hops;Pogo-Sprung;Pogo Hops;Plyometrie;Körpergewicht;Für Einsteiger;nein;ja;ja;;
+power-clean;Standumsetzen aus dem Hang unterhalb der Knie;Power Clean - no overhead press;Hüftscharnier, Zug;Langhantel;Für Fortgeschrittene;nein;nein;nein;Power_Clean;alias
+press-sit-up;Sit-up mit Langhanteldrücken;Press Sit-Up;Rumpf, Druck;Langhantel, Hantelscheibe;Mit Vorerfahrung;nein;nein;nein;Press_Sit-Up;exact
+prone-lateral-raises;Kurzhantel-Seitheben in Bauchlage auf der Schrägbank;Prone Lateral Raises;Isolation;Hantelbank, Kurzhantel;Für Einsteiger;nein;nein;nein;;
+prone-press-up-spinal-extension;Wirbelsäulenstreckung (Hochdrücken in Bauchlage);Spinal Extension Mobility (prone press-up);Mobilität;Körpergewicht;Für Einsteiger;nein;ja;ja;;
+prone-y-t-raises;Y-T-Heben in Bauchlage;Prone Y-T Raises;Isolation;Körpergewicht;Mit Vorerfahrung;nein;ja;ja;;
+prying-goblet-squat;Goblet Squat mit Kettlebell und kurzer Pause zur Hüftöffnung;Prying Goblet Squat;Kniebeuge, Mobilität;Kettlebell;Für Einsteiger;nein;ja;ja;;
+pull-ups;Klimmzug;Pull Ups;Zug;Körpergewicht, Klimmzugstange;Mit Vorerfahrung;nein;nein;nein;Pullups;exact
+push-jerk;Push Jerk;Push Jerk;Druck;Langhantel;Mit Vorerfahrung;nein;nein;nein;Power_Jerk;alias
+push-up;Liegestütz;Push Up;Druck;Körpergewicht;Für Einsteiger;nein;ja;ja;Pushups;exact
+push-up-plus;Liegestütz mit zusätzlichem Schulterblattschub;Push-Up Plus on the Floor: Repetitions;Druck;Körpergewicht;Mit Vorerfahrung;nein;ja;ja;;
+quadruped-bent-knee-hip-extension;Hüftstreckung im Vierfüßlerstand mit gebeugtem Knie;Quadruped Bent-Knee Hip Extension;Isolation;Körpergewicht;Für Einsteiger;nein;ja;ja;;
+quadruped-thoracic-rotation;BWS-Rotation im Vierfüßlerstand;Quadruped Thoracic Rotation;Rotation, Mobilität;Körpergewicht;Mit Vorerfahrung;nein;ja;ja;;
+reverse-crunch;Reverse Crunch;Reverse Crunch;Rumpf;Körpergewicht;Mit Vorerfahrung;nein;ja;ja;Reverse_Crunch;exact
+reverse-grip-barbell-bench-press;Langhantel-Bankdrücken im Untergriff;Reverse-Grip Barbell Bench Press;Druck;Langhantel, Hantelbank;Mit Vorerfahrung;nein;nein;nein;;
+reverse-grip-barbell-curl;Reverse Curl mit Langhantel;Reverse Grip Barbell Curl;Isolation;Langhantel;Für Einsteiger;nein;nein;nein;Reverse_Barbell_Curl;close
+reverse-grip-incline-push-up;Liegestütz mit erhöhten Händen im Untergriff;Incline Push-Up Reverse Grip;Druck;Körpergewicht, Sprungbox, Klimmzugstange;Für Einsteiger;nein;nein;nein;Incline_Push-Up_Reverse_Grip;exact
+reverse-grip-tricep-pushdown;Trizepsdrücken am Kabelzug im Untergriff;Reverse-Grip Tricep Pushdown;Isolation, Druck;Kabelzug;Für Einsteiger;nein;nein;nein;Reverse_Grip_Triceps_Pushdown;exact
+reverse-hack-squat;Umgekehrte Hackenschmidt-Kniebeuge;Reverse Hack Squat;Kniebeuge;Maschine;Mit Vorerfahrung;nein;nein;nein;;
+reverse-hyperextension;Reverse Hyperextension;Reverse Hyperextension;Hüftscharnier;Hantelbank, Körpergewicht;Mit Vorerfahrung;nein;nein;nein;;
+reverse-pec-deck;Reverse Butterfly;Reverse Pec Deck;Zug, Isolation;Maschine;Für Einsteiger;nein;nein;nein;Reverse_Machine_Flyes;alias
+rkc-plank;RKC Plank;RKC Plank;Rumpf;Körpergewicht;Für Fortgeschrittene;nein;ja;ja;;
+roman-chair-45-degree-side-bend;Seitbeuge an der 45°-Hyperextension-Bank (seitliche Hyperextension);45° Roman Chair Side Bend (oblique hyperextension);Rumpf;Hantelbank, Körpergewicht;Für Einsteiger;ja;nein;nein;;
+romanian-deadlift-hamstring-sweeps;Rumänisches Kreuzheben mit Armschwung;Romanian Deadlift Hamstring Sweeps;Mobilität, Hüftscharnier;Körpergewicht;Für Einsteiger;nein;ja;ja;;
+rowing-intervals;Intervalle auf dem Rudergerät;Rowing Intervals;Ausdauer;Maschine;Mit Vorerfahrung;nein;nein;nein;;
+rowing-machine-steady-state;Grundlagenrudern auf dem Rudergerät;Steady-State Rowing Machine;Ausdauer;Maschine;Für Einsteiger;nein;nein;nein;;
+rowing-sprint;Sprint auf dem Rudergerät;Rowing Sprint;Ausdauer;Maschine;Mit Vorerfahrung;nein;nein;nein;;
+running-cooldown;Auslaufen;Running Cooldown;Ausdauer;Körpergewicht;Für Einsteiger;nein;ja;ja;;
+running-intervals;Intervalllauf;Running Intervals;Ausdauer;Körpergewicht;Mit Vorerfahrung;nein;ja;ja;;
+scapular-pull-up;Schulterblatt-Klimmzug;Scapular Pull-up;Zug, Isolation;Körpergewicht, Klimmzugstange;Mit Vorerfahrung;nein;nein;nein;Scapular_Pull-Up;exact
+seal-row;Seal Row;Seal Row;Zug;Langhantel, Hantelbank;Mit Vorerfahrung;nein;nein;nein;;
+seated-ankle-circles;Fußkreisen sitzend;Seated Ankle Circles;Mobilität;Körpergewicht, Stuhl;Für Einsteiger;nein;ja;ja;Ankle_Circles;alias
+seated-barbell-military-press;Military Press mit Langhantel sitzend;Seated Barbell Military Press;Druck;Langhantel, Hantelbank, Kniebeugenständer;Mit Vorerfahrung;nein;nein;nein;Barbell_Shoulder_Press;close
+seated-calf-raise;Kurzhantel-Wadenheben sitzend;Seated Calf Raise;Isolation;Sprungbox, Kurzhantel;Für Einsteiger;nein;nein;nein;;
+seated-chin-tuck-neck-retraction;Chin Tuck sitzend;Seated Chin Tuck / Neck Retraction;Mobilität;Körpergewicht, Stuhl;Für Einsteiger;nein;ja;ja;;
+seated-dumbbell-curl;Kurzhantel-Curl sitzend;Seated Dumbbell Curl;Isolation;Hantelbank, Kurzhantel;Für Einsteiger;nein;nein;nein;Seated_Dumbbell_Curl;exact
+seated-hip-rotation-range-test;Hüftrotation sitzend (Bewegungsumfang bei Innen- und Außenrotation);Seated Hip Rotation (internal/external rotation range);Mobilität;Körpergewicht;Für Einsteiger;nein;ja;ja;;
+seated-lateral-neck-flexion-hold;Seitliche Nackendehnung sitzend (Halten);Seated Lateral Neck Flexion (Hold);Dehnung;Körpergewicht, Stuhl;Für Einsteiger;nein;ja;ja;Side_Neck_Stretch;close
+seated-leg-curl;Beinbeugen an der Maschine sitzend;Seated Leg Curl;Isolation;Maschine;Für Einsteiger;nein;nein;nein;Seated_Band_Hamstring_Curl;close
+seated-pelvic-tilt-anterior-posterior;Beckenkippen sitzend (nach vorn / nach hinten);Seated Pelvic Tilt (Anterior / Posterior);Mobilität;Körpergewicht, Stuhl;Für Einsteiger;nein;ja;ja;;
+seated-shoulder-rolls-scapular-retraction;Schulterblatt-Retraktion sitzend;Seated Scapular Retraction;Mobilität;Körpergewicht, Stuhl;Für Einsteiger;nein;ja;ja;;
+seated-thoracic-extension-chest-opener;BWS-Streckung sitzend (Brustöffner);Seated Thoracic Extension (Chest Opener);Mobilität;Körpergewicht, Stuhl;Für Einsteiger;nein;ja;ja;;
+seated-wrist-extensor-stretch;Handgelenkstrecker-Dehnung sitzend;Seated Wrist Extensor Stretch;Dehnung;Körpergewicht, Stuhl;Für Einsteiger;nein;ja;ja;;
+seated-wrist-flexor-stretch;Handgelenkbeuger-Dehnung sitzend;Seated Wrist Flexor Stretch;Dehnung;Körpergewicht, Stuhl;Für Einsteiger;nein;ja;ja;;
+selectorized-overhead-press-machine;Schulterdrücken an der Maschine mit Steckgewicht;Selectorized Overhead Press Machine;Druck;Maschine;Für Einsteiger;nein;nein;nein;;
+selectorized-torso-rotation-machine;Rumpfrotation an der Maschine mit Steckgewicht;Selectorized Torso Rotation Machine;Rotation;Maschine;Für Einsteiger;nein;nein;nein;Torso_Rotation;close
+shadow-boxing;Schattenboxen;Shadow Boxing;Ausdauer;Körpergewicht;Für Einsteiger;nein;ja;ja;Shadow_Boxing;exact
+side-plank-lateral-raise;Seitstütz mit Seitheben;Side Plank Lateral Raise;Isolation, Rumpf;Kurzhantel;Mit Vorerfahrung;ja;ja;ja;;
+single-arm-cable-fly;Einarmige Fliegende am Kabelzug stehend;Single-Arm Cable Fly;Isolation, Druck;Kabelzug;Mit Vorerfahrung;ja;nein;nein;;
+single-arm-dumbbell-bench-press;Einarmiges Kurzhantel-Bankdrücken (freie Hand über dem Rumpf);One Arm Dumbbell Bench Press;Druck;Hantelbank, Kurzhantel;Für Einsteiger;ja;nein;nein;One_Arm_Dumbbell_Bench_Press;exact
+single-arm-dumbbell-overhead-press;Einarmiges Kurzhantel-Schulterdrücken;Single-Arm Dumbbell Overhead Press;Druck;Kurzhantel;Für Einsteiger;ja;ja;ja;Dumbbell_One-Arm_Shoulder_Press;alias
+single-arm-dumbbell-snatch;Einarmiges Kurzhantel-Reißen;Single-Arm DB Snatch;Zug;Kurzhantel;Mit Vorerfahrung;ja;ja;ja;;
+single-arm-incline-lateral-raise;Einarmiges Kurzhantel-Seitheben in Seitenlage auf der Schrägbank;One-Arm Incline Lateral Raise;Isolation;Hantelbank, Kurzhantel;Für Einsteiger;ja;nein;nein;One-Arm_Incline_Lateral_Raise;exact
+single-arm-kettlebell-military-press-to-side;Einarmige Military Press mit Kettlebell zur Seite;One-Arm Kettlebell Military Press To Side;Druck;Kettlebell;Für Einsteiger;ja;ja;ja;One-Arm_Kettlebell_Floor_Press;close
+single-arm-landmine-press;Einarmiges Landmine-Drücken;Single-Arm Landmine Press;Druck;Langhantel, Landmine;Mit Vorerfahrung;ja;nein;nein;;
+single-arm-landmine-row;Einarmiges Landmine-Rudern zur Hüfte;Bent Over One-Arm Long Bar Row;Zug;Langhantel;Mit Vorerfahrung;ja;nein;nein;Bent_Over_One-Arm_Long_Bar_Row;exact
+single-arm-lat-pulldown;Einarmiger Latzug;Single-Arm Lat Pulldown;Zug;Kabelzug;Für Einsteiger;ja;nein;nein;One_Arm_Lat_Pulldown;exact
+single-arm-overhead-cable-extension;Einarmiges Trizepsstrecken über Kopf am Kabelzug;Single-Arm Overhead Cable Extension;Isolation, Druck;Kabelzug;Für Einsteiger;ja;nein;nein;Cable_One_Arm_Tricep_Extension;close
+single-arm-tricep-extension;Einarmiges Kurzhantel-Trizepsstrecken über Kopf sitzend;Single-Arm Tricep Extension;Isolation, Druck;Hantelbank, Kurzhantel;Für Einsteiger;ja;nein;nein;Dumbbell_One-Arm_Triceps_Extension;alias
+single-leg-back-extension;Einbeiniges Rückenstrecken;Single-Leg Back Extension;Hüftscharnier;Hantelbank, Körpergewicht;Mit Vorerfahrung;ja;nein;nein;;
+single-leg-balance;Einbeinstand (Propriozeption im Sprunggelenk);Single-Leg Balance (Ankle Proprioception);Mobilität;Körpergewicht;Für Einsteiger;ja;ja;ja;;
+single-leg-balance-reach;Einbeinstand mit seitlichem und gekreuztem Antippen;Single-Leg Balance Reach;Mobilität;Körpergewicht;Für Einsteiger;ja;ja;ja;;
+single-leg-barbell-squat;Bulgarian Split Squat mit Langhantel (hinterer Fuß auf niedriger Box);One Leg Barbell Squat;Kniebeuge, Ausfallschritt;Langhantel, Sprungbox;Für Fortgeschrittene;ja;nein;nein;One_Leg_Barbell_Squat;exact
+single-leg-bound;Einbeiniger Sprunglauf;Single-Leg Bound;Plyometrie;Körpergewicht;Mit Vorerfahrung;ja;ja;ja;;
+single-leg-dumbbell-romanian-deadlift;Einbeiniges rumänisches Kurzhantel-Kreuzheben;Single-Leg Dumbbell Romanian Deadlift;Hüftscharnier;Kurzhantel;Für Fortgeschrittene;ja;ja;ja;;
+single-leg-glute-bridge;Einbeiniges Beckenheben;Single Leg Glute Bridge;Hüftscharnier;Körpergewicht;Für Einsteiger;ja;ja;ja;Single_Leg_Glute_Bridge;exact
+single-leg-hip-thrust;Einbeiniger Hip Thrust am Boden;Single-Leg Hip Thrust;Hüftscharnier;Körpergewicht;Mit Vorerfahrung;ja;ja;ja;;
+single-leg-hop;Einbeinsprung;Single-Leg Hop;Plyometrie;Körpergewicht;Mit Vorerfahrung;ja;ja;ja;;
+single-leg-kettlebell-romanian-deadlift-deficit;Einbeiniges rumänisches Kreuzheben mit Kettlebells (aus dem Defizit);Single-Leg Kettlebell Romanian Deadlift (Deficit);Hüftscharnier;Sprungbox, Kettlebell;Für Fortgeschrittene;ja;nein;nein;;
+single-leg-press;Einbeinige Beinpresse mit Steckgewicht;Single-Leg Press;Kniebeuge;Maschine;Für Einsteiger;ja;nein;nein;;
+single-leg-standing-calf-raise;Einbeiniges Wadenheben stehend;Single-Leg Standing Calf Raise;Isolation;Kurzhantel;Für Einsteiger;ja;ja;ja;;
+single-leg-step-down;Einbeiniger Step-down;Single-Leg Step-Down;Kniebeuge;Körpergewicht, Sprungbox;Mit Vorerfahrung;ja;nein;nein;;
+single-legged-romanian-deadlifts;Einbeiniges rumänisches Kreuzheben mit Körpergewicht;Single Legged Romanian Deadlifts;Hüftscharnier;Körpergewicht;Für Einsteiger;ja;ja;ja;;
+sissy-squat;Sissy Squat;Sissy Squat;Kniebeuge;Maschine;Mit Vorerfahrung;nein;nein;nein;;
+sit-up;Sit-up;Sit-Up;Rumpf;Körpergewicht;Für Einsteiger;nein;ja;ja;Sit-Up;exact
+skater-bound;Skater Jump;Skater Bound;Plyometrie;Körpergewicht;Mit Vorerfahrung;ja;ja;ja;Lateral_Bound;alias
+ski-erg;Ski-Ergometer;Ski Erg;Ausdauer;Maschine;Mit Vorerfahrung;nein;nein;nein;;
+sled-pull;Gewichtsschlittenziehen mit Seil;Sled Pull;Zug;Gewichtsschlitten;Für Einsteiger;nein;nein;nein;;
+sled-push;Schlittenschieben;Sled Push;Druck;Gewichtsschlitten;Für Einsteiger;nein;nein;nein;Sled_Push;exact
+slider-adductor-slide;Hüftadduktion mit Gleitpad kniend (Adduktionstest mit Gleitpad);Adductor Slide (slider adduction test);Isolation;Gleitpads;Mit Vorerfahrung;nein;ja;nein;;
+slider-leg-curl;Einbeiniges Beinbeugen mit Gleitpad;Slider Leg Curl;Isolation;Gleitpads;Mit Vorerfahrung;ja;ja;nein;;
+smith-machine-bench-press;Bankdrücken an der Multipresse;Smith Machine Bench Press;Druck;Hantelbank, Maschine;Für Einsteiger;nein;nein;nein;Smith_Machine_Bench_Press;exact
+smith-machine-bent-over-row;Vorgebeugtes Rudern an der Multipresse;Smith Machine Bent-Over Row;Zug;Maschine;Mit Vorerfahrung;nein;nein;nein;Smith_Machine_Bent_Over_Row;exact
+smith-machine-bulgarian-split-squat;Bulgarian Split Squat an der Multipresse (hinterer Fuß auf der Hantelbank);Smith Machine Bulgarian Split Squat (rear foot on bench);Ausfallschritt, Kniebeuge;Hantelbank, Maschine;Mit Vorerfahrung;ja;nein;nein;;
+smith-machine-calf-raise;Wadenheben an der Multipresse;Smith Machine Calf Raise;Isolation;Sprungbox, Maschine;Für Einsteiger;nein;nein;nein;Smith_Machine_Calf_Raise;exact
+smith-machine-close-grip-bench-press;Enges Bankdrücken an der Multipresse;Smith Machine Close Grip Bench Press;Druck;Hantelbank, Maschine;Für Einsteiger;nein;nein;nein;Smith_Machine_Close-Grip_Bench_Press;exact
+smith-machine-decline-bench-press;Negativbankdrücken an der Multipresse;Smith Machine Decline Bench Press;Druck;Hantelbank, Maschine;Für Einsteiger;nein;nein;nein;Decline_Smith_Press;alias
+smith-machine-front-squat;Frontkniebeuge an der Multipresse;Smith Machine Front Squat;Kniebeuge;Maschine;Für Einsteiger;nein;nein;nein;;
+smith-machine-incline-bench-press;Schrägbankdrücken an der Multipresse;Smith Machine Incline Bench Press;Druck;Hantelbank, Maschine;Für Einsteiger;nein;nein;nein;Smith_Machine_Incline_Bench_Press;exact
+smith-machine-overhead-press;Schulterdrücken an der Multipresse sitzend mit Rückenlehne;Smith Machine Overhead Press;Druck;Hantelbank, Maschine;Für Einsteiger;nein;nein;nein;Smith_Machine_Overhead_Shoulder_Press;close
+smith-machine-seated-overhead-press;Schulterdrücken an der Multipresse sitzend ohne Rückenlehne;Smith Machine Seated Overhead Press;Druck;Hantelbank, Maschine;Für Einsteiger;nein;nein;nein;;
+smith-machine-single-arm-shoulder-press-seated-side-on;Einarmiges Schulterdrücken an der Multipresse (sitzend, seitlich);Single-Arm Smith Machine Shoulder Press (seated, side-on);Druck;Hantelbank, Maschine;Mit Vorerfahrung;ja;nein;nein;;
+smith-machine-squat;Kniebeuge an der Multipresse;Smith Machine Squat;Kniebeuge;Maschine;Für Einsteiger;nein;nein;nein;Smith_Machine_Squat;exact
+smith-machine-standing-shrugs;Shrugs an der Multipresse stehend;Smith Machine Standing Shrugs;Isolation;Maschine;Für Einsteiger;nein;nein;nein;;
+smith-machine-sumo-romanian-deadlift;Rumänisches Sumo-Kreuzheben an der Multipresse;Smith Machine Sumo Romanian Deadlift;Hüftscharnier;Maschine;Mit Vorerfahrung;nein;nein;nein;;
+snap-down-landing;Snap-Down-Landung;Snap-Down Landing;Plyometrie;Körpergewicht;Für Einsteiger;nein;ja;ja;;
+snatch-grip-deadlift;Kreuzheben im Reißgriff;Snatch-Grip Deadlift;Hüftscharnier, Zug;Langhantel;Für Fortgeschrittene;nein;nein;nein;Snatch_Deadlift;alias
+snatch-grip-high-pull;Hoher Zug im Reißgriff;Snatch-Grip High Pull;Zug, Hüftscharnier;Langhantel;Mit Vorerfahrung;nein;nein;nein;;
+snatch-pull;Reißzug;Snatch Pull;Hüftscharnier, Zug;Langhantel;Mit Vorerfahrung;nein;nein;nein;Snatch_Pull;exact
+spider-curl;Spider Curl;Spider Curl;Isolation;Hantelbank, Kurzhantel;Für Einsteiger;nein;nein;nein;;
+spiderman-stretch;Spiderman Stretch;Spiderman Stretch;Dehnung, Ausfallschritt;Körpergewicht;Mit Vorerfahrung;nein;ja;ja;;
+split-jerk;Split Jerk;Split Jerk;Druck;Langhantel;Mit Vorerfahrung;nein;nein;nein;Split_Jerk;exact
+split-squat-isometric-hold;Split Squat isometrisch gehalten;Split Squat Isometric Hold;Ausfallschritt;Körpergewicht;Für Einsteiger;ja;ja;ja;;
+squat-thrusts;Squat Thrust;Squat Thrusts;Ausdauer;Körpergewicht;Mit Vorerfahrung;nein;ja;ja;;
+squat-to-calf-raise;Kniebeuge mit Wadenheben;Squat to Calf Raise;Kniebeuge;Körpergewicht;Für Einsteiger;nein;ja;ja;;
+stability-ball-feet-elevated-push-up;Liegestütz mit Füßen auf dem Gymnastikball;Push-Ups Feet On Exercise Ball;Druck;Körpergewicht, Gymnastikball;Mit Vorerfahrung;nein;nein;nein;Push-Ups_With_Feet_On_An_Exercise_Ball;exact
+stability-ball-leg-curl;Beinbeugen mit Gymnastikball;Stability Ball Leg Curl;Isolation;Gymnastikball;Mit Vorerfahrung;nein;nein;nein;;
+stair-climber;Treppensteiger;Stair Climber;Ausdauer;Maschine;Mit Vorerfahrung;nein;nein;nein;Stairmaster;alias
+standing-alternating-dumbbell-overhead-press;Abwechselndes Kurzhantel-Schulterdrücken stehend;Standing Alternating Dumbbell Press;Druck;Kurzhantel;Für Einsteiger;ja;ja;ja;Standing_Alternating_Dumbbell_Press;exact
+standing-cable-chop;Holzhacker am Kabelzug stehend (diagonal mit D-Griff);Standing Cable Chop;Rotation, Rumpf;Kabelzug;Mit Vorerfahrung;nein;nein;nein;Standing_Cable_Wood_Chop;close
+standing-cable-hip-abduction;Hüftabduktion am Kabelzug stehend unter Dauerspannung;Standing Cable Hip Abduction;Hüftabduktion;Kabelzug;Für Einsteiger;nein;nein;nein;;
+standing-calf-raise-machine;Wadenheben stehend (Maschine);Standing Calf Raise (Machine);Isolation;Maschine;Für Einsteiger;nein;nein;nein;Standing_Calf_Raises;close
+standing-calf-raise-machine-shrug;Shrugs an der Maschine für stehendes Wadenheben;Shrug on a standing calf raise machine;Isolation;Maschine;Für Einsteiger;nein;nein;nein;Calf-Machine_Shoulder_Shrug;close
+standing-dumbbell-overhead-press;Kurzhantel-Schulterdrücken stehend;Standing Dumbbell Press;Druck;Kurzhantel;Für Einsteiger;nein;ja;ja;Standing_Dumbbell_Press;exact
+standing-neutral-grip-dumbbell-overhead-press;Kurzhantel-Schulterdrücken stehend im Neutralgriff;Standing Palms-In Dumbbell Press;Druck;Kurzhantel;Für Einsteiger;nein;ja;ja;Standing_Palms-In_Dumbbell_Press;exact
+standing-wall-shoulder-opening-stretch;Schulterdehnung an der Wand stehend;Standing Wall Shoulder Opening Stretch;Dehnung;Körpergewicht, Wand;Für Einsteiger;nein;ja;ja;;
+steady-state-ride;Grundlagenfahrt auf dem Rad;Steady State Ride;Ausdauer;Fahrrad;Für Einsteiger;nein;nein;nein;;
+step-down-to-balance;Balance-Step-down;Step-Down to Balance;Kniebeuge;Körpergewicht, Sprungbox;Mit Vorerfahrung;ja;nein;nein;;
+step-up;Step-up mit Kniehub;Step Up;Ausfallschritt;Körpergewicht, Sprungbox;Für Einsteiger;ja;nein;nein;;
+straight-arm-lat-pulldown;Überzüge am Kabelzug mit Stange;Straight-Arm Lat Pulldown;Isolation;Kabelzug;Für Einsteiger;nein;nein;nein;Rope_Straight-Arm_Pulldown;close
+straight-arm-rope-pulldown-light;Überzüge am Kabelzug mit Seil (leicht);Straight Arm Rope Pulldown (Light);Zug;Kabelzug;Für Einsteiger;nein;nein;nein;;
+straight-bar-bench-mid-row;Vorgebeugtes Langhantelrudern im Stand auf der Hantelbank;Straight Bar Bench Mid Rows;Zug;Langhantel, Hantelbank;Mit Vorerfahrung;nein;nein;nein;Straight_Bar_Bench_Mid_Rows;exact
+sumo-deadlift;Sumo-Kreuzheben;Sumo Deadlift;Hüftscharnier;Langhantel;Für Einsteiger;nein;nein;nein;Sumo_Deadlift;exact
+supermans;Superman;Supermans;Rumpf;Körpergewicht;Für Einsteiger;nein;ja;ja;Superman;alias
+supine-overhead-shoulder-flexion-test;Schulterflexion in Rückenlage (Arme über Kopf zum Boden);Supine Shoulder Flexion (arms overhead to the floor);Mobilität;Körpergewicht;Für Einsteiger;nein;ja;ja;;
+suspension-assisted-hip-hinge;Unterstütztes Hüftscharnier an den Schlingengurten;Suspension Assisted Hip Hinge;Hüftscharnier;Schlingengurte;Für Einsteiger;nein;nein;nein;;
+suspension-assisted-jump-squat;Sprungkniebeuge mit Unterstützung an den Schlingengurten;Suspension Assisted Jump Squat;Kniebeuge, Plyometrie;Schlingengurte;Mit Vorerfahrung;nein;nein;nein;;
+suspension-assisted-lateral-lunge;Seitlicher Ausfallschritt mit Unterstützung an den Schlingengurten;Suspension Assisted Lateral Lunge;Ausfallschritt;Schlingengurte;Mit Vorerfahrung;ja;nein;nein;;
+suspension-assisted-reverse-lunge;Unterstützter Ausfallschritt nach hinten an den Schlingengurten;Suspension Assisted Reverse Lunge;Ausfallschritt;Schlingengurte;Für Einsteiger;ja;nein;nein;;
+suspension-assisted-single-leg-hinge;Einbeiniges Hüftscharnier mit Unterstützung an den Schlingengurten;Suspension Assisted Single-Leg Hinge;Hüftscharnier;Schlingengurte;Mit Vorerfahrung;ja;nein;nein;;
+suspension-assisted-single-leg-squat;Einbeinige Kniebeuge mit Unterstützung an den Schlingengurten;Suspension Assisted Single-Leg Squat;Kniebeuge;Schlingengurte;Mit Vorerfahrung;ja;nein;nein;;
+suspension-atomic-push-up;Atomic Push-up an den Schlingengurten;Suspension Atomic Push-Up;Druck, Rumpf;Schlingengurte;Für Fortgeschrittene;nein;nein;nein;;
+suspension-biceps-curl;Bizepscurl an den Schlingengurten;Suspension Biceps Curl;Zug;Schlingengurte;Mit Vorerfahrung;nein;nein;nein;;
+suspension-body-saw;Body Saw an den Schlingengurten;Suspension Body Saw;Rumpf;Schlingengurte;Mit Vorerfahrung;nein;nein;nein;;
+suspension-burpee;Burpee an den Schlingengurten;Suspension Burpee;Plyometrie, Ausdauer;Schlingengurte;Für Fortgeschrittene;ja;nein;nein;;
+suspension-chest-fly;Fliegende an den Schlingengurten stehend;Suspension Chest Fly;Isolation, Druck;Schlingengurte;Mit Vorerfahrung;nein;nein;nein;;
+suspension-chest-press;Brustdrücken an den Schlingengurten;Suspension Chest Press;Druck;Schlingengurte;Mit Vorerfahrung;nein;nein;nein;;
+suspension-chest-stretch;Brustdehnung an den Schlingengurten;Suspension Chest Stretch;Dehnung;Schlingengurte;Für Einsteiger;nein;nein;nein;;
+suspension-clock-press;Clock Press an den Schlingengurten;Suspension Clock Press;Druck;Schlingengurte;Mit Vorerfahrung;ja;nein;nein;;
+suspension-crossing-balance-lunge;Gekreuzter Balance-Ausfallschritt an den Schlingengurten;Suspension Crossing Balance Lunge;Ausfallschritt;Schlingengurte;Mit Vorerfahrung;ja;nein;nein;;
+suspension-face-pull;Face Pull an den Schlingengurten;Suspension Face Pull;Zug;Schlingengurte;Mit Vorerfahrung;nein;nein;nein;;
+suspension-feet-elevated-push-up;Liegestütz mit erhöhten Füßen an den Schlingengurten;Suspension Feet-Elevated Push-Up;Druck;Schlingengurte;Für Fortgeschrittene;nein;nein;nein;Suspended_Push-Up;alias
+suspension-half-kneeling-hip-flexor-stretch;Hüftbeuger-Dehnung an den Schlingengurten halbkniend;Suspension Half-Kneeling Hip Flexor Stretch;Dehnung;Schlingengurte;Für Einsteiger;nein;nein;nein;;
+suspension-hamstring-curl;Beinbeugen an den Schlingengurten liegend;Suspension Hamstring Curl;Isolation;Schlingengurte;Mit Vorerfahrung;nein;nein;nein;;
+suspension-hamstring-stretch;Beinbeuger-Dehnung an den Schlingengurten stehend;Suspension Hamstring Stretch;Dehnung, Hüftscharnier;Schlingengurte;Für Einsteiger;nein;nein;nein;Hamstring_Stretch;close
+suspension-high-plank;Plank auf den Händen an den Schlingengurten;Suspension High Plank;Rumpf;Schlingengurte;Mit Vorerfahrung;nein;nein;nein;;
+suspension-hip-press;Beckenheben an den Schlingengurten;Suspension Hip Press;Hüftscharnier;Schlingengurte;Mit Vorerfahrung;nein;nein;nein;;
+suspension-i-raise;I-Heben an den Schlingengurten;Suspension I Raise;Druck;Schlingengurte;Für Einsteiger;nein;nein;nein;;
+suspension-inverted-biceps-curl;Bizepscurl an den Schlingengurten liegend;Suspension Inverted Biceps Curl;Zug;Schlingengurte;Mit Vorerfahrung;nein;nein;nein;;
+suspension-inverted-row;Umgekehrtes Rudern an den Schlingengurten zur unteren Brust;Suspension Inverted Row;Zug;Schlingengurte;Mit Vorerfahrung;nein;nein;nein;;
+suspension-inverted-shoulder-press;Umgekehrtes Schulterdrücken an den Schlingengurten;Suspension Inverted Shoulder Press;Druck;Schlingengurte;Für Fortgeschrittene;nein;nein;nein;;
+suspension-knee-tuck;Knieanziehen an den Schlingengurten;Suspension Knee Tuck;Rumpf;Schlingengurte;Für Fortgeschrittene;nein;nein;nein;;
+suspension-kneeling-rollout;Rollout an den Schlingengurten kniend;Suspension Kneeling Rollout;Rumpf;Schlingengurte;Für Fortgeschrittene;nein;nein;nein;;
+suspension-kneeling-triceps-extension;Trizepsstrecken an den Schlingengurten kniend;Suspension Kneeling Triceps Extension;Isolation, Druck;Schlingengurte;Mit Vorerfahrung;nein;nein;nein;;
+suspension-lunge;Ausfallschritt an den Schlingengurten mit hinterem Fuß in der Schlaufe;Suspension Lunge;Ausfallschritt;Schlingengurte;Für Fortgeschrittene;ja;nein;nein;;
+suspension-mountain-climber;Mountain Climber an den Schlingengurten;Suspension Mountain Climber;Rumpf;Schlingengurte;Mit Vorerfahrung;nein;nein;nein;;
+suspension-pike;Pike an den Schlingengurten;Suspension Pike;Rumpf;Schlingengurte;Für Fortgeschrittene;nein;nein;nein;;
+suspension-power-pull;Power Pull an den Schlingengurten;Suspension Power Pull;Zug, Rotation;Schlingengurte;Mit Vorerfahrung;ja;nein;nein;;
+suspension-resisted-rotation;Rotation gegen Widerstand an den Schlingengurten;Suspension Resisted Rotation;Rotation, Rumpf;Schlingengurte;Mit Vorerfahrung;nein;nein;nein;;
+suspension-reverse-biceps-curl;Reverse Curl an den Schlingengurten;Suspension Reverse Biceps Curl;Zug, Isolation;Schlingengurte;Mit Vorerfahrung;nein;nein;nein;;
+suspension-row;Rudern im Neutralgriff an den Schlingengurten (Seitenansicht);Suspension Row;Zug;Schlingengurte;Mit Vorerfahrung;nein;nein;nein;Suspended_Row;alias
+suspension-shoulder-scarecrow;Scarecrow an den Schlingengurten;Suspension Shoulder Scarecrow;Zug;Schlingengurte;Mit Vorerfahrung;nein;nein;nein;;
+suspension-side-plank;Seitstütz an den Schlingengurten;Suspension Side Plank;Rumpf;Schlingengurte;Mit Vorerfahrung;ja;nein;nein;;
+suspension-single-arm-biceps-curl;Einarmiger Bizepscurl an den Schlingengurten;Suspension Single-Arm Biceps Curl;Isolation;Schlingengurte;Mit Vorerfahrung;ja;nein;nein;;
+suspension-single-arm-chest-press;Einarmiges Brustdrücken an den Schlingengurten;Suspension Single-Arm Chest Press;Druck;Schlingengurte;Für Fortgeschrittene;ja;nein;nein;;
+suspension-single-arm-row;Einarmiges Rudern an den Schlingengurten;Suspension Single-Arm Row;Zug;Schlingengurte;Mit Vorerfahrung;ja;nein;nein;;
+suspension-single-leg-chest-press;Einbeiniges Brustdrücken an den Schlingengurten;Suspension Single-Leg Chest Press;Druck;Schlingengurte;Mit Vorerfahrung;ja;nein;nein;;
+suspension-split-fly;Split Fly an den Schlingengurten;Suspension Split Fly;Zug;Schlingengurte;Mit Vorerfahrung;nein;nein;nein;;
+suspension-sprinter-start;Sprinter Start an den Schlingengurten;Suspension Sprinter Start;Ausfallschritt;Schlingengurte;Mit Vorerfahrung;nein;nein;nein;;
+suspension-squat;Kniebeuge an den Schlingengurten;Suspension Squat;Kniebeuge;Schlingengurte;Für Einsteiger;nein;nein;nein;;
+suspension-squat-row;Kniebeuge mit Rudern an den Schlingengurten;Suspension Squat Row;Kniebeuge, Zug;Schlingengurte;Für Einsteiger;nein;nein;nein;;
+suspension-standing-triceps-extension;Trizepsstrecken an den Schlingengurten stehend;Suspension Standing Triceps Extension;Isolation, Druck;Schlingengurte;Mit Vorerfahrung;nein;nein;nein;;
+suspension-t-fly;T Fly an den Schlingengurten;Suspension T Fly;Zug;Schlingengurte;Mit Vorerfahrung;nein;nein;nein;;
+suspension-w-fly;W Fly an den Schlingengurten;Suspension W Fly;Zug;Schlingengurte;Mit Vorerfahrung;nein;nein;nein;;
+suspension-y-raise;Y-Heben an den Schlingengurten;Suspension Y Raise;Zug;Schlingengurte;Für Einsteiger;nein;nein;nein;;
+swim-kick-drill;Kraulbeinschlag-Übung;Swim Kick Drill;Ausdauer;Körpergewicht;Mit Vorerfahrung;nein;ja;ja;;
+swim-pull-drill;Armzugübung fürs Kraulschwimmen;Swim Pull Drill;Ausdauer, Zug;Körpergewicht;Mit Vorerfahrung;nein;ja;ja;;
+swim-sprint-intervals;Sprintintervalle im Kraulschwimmen;Swim Sprint Intervals;Ausdauer;Körpergewicht;Für Fortgeschrittene;nein;ja;ja;;
+tate-press;Tate Press mit Kurzhanteln;Tate Press;Isolation;Hantelbank, Kurzhantel;Für Einsteiger;nein;nein;nein;Tate_Press;exact
+tempo-run;Tempolauf;Tempo Run;Ausdauer;Maschine;Mit Vorerfahrung;nein;nein;nein;;
+thomas-test-hip-extension;Hüftstreckungstest (Thomas-Test);Hip Extension Test (Thomas Test);Mobilität;Hantelbank, Körpergewicht;Für Einsteiger;nein;nein;nein;;
+thoracic-extension-over-foam-roller;BWS-Streckung über der Faszienrolle;Thoracic Extension over Foam Roller;Mobilität;Faszienrolle;Für Einsteiger;nein;nein;nein;;
+tibialis-raise;Fußheben an der Wand;Tibialis Raise;Isolation;Körpergewicht, Wand;Für Einsteiger;nein;ja;ja;;
+timed-side-hop-test;Side-Hop-Test auf Zeit;Timed Side Hop Test;Plyometrie;Handtuch;Mit Vorerfahrung;nein;ja;ja;;
+toes-to-bar;Toes-to-Bar;Toes-to-Bar;Rumpf;Körpergewicht, Klimmzugstange;Für Fortgeschrittene;nein;nein;nein;;
+towel-doorframe-row;Rudern mit Handtuch an der Tür;Towel Doorframe Row;Zug;Handtuch, Wand;Für Einsteiger;nein;ja;ja;;
+towel-hang;Hängen an zwei Handtüchern;Towel Hang;Zug;Klimmzugstange, Handtuch;Mit Vorerfahrung;nein;nein;nein;;
+towel-isometric-curls;Isometrischer Bizepscurl mit Handtuch;Towel Isometric Curls;Isolation;Handtuch;Für Einsteiger;nein;ja;ja;;
+towel-slide-leg-curl;Beinbeugen mit Handtüchern;Towel Slide Leg Curl;Isolation;Handtuch;Für Einsteiger;nein;ja;ja;;
+trail-run;Laufen;Running;Ausdauer;Körpergewicht;Für Einsteiger;nein;ja;ja;;
+trap-bar-carry;Farmer's Walk mit Trap Bar;Trap Bar Carry;Tragen;Langhantel;Für Einsteiger;nein;nein;nein;;
+trap-bar-deadlift;Trap-Bar-Kreuzheben;Trap Bar Deadlift;Hüftscharnier;Langhantel;Für Einsteiger;nein;nein;nein;Trap_Bar_Deadlift;exact
+trap-bar-shrug;Trap-Bar-Shrugs;Trap Bar Shrug;Isolation;Langhantel;Für Einsteiger;nein;nein;nein;;
+treadmill-run;Laufen auf dem Laufband;Treadmill Run;Ausdauer;Maschine;Für Einsteiger;nein;nein;nein;Running_Treadmill;alias
+tuck-jump;Hocksprung;Tuck Jumps;Plyometrie;Körpergewicht;Mit Vorerfahrung;nein;ja;ja;Knee_Tuck_Jump;alias
+turkish-get-up;Turkish Get-up mit Kettlebell (Arm bleibt gestreckt);Turkish Get-Up;Rumpf, Mobilität;Kettlebell;Für Einsteiger;ja;ja;ja;;
+two-arm-kettlebell-military-press;Military Press mit zwei Kettlebells;Two-Arm Kettlebell Military Press;Druck;Kettlebell;Mit Vorerfahrung;nein;ja;ja;Two-Arm_Kettlebell_Military_Press;exact
+underhand-barbell-row;Langhantelrudern im Untergriff mit eng geführten Ellbogen;Underhand Barbell Row;Zug;Langhantel;Mit Vorerfahrung;nein;nein;nein;;
+v-up;V-Up;V-Up;Rumpf;Körpergewicht;Mit Vorerfahrung;nein;ja;ja;Jackknife_Sit-Up;alias
+versaclimber;VersaClimber;VersaClimber;Ausdauer;Maschine;Mit Vorerfahrung;nein;nein;nein;;
+vertical-jump;Vertikalsprung;Vertical Jump;Plyometrie;Körpergewicht;Für Einsteiger;nein;ja;ja;;
+walking-knee-hugs;Knie zur Brust im Gehen;Walking Knee Hugs;Mobilität;Körpergewicht;Für Einsteiger;nein;ja;ja;;
+walking-lunge-with-twist;Ausfallschritt im Gehen mit Rotation;Walking Lunge with Twist;Ausfallschritt, Rotation;Körpergewicht;Mit Vorerfahrung;ja;ja;ja;;
+wall-ball;Wall Ball;Wall Ball;Kniebeuge, Plyometrie;Medizinball, Wand;Mit Vorerfahrung;nein;nein;nein;;
+wall-sit;Wandsitzen;Wall Sit;Kniebeuge;Körpergewicht, Wand;Für Einsteiger;nein;ja;ja;;
+weighted-parallel-bar-straight-leg-raise;Beinheben am Barren mit Zusatzgewicht, gestreckte Beine;Weighted Parallel-Bar Straight-Leg Raise;Rumpf;Dip-Barren, Kurzhantel;Mit Vorerfahrung;nein;nein;nein;;
+weighted-pull-ups;Klimmzug mit Zusatzgewicht;Weighted Pull Ups;Zug;Klimmzugstange, Hantelscheibe;Für Fortgeschrittene;nein;nein;nein;Weighted_Pull_Ups;exact
+wide-grip-barbell-bench-press;Breites Langhantel-Bankdrücken;Wide-Grip Barbell Bench Press;Druck;Langhantel, Hantelbank;Mit Vorerfahrung;nein;nein;nein;Wide-Grip_Barbell_Bench_Press;exact
+wide-grip-barbell-curl;Breiter Langhantel-Bizepscurl;Wide-Grip Barbell Curl;Isolation;Langhantel;Für Einsteiger;nein;nein;nein;Wide-Grip_Standing_Barbell_Curl;close
+wide-grip-lat-pulldown;Breiter Latzug;Wide-Grip Lat Pulldown;Zug;Kabelzug;Für Einsteiger;nein;nein;nein;Wide-Grip_Lat_Pulldown;exact
+wide-grip-pull-up;Breiter Klimmzug im Obergriff;Wide-Grip Pull-Up;Zug;Körpergewicht, Klimmzugstange;Mit Vorerfahrung;nein;nein;nein;Wide-Grip_Rear_Pull-Up;close
+wide-grip-seated-cable-row;Breites Rudern am Kabelzug sitzend;Wide-Grip Seated Cable Row;Zug;Kabelzug;Für Einsteiger;nein;nein;nein;;
+wide-incline-push-up;Breiter Liegestütz mit erhöhten Händen;Incline Push-Up Wide;Druck;Hantelbank, Körpergewicht;Für Einsteiger;nein;nein;nein;Incline_Push-Up_Wide;exact
+wide-push-up;Breiter Liegestütz;Push-Up Wide;Druck;Körpergewicht;Für Einsteiger;nein;ja;ja;Push-Up_Wide;exact
+wide-push-ups;Extrabreiter Liegestütz;Wide Push-Ups;Druck;Körpergewicht;Für Einsteiger;nein;ja;ja;;
+worlds-greatest-stretch;World's Greatest Stretch;Worlds Greatest Stretch;Mobilität, Dehnung;Körpergewicht;Mit Vorerfahrung;nein;ja;ja;;
+wrist-roller;Unterarmroller;Wrist Roller;Isolation;Hantelscheibe, Unterarmroller;Für Einsteiger;nein;nein;nein;Wrist_Roller;exact
+yates-row;Yates Row im Obergriff;Yates Row;Zug;Langhantel;Mit Vorerfahrung;nein;nein;nein;;
+z-press;Z Press;Z Press;Druck;Kurzhantel;Mit Vorerfahrung;nein;ja;ja;;
+zercher-squat;Zercher Squat;Zercher Squat;Kniebeuge;Langhantel;Mit Vorerfahrung;nein;nein;nein;Zercher_Squats;exact
+zottman-curl;Zottman-Curl;Zottman Curl;Isolation;Kurzhantel;Mit Vorerfahrung;nein;ja;ja;Zottman_Curl;exact
