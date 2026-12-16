@@ -16,3 +16,4 @@ Neue Ideen landen hier und werden erst nach Zustimmung umgesetzt.
 | 10 | Ausführungshinweise im Paket kürzen oder für Warm-up/Cool-down weglassen | Generiertes 8er-Paket ergibt ca. 3.300–4.100 Zeichen Link (Phase-0-Beispiel 2.104); für QR (Phase 5) zu groß |
 | 11 | Design-Einstellung auch im Player (Akzentfarbe im Paket oder eigene Einstellung) | Phase 4 wendet Design nur im Studio an |
 | 12 | Workout-Arten Hybrid und Intervalle/Tabata mit eigenem Timer im Player | Hybrid steht im Mix auf 0; Player zeitet bisher AMRAP, EMOM, For Time |
+| 13 | QR-Grenze (Version 25) als Einstellung | Generierte 8er-Pakete liegen bei Version 39–40 oder passen gar nicht; das Studio zeigt dann nur den Link |

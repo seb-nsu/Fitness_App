@@ -10,6 +10,7 @@ import {
   pruneResults,
   saveSession,
   saveSettings,
+  DEFAULT_REST_SEC,
   type Session,
   type Settings,
 } from "./storage.ts";
@@ -224,6 +225,16 @@ function ListView(props: {
             onChange={(e) => props.onSettings({ ...settings, ignoreSilentSwitch: e.target.checked })}
           />{" "}
           Töne auch bei Stummschalter
+        </label>
+        <label className="rest-setting">
+          Pause zwischen Kraftsätzen
+          <select value={settings.restSec ?? DEFAULT_REST_SEC} onChange={(e) => props.onSettings({ ...settings, restSec: Number(e.target.value) })}>
+            {[45, 60, 75, 90, 120, 150, 180].map((s) => (
+              <option key={s} value={s}>
+                {s} s
+              </option>
+            ))}
+          </select>
         </label>
         <ul className="status">
           <li>Als Home-Bildschirm-App: {isStandalone() ? "ja" : "nein (Safari)"}</li>

@@ -129,3 +129,21 @@ main.flash-say { background: #5c4a1d; }
 .results li { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; display: flex; flex-direction: column; gap: 4px; }
 .results li.open { border-color: var(--warn); }
 .result-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 6px; }
+
+/* Phase 5: Satzpause, Zeit-Übungen, Kraftsätze */
+.timer.clock { position: sticky; top: 0; z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line); margin: 0 -16px 8px; padding: 8px 16px 12px; }
+.timer.clock .timer-big { font-size: clamp(3rem, 18vw, 5rem); }
+.chip.timed { margin-top: 6px; }
+.sets { border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; margin: 8px 0; display: flex; flex-direction: column; gap: 10px; }
+.sets-head { font-weight: 800; font-size: 1.1rem; }
+.set-row { display: flex; flex-direction: column; gap: 4px; }
+.set-name { font-weight: 600; }
+.set-inputs { display: flex; gap: 12px; align-items: center; }
+.set-inputs label, .kg-row span:last-child { display: flex; align-items: center; gap: 6px; color: var(--muted); }
+.set-inputs input, .kg-row input { width: 76px; font-size: 1.1rem; text-align: center; }
+.kg-list { border: 1px solid var(--line); border-radius: 12px; padding: 8px 12px; display: flex; flex-direction: column; gap: 8px; }
+.kg-list legend { color: var(--muted); font-size: 0.85rem; padding: 0 4px; }
+.kg-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.rest-setting { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.rest-setting select { font: inherit; color: var(--text); background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 6px 8px; }
+.form label.kg-row { flex-direction: row; }

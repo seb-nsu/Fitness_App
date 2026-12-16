@@ -1,4 +1,5 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { drawQr, planQr } from "./qr.ts";
 import { buildLink, type Block, type HistoryEntry, type Item, type Package } from "@fitcore/shared";
 import type { Exercise } from "@fitcore/shared/exercise";
 import {
@@ -53,6 +54,21 @@ function ItemLine({ x }: { x: Item }) {
         </div>
       )}
     </li>
+  );
+}
+
+function QrBox({ link }: { link: string }) {
+  const plan = useMemo(() => planQr(link), [link]);
+  const ref = useRef<HTMLCanvasElement>(null);
+  useEffect(() => {
+    if (plan.ok && ref.current) drawQr(ref.current, plan);
+  }, [plan]);
+  if (!plan.ok) return <p className="muted small">{plan.reason}</p>;
+  return (
+    <div className="qr">
+      <canvas ref={ref} aria-label="QR-Code mit dem Paket-Link" />
+      <p className="muted small">QR-Code (Version {plan.version}) mit der iPhone-Kamera scannen.</p>
+    </div>
   );
 }
 
@@ -256,6 +272,7 @@ export function PackageView(props: {
                   Gespeichert als <code>pakete/{saved.pkg.id}.json</code>. {saved.copied ? "Link ist in der Zwischenablage" : "Link unten kopieren"} ({saved.link.length.toLocaleString("de-DE")} Zeichen).
                 </p>
                 <textarea readOnly rows={3} value={saved.link} onFocus={(e) => e.currentTarget.select()} />
+                <QrBox link={saved.link} />
               </div>
             )}
           </section>

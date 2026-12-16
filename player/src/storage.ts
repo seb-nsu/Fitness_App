@@ -94,6 +94,15 @@ const sessionSchema = z.object({
   /** block index → timer */
   timers: z.record(z.string(), timerStateSchema),
   rounds: z.number().int().nonnegative(),
+  /** block index → finished sets (strength blocks). Optional: sessions from older versions lack it. */
+  sets: z.record(z.string(), z.number().int().min(0).max(100)).optional(),
+  /** "block.item" → load and reps per set as done */
+  log: z.record(z.string(), z.object({ kg: z.number().nonnegative().max(1000).optional(), reps: z.array(z.number().int().min(0).max(1000)).max(50).optional() })).optional(),
+  /** Running countdown: rest between sets or a timed exercise. */
+  clock: z
+    .object({ key: z.string().max(40), label: z.string().max(100), startedAt: z.number(), durationMs: z.number().positive().max(3_600_000), kind: z.enum(["rest", "work"]) })
+    .nullable()
+    .optional(),
 });
 
 export type Session = z.infer<typeof sessionSchema> & { timers: Record<string, TimerState> };
@@ -109,9 +118,12 @@ const settingsSchema = z.object({
   speech: z.boolean(),
   /** iOS 17+: play beeps even when the ring/silent switch is set to silent */
   ignoreSilentSwitch: z.boolean(),
+  /** Rest between strength sets in seconds. Optional: settings from older versions lack it. */
+  restSec: z.number().int().min(15).max(300).optional(),
 });
 export type Settings = z.infer<typeof settingsSchema>;
-const defaultSettings: Settings = { sound: true, speech: true, ignoreSilentSwitch: true };
+export const DEFAULT_REST_SEC = 90;
+const defaultSettings: Settings = { sound: true, speech: true, ignoreSilentSwitch: true, restSec: DEFAULT_REST_SEC };
 
 export const loadSettings = (): Settings => read(KEY.settings, settingsSchema) ?? defaultSettings;
 export const saveSettings = (s: Settings): boolean => write(KEY.settings, s);
