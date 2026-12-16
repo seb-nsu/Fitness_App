@@ -60,10 +60,15 @@ pnpm make-link -- --base https://seb-nsu.github.io/<repo>/
 4. `pnpm studio` starten, `http://localhost:5180` in **Edge** öffnen.
 5. Datenordner wählen → „Als FITCORE-Datenordner einrichten“. Eingangsordner wählen: `OneDrive\FITCORE-Eingang`.
 6. Unter „Orte“ einmal „Orte aus Vorlage anlegen“ und die Gewichte eintragen (Kurzhanteln zuhause und Arbeit, Kettlebell Arbeit). Speichern nicht vergessen.
-7. Edge fragt beim ersten Mal, ob der Zugriff dauerhaft gelten soll: „Bei jedem Besuch zulassen“ wählen, sonst kommt nach jedem Neustart der Knopf „Zugriff erlauben“.
+7. Unter „Einstellungen“ stehen Paket-Mix, Ziel-Mix, Zeitfenster, Formate, Sicherheitsregeln, Design und Player-Adresse. Startwerte sind die Vorschläge aus dem Konzept; „Speichern“ legt `einstellungen.json` an.
+8. Edge fragt beim ersten Mal, ob der Zugriff dauerhaft gelten soll: „Bei jedem Besuch zulassen“ wählen, sonst kommt nach jedem Neustart der Knopf „Zugriff erlauben“.
 
-Beim Start liest das Studio den Eingang automatisch ein. Übernommene Dateien landen in `FITCORE-Eingang\erledigt`, ungültige in `FITCORE-Eingang\fehlerhaft`. Damit Ergebnisse einem Workout-Namen zugeordnet werden, die Paketdatei (z. B. `examples/paket-arbeit.json`) einmal über „Paketdatei hinzufügen“ übernehmen; ab Phase 5 legt das Studio Pakete selbst dort ab.
+Beim Start liest das Studio den Eingang automatisch ein. Übernommene Dateien landen in `FITCORE-Eingang\erledigt`, ungültige in `FITCORE-Eingang\fehlerhaft`. Damit Ergebnisse einem Workout-Namen zugeordnet werden, die Paketdatei (z. B. `examples/paket-arbeit.json`) einmal über „Paketdatei hinzufügen“ übernehmen; seit Phase 4 legt das Studio generierte Pakete selbst dort ab.
 
 ## Stand
 
-Phase 0 (Player) abgeschlossen und auf GitHub Pages. Phase 1 (Studio-Gerüst, Datenordner, Ergebnis-Import aus OneDrive) gebaut. Phase 2 (Übungskatalog, 710 Übungen, Reiter „Übungen“) gemergt. Phase 3 (Orte, Equipment, Gewichte, Vorlieben, Reiter „Orte“) gebaut.
+Phase 0 (Player) abgeschlossen und auf GitHub Pages. Phase 1 (Studio-Gerüst, Datenordner, Ergebnis-Import aus OneDrive) gebaut. Phase 2 (Übungskatalog, 710 Übungen, Reiter „Übungen“) gemergt. Phase 3 (Orte, Equipment, Gewichte, Vorlieben, Reiter „Orte“) gemergt. Phase 4 (Generator, Reiter „Paket“ und „Einstellungen“) gebaut.
+
+### Paket erzeugen (seit Phase 4)
+
+Reiter „Paket“: Ort, Zeitfenster und Anzahl wählen → „Generieren“. Einzelne Workouts „Sperren“ oder „Tauschen“, „Neu würfeln“ behält gesperrte. „Paket speichern und Link kopieren“ legt `pakete/<id>.json` und `pakete/details/<id>.json` im Datenordner ab und kopiert den Player-Link. Gleicher Seed und gleiche Eingaben ergeben dasselbe Paket. Die Begründung je Workout bleibt im Studio.

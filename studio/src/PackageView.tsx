@@ -1,0 +1,308 @@
+import { useEffect, useMemo, useState } from "react";
+import { buildLink, type Block, type HistoryEntry, type Item, type Package } from "@fitcore/shared";
+import type { Exercise } from "@fitcore/shared/exercise";
+import {
+  generatePackage,
+  kindLabels,
+  newSeed,
+  regenerateWorkout,
+  toDetails,
+  toPackage,
+  type GeneratedPackage,
+  type GeneratorInput,
+  type HistoryFact,
+} from "@fitcore/shared/generator";
+import type { Location, PreferencesFile } from "@fitcore/shared/profile";
+import { formatLabels, type SettingsFile } from "@fitcore/shared/settings";
+import type { Folder } from "./folder.ts";
+import { loadFacts, saveGenerated } from "./packages.ts";
+
+// Konzept-v3 3.1: choose location and time window, generate, curate (lock, regenerate), save and send.
+
+export function localDate(d: Date = new Date()): string {
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+}
+
+function amount(x: { r?: number; s?: number; m?: number; cal?: number; kg?: number }): string {
+  const parts: string[] = [];
+  if (x.r !== undefined) parts.push(`${x.r}×`);
+  if (x.s !== undefined) parts.push(`${x.s} s`);
+  if (x.m !== undefined) parts.push(`${x.m} m`);
+  if (x.cal !== undefined) parts.push(`${x.cal} kcal`);
+  return parts.join(" ");
+}
+
+export function blockTitle(b: Block): string {
+  const base = { warmup: "Warm-up", strength: "Kraft", metcon: "Metcon", cooldown: b.rounds ? "Mobility" : "Cool-down" }[b.t];
+  if (b.fmt === "amrap") return `AMRAP ${b.cap}′`;
+  if (b.fmt === "emom") return `EMOM ${b.cap}′`;
+  if (b.fmt === "fortime") return `For Time · ${b.rounds} Runden, max. ${b.cap}′`;
+  if (b.fmt === "sets") return `${base} · ${b.rounds} Sätze im Wechsel`;
+  return b.rounds ? `${base} · ${b.rounds} Runden` : base;
+}
+
+function ItemLine({ x }: { x: Item }) {
+  return (
+    <li>
+      <span className="amount">{amount(x)}</span> {x.n}
+      {x.kg !== undefined && <span className="tag">{x.kg.toLocaleString("de-DE")} kg</span>}
+      {x.cue && <span className="muted small"> · {x.cue}</span>}
+      {x.alt && (
+        <div className="muted small">
+          Alternativen: {x.alt.map((a) => `${a.n} (${amount(a)}${a.kg !== undefined ? ` · ${a.kg.toLocaleString("de-DE")} kg` : ""})`).join(" / ")}
+        </div>
+      )}
+    </li>
+  );
+}
+
+export function PackageView(props: {
+  canWrite: boolean;
+  data: Folder | null;
+  exercises: readonly Exercise[] | null;
+  locations: readonly Location[];
+  prefs: PreferencesFile;
+  settings: SettingsFile;
+  history: readonly HistoryEntry[];
+  onSaved: (pkg: Package) => void;
+}) {
+  const { settings, locations } = props;
+  const g = settings.generator;
+  const [locId, setLocId] = useState(locations[0]?.id ?? "");
+  const [windowIndex, setWindowIndex] = useState(0);
+  const [size, setSize] = useState(g.packageSize);
+  const [seed, setSeed] = useState(() => newSeed());
+  const [gen, setGen] = useState<GeneratedPackage | null>(null);
+  const [locked, setLocked] = useState<Set<number>>(new Set());
+  const [facts, setFacts] = useState<HistoryFact[] | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const [saved, setSaved] = useState<{ pkg: Package; link: string; copied: boolean } | null>(null);
+
+  useEffect(() => setSize(g.packageSize), [g.packageSize]);
+  useEffect(() => {
+    if (windowIndex >= g.windows.length) setWindowIndex(0);
+  }, [g.windows.length, windowIndex]);
+  useEffect(() => {
+    if (!locations.some((l) => l.id === locId)) setLocId(locations[0]?.id ?? "");
+  }, [locations, locId]);
+
+  // History facts (patterns come from the details files of earlier packages).
+  useEffect(() => {
+    let cancelled = false;
+    if (!props.data || !props.exercises) return;
+    loadFacts(props.data, props.history, props.exercises, Math.max(g.historyDays, 28), new Date()).then(
+      (f) => !cancelled && setFacts(f),
+      () => !cancelled && setFacts([]),
+    );
+    return () => {
+      cancelled = true;
+    };
+  }, [props.data, props.history, props.exercises, g.historyDays]);
+
+  const location = locations.find((l) => l.id === locId);
+  const win = g.windows[windowIndex] ?? g.windows[0]!;
+
+  const input = useMemo((): GeneratorInput | null => {
+    if (!location || !props.exercises || !facts) return null;
+    return {
+      catalog: props.exercises,
+      location,
+      prefs: props.prefs.exercises,
+      window: [win[0], win[1]],
+      size,
+      settings: g,
+      history: facts,
+      now: new Date(),
+      seed,
+    };
+  }, [location, props.exercises, props.prefs, win, size, g, facts, seed]);
+
+  if (!props.canWrite) return <section className="card">Erst im Reiter „Training“ den Datenordner wählen und einrichten.</section>;
+  if (!props.exercises) return <section className="card muted">Lade Übungskatalog …</section>;
+  if (locations.length === 0) return <section className="card">Erst im Reiter „Orte“ die Orte anlegen.</section>;
+
+  function run(nextSeed: string, keepLocked: boolean) {
+    if (!input) return;
+    setError(null);
+    setSaved(null);
+    try {
+      const keep = keepLocked && gen ? gen.workouts.map((w, i) => (locked.has(i) ? w : undefined)) : [];
+      setSeed(nextSeed);
+      setGen(generatePackage({ ...input, seed: nextSeed }, keep));
+      if (!keepLocked) setLocked(new Set());
+    } catch (e) {
+      setError(e instanceof Error ? e.message : String(e));
+    }
+  }
+
+  function regenerate(i: number) {
+    if (!input || !gen) return;
+    setSaved(null);
+    setGen(regenerateWorkout(input, gen, i, newSeed()));
+  }
+
+  function toggleLock(i: number) {
+    setLocked((s) => {
+      const n = new Set(s);
+      if (n.has(i)) n.delete(i);
+      else n.add(i);
+      return n;
+    });
+  }
+
+  async function save() {
+    if (!gen || !location || !props.data) return;
+    setError(null);
+    try {
+      const pkg = toPackage(gen, { id: crypto.randomUUID(), created: localDate(), locationName: location.name, workoutId: () => crypto.randomUUID() });
+      await saveGenerated(props.data, pkg, toDetails(gen, pkg));
+      const link = await buildLink(settings.playerUrl, pkg);
+      let copied = false;
+      try {
+        await navigator.clipboard.writeText(link);
+        copied = true;
+      } catch {
+        copied = false;
+      }
+      setSaved({ pkg, link, copied });
+      props.onSaved(pkg);
+    } catch (e) {
+      setError(`Speichern fehlgeschlagen: ${e instanceof Error ? e.message : String(e)}`);
+    }
+  }
+
+  const tooSmall = gen && gen.workouts.length < 6;
+
+  return (
+    <div className="stack">
+      <section className="card">
+        <h2>Neues Paket</h2>
+        <div className="filters">
+          <label>
+            Ort
+            <select value={locId} onChange={(e) => setLocId(e.target.value)}>
+              {locations.map((l) => (
+                <option key={l.id} value={l.id}>
+                  {l.name}
+                </option>
+              ))}
+            </select>
+          </label>
+          <label>
+            Zeitfenster
+            <select value={windowIndex} onChange={(e) => setWindowIndex(Number(e.target.value))}>
+              {g.windows.map((w, i) => (
+                <option key={i} value={i}>
+                  {w[0]}–{w[1]} Min.
+                </option>
+              ))}
+            </select>
+          </label>
+          <label>
+            Workouts
+            <select value={size} onChange={(e) => setSize(Number(e.target.value))}>
+              {[6, 7, 8, 9, 10, 11, 12].map((n) => (
+                <option key={n} value={n}>
+                  {n}
+                </option>
+              ))}
+            </select>
+          </label>
+          <label>
+            Seed
+            <input type="text" value={seed} size={8} maxLength={40} onChange={(e) => setSeed(e.target.value.trim() || newSeed())} />
+          </label>
+          <button className="primary" disabled={!input} onClick={() => run(seed, false)}>
+            Generieren
+          </button>
+          {gen && (
+            <button onClick={() => run(newSeed(), true)} title="Gesperrte Workouts bleiben">
+              Neu würfeln{locked.size > 0 ? ` (${locked.size} gesperrt)` : ""}
+            </button>
+          )}
+        </div>
+        <p className="muted small">
+          {facts === null
+            ? "Lese Historie …"
+            : `Historie: ${facts.length} Training(s) der letzten Wochen berücksichtigt. Gleicher Seed, gleiche Eingaben → gleiches Paket.`}
+        </p>
+      </section>
+
+      {error && (
+        <p className="banner error" role="alert">
+          {error}
+        </p>
+      )}
+
+      {gen && (
+        <>
+          {gen.warnings.map((w) => (
+            <p key={w} className="banner warnbox" role="status">
+              {w}
+            </p>
+          ))}
+          <section className="card">
+            <div className="row" style={{ marginTop: 0 }}>
+              <p>
+                <strong>{location?.name}</strong> · {gen.window[0]}–{gen.window[1]} Min. · {gen.workouts.length} Workouts · Seed <code>{gen.seed}</code>
+              </p>
+              <button className="primary" disabled={!!tooSmall || !!saved} onClick={save}>
+                {saved ? "Gespeichert" : "Paket speichern und Link kopieren"}
+              </button>
+            </div>
+            {saved && (
+              <div className="saved">
+                <p className="ok">
+                  Gespeichert als <code>pakete/{saved.pkg.id}.json</code>. {saved.copied ? "Link ist in der Zwischenablage" : "Link unten kopieren"} ({saved.link.length.toLocaleString("de-DE")} Zeichen).
+                </p>
+                <textarea readOnly rows={3} value={saved.link} onFocus={(e) => e.currentTarget.select()} />
+              </div>
+            )}
+          </section>
+          <div className="workouts">
+            {gen.workouts.map((w, i) => (
+              <section key={i} className={`card workout${locked.has(i) ? " locked" : ""}`}>
+                <div className="workout-head">
+                  <div>
+                    <h3>{w.workout.name}</h3>
+                    <p className="muted small">
+                      {kindLabels[w.workout.kind]}
+                      {w.format ? ` · ${formatLabels[w.format]}` : ""} · ca. {w.workout.min} Min. · Belastung {"●".repeat(w.workout.load)}
+                      {"○".repeat(3 - w.workout.load)}
+                    </p>
+                  </div>
+                  <div className="actions">
+                    <button aria-pressed={locked.has(i)} onClick={() => toggleLock(i)} title="Bleibt beim Neu-Würfeln erhalten">
+                      {locked.has(i) ? "🔒 Gesperrt" : "Sperren"}
+                    </button>
+                    <button disabled={locked.has(i) || !!saved} onClick={() => regenerate(i)}>
+                      Tauschen
+                    </button>
+                  </div>
+                </div>
+                {w.workout.b.map((b, bi) => (
+                  <div key={bi} className="block">
+                    <div className="block-title">{blockTitle(b)}</div>
+                    <ul>
+                      {b.x.map((x, xi) => (
+                        <ItemLine key={xi} x={x} />
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+                <details>
+                  <summary className="muted small">Begründung</summary>
+                  <ul className="small">
+                    {w.reasons.map((r) => (
+                      <li key={r}>{r}</li>
+                    ))}
+                  </ul>
+                </details>
+              </section>
+            ))}
+          </div>
+        </>
+      )}
+    </div>
+  );
+}

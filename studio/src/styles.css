@@ -122,3 +122,36 @@ table.equipment tr.off { color: var(--muted); }
 .loc { display: block; }
 .loc.ok { color: var(--ok); }
 .loc.no { color: var(--muted); }
+
+/* Phase 4: Paket und Einstellungen */
+input[type="number"] {
+  font: inherit;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 6px 8px;
+  width: 80px;
+}
+.grid-form { display: grid; grid-template-columns: minmax(220px, max-content) 1fr; gap: 8px 16px; align-items: center; margin: 12px 0; }
+.grid-form > label { color: var(--muted); font-size: 0.9rem; }
+.actions { align-items: center; }
+label.check { display: flex; align-items: center; gap: 6px; margin: 8px 0; }
+button.swatch { color: #111; font-weight: 600; border: 2px solid transparent; }
+button.swatch[aria-pressed="true"] { border-color: var(--text); }
+.sticky-actions { position: sticky; bottom: 0; background: var(--bg); padding: 12px 0; }
+.banner.warnbox { color: var(--warn); border-color: var(--warn); }
+.workouts { display: grid; grid-template-columns: repeat(auto-fill, minmax(420px, 1fr)); gap: 16px; }
+.workout h3 { margin: 0 0 2px; font-size: 1.05rem; }
+.workout.locked { border-color: var(--accent); }
+.workout-head { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; }
+.workout-head .actions button { padding: 4px 10px; font-size: 0.85rem; }
+.block { margin-top: 10px; }
+.block-title { color: var(--accent); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; }
+.block ul { margin: 4px 0 0; padding-left: 18px; font-size: 0.92rem; }
+.block li { margin: 3px 0; }
+.amount { font-weight: 600; }
+.saved { margin-top: 12px; display: flex; flex-direction: column; gap: 8px; }
+.saved .ok { color: var(--ok); }
+.saved textarea { width: 100%; font: 0.8rem Consolas, monospace; color: var(--text); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 8px; overflow-wrap: anywhere; }
+.grid-form > select, .grid-form > input[type="text"] { justify-self: start; }

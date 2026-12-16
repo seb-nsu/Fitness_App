@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { ExercisePref, LocationsFile, PreferencesFile } from "@fitcore/shared/profile";
 import type { HistoryEntry } from "@fitcore/shared";
 import { HandleFolder } from "./folder.ts";
@@ -26,6 +26,10 @@ import {
 } from "./handles.ts";
 import { ExerciseBrowser } from "./ExerciseBrowser.tsx";
 import { LocationsView } from "./LocationsView.tsx";
+import { PackageView } from "./PackageView.tsx";
+import { SettingsView } from "./SettingsView.tsx";
+import { applyDesign, loadSettings, saveSettings } from "./settings.ts";
+import { defaultSettings, type SettingsFile } from "@fitcore/shared/settings";
 import { loadCatalog, type CatalogLoad } from "./exercises.ts";
 import {
   EMPTY_PREFERENCES,
@@ -44,6 +48,7 @@ interface FolderSlot {
 }
 
 const EMPTY: FolderSlot = { handle: null, granted: false };
+const NO_ENTRIES: HistoryEntry[] = [];
 
 function errorText(error: unknown): string {
   return error instanceof Error ? error.message : String(error);
@@ -81,7 +86,8 @@ function Studio() {
   const [report, setReport] = useState<ImportReport | null>(null);
   const [history, setHistory] = useState<HistoryLoad | null>(null);
   const [packageCount, setPackageCount] = useState(0);
-  const [view, setView] = useState<"training" | "exercises" | "locations">("training");
+  const [view, setView] = useState<"training" | "package" | "exercises" | "locations" | "settings">("training");
+  const [settings, setSettings] = useState<FileLoad<SettingsFile> | null>(null);
   const [catalog, setCatalog] = useState<CatalogLoad | null>(null);
   const [locations, setLocations] = useState<FileLoad<LocationsFile> | null>(null);
   const [prefs, setPrefs] = useState<PreferencesFile>(EMPTY_PREFERENCES);
@@ -102,6 +108,7 @@ function Studio() {
       setHistory(await loadHistory(folder));
       setPackageCount(await countPackages(folder));
       setLocations(await loadLocations(folder));
+      setSettings(await loadSettings(folder));
       const p = await loadPreferences(folder);
       setPrefs(p.state === "ok" ? p.data : EMPTY_PREFERENCES);
       setPrefsProblem(p.state === "invalid" ? p.reason : null);
@@ -109,6 +116,7 @@ function Studio() {
       setHistory(null);
       setPackageCount(0);
       setLocations(null);
+      setSettings(null);
       setPrefs(EMPTY_PREFERENCES);
       setPrefsProblem(null);
     }
@@ -228,6 +236,18 @@ function Studio() {
     }
   }
 
+  async function storeSettings(file: SettingsFile) {
+    if (!data.handle) return;
+    setError(null);
+    try {
+      await saveSettings(new HandleFolder(data.handle), file);
+      setSettings({ state: "ok", data: file });
+      setNotice("Einstellungen gespeichert.");
+    } catch (e) {
+      setError(`Einstellungen speichern fehlgeschlagen: ${errorText(e)}`);
+    }
+  }
+
   async function storePreference(id: string, pref: ExercisePref) {
     if (!data.handle) return;
     setError(null);
@@ -285,6 +305,10 @@ function Studio() {
     }
   }
 
+  const activeSettings = useMemo(() => (settings?.state === "ok" ? settings.data : defaultSettings()), [settings]);
+  const dataFolder = useMemo(() => (data.handle && data.granted ? new HandleFolder(data.handle) : null), [data.handle, data.granted]);
+  useEffect(() => applyDesign(activeSettings.design), [activeSettings.design]);
+
   const needsPermission = (data.handle && !data.granted) || (inbox.handle && !inbox.granted);
 
   return (
@@ -309,11 +333,17 @@ function Studio() {
         <button aria-current={view === "training" ? "page" : undefined} onClick={() => setView("training")}>
           Training
         </button>
+        <button aria-current={view === "package" ? "page" : undefined} onClick={() => setView("package")}>
+          Paket
+        </button>
         <button aria-current={view === "exercises" ? "page" : undefined} onClick={() => setView("exercises")}>
           Übungen
         </button>
         <button aria-current={view === "locations" ? "page" : undefined} onClick={() => setView("locations")}>
           Orte
+        </button>
+        <button aria-current={view === "settings" ? "page" : undefined} onClick={() => setView("settings")}>
+          Einstellungen
         </button>
       </nav>
 
@@ -331,6 +361,21 @@ function Studio() {
           onPref={ready && !prefsProblem ? storePreference : null}
         />
       )}
+
+      {view === "package" && (
+        <PackageView
+          canWrite={ready}
+          data={ready ? dataFolder : null}
+          exercises={catalog?.ok ? catalog.catalog.exercises : null}
+          locations={locations?.state === "ok" ? locations.data.locations : []}
+          prefs={prefs}
+          settings={activeSettings}
+          history={history?.entries ?? NO_ENTRIES}
+          onSaved={async () => dataFolder && setPackageCount(await countPackages(dataFolder))}
+        />
+      )}
+
+      {view === "settings" && <SettingsView canWrite={ready} settings={settings} onSave={storeSettings} />}
 
       {view === "locations" && (
         <LocationsView

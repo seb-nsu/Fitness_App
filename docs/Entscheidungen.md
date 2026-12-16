@@ -1,6 +1,6 @@
 # Entscheidungen
 
-Stand 16.12.2026 (Nr. 16–18 aus Phase 1). Neue Entscheidungen unten anhängen, alte nicht löschen, sondern als „ersetzt durch Nr. X“ markieren.
+Stand 16.12.2026 (Nr. 16–18 aus Phase 1, Nr. 19–20 aus Phase 4). Neue Entscheidungen unten anhängen, alte nicht löschen, sondern als „ersetzt durch Nr. X“ markieren.
 
 | Nr. | Entscheidung | Begründung | Verworfen |
 |---|---|---|---|
@@ -22,3 +22,5 @@ Stand 16.12.2026 (Nr. 16–18 aus Phase 1). Neue Entscheidungen unten anhängen,
 | 16 | Studio läuft in **Microsoft Edge**; sonst nutzt Sebastian Firefox | Firefox kann die File System Access API nicht; Edge ist unter Windows vorhanden | Firefox mit Upload/Download, lokaler Node-Server |
 | 17 | Rückweg der Ergebnisse über **OneDrive** (Ordner `FITCORE-Eingang`); ersetzt die Wahl in Nr. 9 | Am PC schon eingebaut; am iPhone über die OneDrive-App im Teilen-Menü | iCloud Drive |
 | 18 | Studio-Daten in einem **eigenen Datenordner**, getrennt vom öffentlichen Code-Repo (später privates Git-Repo, Nr. 11) | Code-Repo `seb-nsu/Fitness_App` ist öffentlich; Historie und Beschwerden gehören nicht hinein | Daten im Code-Repo |
+| 19 | Standard-Mix (3 Metcon, 2 Kraft, 2 Bodyweight, 1 locker), Ziel-Mix (40/35/15/10 über 14 Tage), Sicherheitsgrenzen und Design wie im Konzept vorgeschlagen, aber alles im Studio unter „Einstellungen“ änderbar (`einstellungen.json` im Datenordner); Sebastian, 16.12.2026 | Startwerte ohne lange Abstimmung, später nach Erfahrung anpassen | Feste Werte im Code |
+| 20 | Begründung und Übungs-IDs eines generierten Pakets stehen in `pakete/details/` im Datenordner, nicht im Paket | Link bleibt kürzer; Begründung kann Beschwerden nennen (nie aufs Handy) | Begründung im Paket |
