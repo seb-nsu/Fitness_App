@@ -685,6 +685,271 @@
       "cueDe": "Mit den Händen nach vorn laufen bis zum Stütz, zurück mit gestreckten Beinen",
       "descriptionDe": "Aufwärmübung: aus dem Stand mit den Händen in den Stütz laufen und zurück.",
       "fedb": "Inchworm"
+    },
+    {
+      "id": "own-jumping-lunge",
+      "nameDe": "Ausfallschritt mit Sprungwechsel",
+      "nameEn": "Jumping Lunge",
+      "aliases": [
+        "Jumping Lunges",
+        "Split Jump"
+      ],
+      "patterns": [
+        "Lunge",
+        "Plyometric"
+      ],
+      "equipment": [
+        "bodyweight"
+      ],
+      "difficulty": "intermediate",
+      "unilateral": false,
+      "primaryMuscles": [
+        "Quadriceps",
+        "Glutes"
+      ],
+      "secondaryMuscles": [
+        "Hamstrings",
+        "Calves"
+      ],
+      "met": 8,
+      "secondsPerRep": 1.5,
+      "cueDe": "Im Sprung die Beine wechseln, weich und tief landen",
+      "descriptionDe": "Aus dem Ausfallschritt hochspringen und in der Luft das vordere und hintere Bein wechseln."
+    },
+    {
+      "id": "own-hollow-rock",
+      "nameDe": "Hollow Rock",
+      "nameEn": "Hollow Rock",
+      "aliases": [
+        "Hollow Body Rock"
+      ],
+      "patterns": [
+        "Core"
+      ],
+      "equipment": [
+        "bodyweight"
+      ],
+      "difficulty": "intermediate",
+      "unilateral": false,
+      "primaryMuscles": [
+        "Core"
+      ],
+      "secondaryMuscles": [
+        "Quadriceps"
+      ],
+      "met": 4,
+      "measure": [
+        "reps",
+        "time"
+      ],
+      "secondsPerRep": 1,
+      "floor": true,
+      "cueDe": "Hollow-Position halten und als Ganzes vor und zurück schaukeln",
+      "descriptionDe": "Aus der Hollow-Body-Position mit gestreckten Armen und Beinen vor und zurück schaukeln."
+    },
+    {
+      "id": "own-tuck-up",
+      "nameDe": "Tuck-up",
+      "nameEn": "Tuck-up",
+      "aliases": [
+        "Knee Tuck Crunch"
+      ],
+      "patterns": [
+        "Core"
+      ],
+      "equipment": [
+        "bodyweight"
+      ],
+      "difficulty": "beginner",
+      "unilateral": false,
+      "primaryMuscles": [
+        "Core"
+      ],
+      "secondaryMuscles": [],
+      "met": 4,
+      "floor": true,
+      "secondsPerRep": 2,
+      "cueDe": "Knie und Oberkörper gleichzeitig zusammenziehen",
+      "descriptionDe": "Aus der Rückenlage Knie zur Brust ziehen und Oberkörper aufrichten, leichtere Variante des V-ups."
+    },
+    {
+      "id": "own-wall-walk",
+      "nameDe": "Wall Walk",
+      "nameEn": "Wall Walk",
+      "aliases": [
+        "Wandlauf"
+      ],
+      "patterns": [
+        "Push",
+        "Core"
+      ],
+      "equipment": [
+        "wall"
+      ],
+      "difficulty": "advanced",
+      "unilateral": false,
+      "primaryMuscles": [
+        "Shoulders",
+        "Core"
+      ],
+      "secondaryMuscles": [
+        "Triceps",
+        "Chest"
+      ],
+      "met": 6,
+      "load": "high",
+      "floor": true,
+      "space": "medium",
+      "secondsPerRep": 10,
+      "cueDe": "Bauch fest, Füße die Wand hoch, Hände zur Wand laufen, Nase bis fast an die Wand",
+      "descriptionDe": "Aus der Bauchlage die Füße die Wand hochlaufen, bis der Körper fast senkrecht im Handstand an der Wand steht, und kontrolliert zurück."
+    },
+    {
+      "id": "own-wall-handstand-hold",
+      "nameDe": "Handstand an der Wand halten",
+      "nameEn": "Wall Handstand Hold",
+      "aliases": [
+        "Handstand Hold"
+      ],
+      "patterns": [
+        "Push",
+        "Core"
+      ],
+      "equipment": [
+        "wall"
+      ],
+      "difficulty": "intermediate",
+      "unilateral": false,
+      "primaryMuscles": [
+        "Shoulders"
+      ],
+      "secondaryMuscles": [
+        "Core",
+        "Triceps",
+        "Trapezius"
+      ],
+      "met": 4,
+      "load": "medium",
+      "floor": true,
+      "measure": [
+        "time"
+      ],
+      "cueDe": "Arme gestreckt, Schultern zu den Ohren schieben, Körper eine Linie",
+      "descriptionDe": "Handstand mit Bauch oder Rücken zur Wand für eine Zeit halten."
+    },
+    {
+      "id": "own-handstand-push-up",
+      "nameDe": "Handstand-Liegestütz an der Wand",
+      "nameEn": "Handstand Push-up",
+      "aliases": [
+        "HSPU",
+        "Strict Handstand Push-up"
+      ],
+      "patterns": [
+        "Push"
+      ],
+      "equipment": [
+        "wall"
+      ],
+      "difficulty": "advanced",
+      "unilateral": false,
+      "primaryMuscles": [
+        "Shoulders",
+        "Triceps"
+      ],
+      "secondaryMuscles": [
+        "Trapezius",
+        "Core"
+      ],
+      "met": 6,
+      "load": "high",
+      "floor": true,
+      "secondsPerRep": 4,
+      "cueDe": "Kopf auf eine Unterlage, Kopf und Hände bilden ein Dreieck",
+      "descriptionDe": "Im Handstand an der Wand Kopf zum Boden senken und wieder hochdrücken. Leichter: Pike Push-up."
+    },
+    {
+      "id": "own-burpee-broad-jump",
+      "nameDe": "Burpee mit Weitsprung",
+      "nameEn": "Burpee Broad Jump",
+      "patterns": [
+        "Cardio",
+        "Plyometric",
+        "Push"
+      ],
+      "equipment": [
+        "bodyweight"
+      ],
+      "difficulty": "intermediate",
+      "unilateral": false,
+      "primaryMuscles": [
+        "Chest",
+        "Quadriceps",
+        "Glutes"
+      ],
+      "secondaryMuscles": [
+        "Triceps",
+        "Shoulders",
+        "Core",
+        "Calves"
+      ],
+      "met": 10,
+      "space": "large",
+      "secondsPerRep": 4.5,
+      "cueDe": "Brust zum Boden, aufstehen und direkt beidbeinig nach vorn springen",
+      "descriptionDe": "Burpee mit Brust am Boden, danach ein Weitsprung nach vorn statt Strecksprung."
+    },
+    {
+      "id": "own-star-jump",
+      "nameDe": "Hampelmann-Sprung (Star Jump)",
+      "nameEn": "Star Jump",
+      "patterns": [
+        "Cardio",
+        "Plyometric"
+      ],
+      "equipment": [
+        "bodyweight"
+      ],
+      "difficulty": "beginner",
+      "unilateral": false,
+      "primaryMuscles": [
+        "Quadriceps",
+        "Calves"
+      ],
+      "secondaryMuscles": [
+        "Shoulders",
+        "Glutes"
+      ],
+      "met": 8,
+      "secondsPerRep": 1.5,
+      "cueDe": "Aus der Hocke explosiv hoch, Arme und Beine zum Stern",
+      "descriptionDe": "Aus der halben Hocke hochspringen und Arme und Beine in der Luft zu einem X spreizen."
+    },
+    {
+      "id": "own-butterfly-sit-up",
+      "nameDe": "Sit-up mit Fußsohlen aneinander (AbMat)",
+      "nameEn": "Butterfly Sit-up",
+      "aliases": [
+        "AbMat Sit-up",
+        "CrossFit Sit-up"
+      ],
+      "patterns": [
+        "Core"
+      ],
+      "equipment": [
+        "bodyweight"
+      ],
+      "difficulty": "beginner",
+      "unilateral": false,
+      "primaryMuscles": [
+        "Core"
+      ],
+      "secondaryMuscles": [],
+      "met": 4,
+      "floor": true,
+      "secondsPerRep": 2,
+      "cueDe": "Fußsohlen zusammen, Arme über Kopf mitschwingen, vorn die Füße berühren",
+      "descriptionDe": "CrossFit-Sit-up: Fußsohlen aneinander, Hände tippen hinter dem Kopf auf den Boden und vorn an die Füße."
     }
   ]
 }

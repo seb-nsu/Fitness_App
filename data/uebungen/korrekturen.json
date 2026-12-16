@@ -1,6 +1,7 @@
 {
   "v": 1,
   "corrections": {
+    "bodyweight-squat": { "aliases": ["Air Squat", "Kniebeuge ohne Gewicht", "Bodyweight Squat"], "cueDe": "Hüfte unter Kniehöhe, Fersen am Boden, Brust oben" },
     "rowing-machine-steady-state": {"equipment": ["rower"], "cueDe": "Beine – Hüfte – Arme, zurück in umgekehrter Reihenfolge"},
     "rowing-intervals": {"equipment": ["rower"], "cueDe": "Arbeitsphasen hart, Pausen locker weiterrudern"},
     "rowing-sprint": {"equipment": ["rower"], "cueDe": "Kräftig mit den Beinen abdrücken, hohe Schlagzahl"},
@@ -16,7 +17,6 @@
     "bodyweight-knee-push-ups": { "cueDe": "Knie, Hüfte und Schultern in einer Linie" },
     "pike-push-up": { "cueDe": "Hüfte hoch, Kopf zwischen die Hände absenken" },
     "diamond-push-ups": { "cueDe": "Hände bilden ein Dreieck, Ellbogen nah am Körper" },
-    "bodyweight-squat": { "cueDe": "Hüfte unter Kniehöhe, Fersen am Boden, Brust oben" },
     "pause-squat": { "cueDe": "Unten 2 Sekunden still halten, dann ohne Schwung hoch" },
     "wall-sit": { "cueDe": "Oberschenkel waagerecht, Rücken flach an der Wand" },
     "kettlebell-goblet-squat": { "cueDe": "Glocke an der Brust, Ellbogen zwischen die Knie" },

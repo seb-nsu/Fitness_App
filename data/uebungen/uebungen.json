@@ -530,7 +530,7 @@
       ],
       "harder": [
         "behind-the-neck-press",
-        "suspension-inverted-shoulder-press"
+        "own-handstand-push-up"
       ],
       "alternatives": [
         "barbell-overhead-press",
@@ -784,7 +784,7 @@
       ],
       "harder": [
         "behind-the-neck-press",
-        "suspension-inverted-shoulder-press"
+        "own-handstand-push-up"
       ],
       "alternatives": [
         "barbell-overhead-press",
@@ -3496,7 +3496,7 @@
       ],
       "harder": [
         "jm-press",
-        "suspension-feet-elevated-push-up"
+        "own-handstand-push-up"
       ],
       "alternatives": [
         "bench-dips",
@@ -4628,7 +4628,7 @@
       ],
       "harder": [
         "behind-the-neck-press",
-        "suspension-inverted-shoulder-press"
+        "own-handstand-push-up"
       ],
       "alternatives": [
         "anti-gravity-press",
@@ -6347,7 +6347,7 @@
       ],
       "easier": [
         "hollow-body-hold",
-        "reverse-crunch"
+        "own-hollow-rock"
       ],
       "harder": [],
       "alternatives": [
@@ -6455,7 +6455,7 @@
       "easier": [],
       "harder": [
         "hollow-body-hold",
-        "reverse-crunch"
+        "own-hollow-rock"
       ],
       "alternatives": [
         "cable-pallof-press",
@@ -6513,7 +6513,7 @@
       "easier": [],
       "harder": [
         "hollow-body-hold",
-        "reverse-crunch"
+        "own-hollow-rock"
       ],
       "alternatives": [
         "cable-pallof-press",
@@ -6568,7 +6568,7 @@
       ],
       "easier": [
         "hollow-body-hold",
-        "own-slider-knee-tuck"
+        "own-hollow-rock"
       ],
       "harder": [],
       "alternatives": [
@@ -7320,10 +7320,8 @@
       "nameEn": "Bodyweight Squat",
       "aliases": [
         "Air Squat",
-        "Bodyweight Squats",
-        "No-Equipment Squat",
         "Kniebeuge ohne Gewicht",
-        "Kniebeugen"
+        "Bodyweight Squat"
       ],
       "patterns": [
         "Squat"
@@ -7659,7 +7657,7 @@
       ],
       "harder": [
         "behind-the-neck-press",
-        "suspension-inverted-shoulder-press"
+        "own-handstand-push-up"
       ],
       "alternatives": [
         "anti-gravity-press",
@@ -9400,7 +9398,7 @@
       "easier": [],
       "harder": [
         "hollow-body-hold",
-        "reverse-crunch"
+        "own-hollow-rock"
       ],
       "alternatives": [
         "captains-chair-knee-raise",
@@ -10186,7 +10184,7 @@
       "easier": [],
       "harder": [
         "hollow-body-hold",
-        "reverse-crunch"
+        "own-hollow-rock"
       ],
       "alternatives": [
         "captains-chair-knee-raise",
@@ -11864,7 +11862,7 @@
       "easier": [],
       "harder": [
         "hollow-body-hold",
-        "reverse-crunch"
+        "own-hollow-rock"
       ],
       "alternatives": [
         "cable-pallof-press",
@@ -11943,7 +11941,7 @@
       ],
       "harder": [
         "behind-the-neck-press",
-        "suspension-inverted-shoulder-press"
+        "own-handstand-push-up"
       ],
       "alternatives": [
         "anti-gravity-press",
@@ -12246,7 +12244,7 @@
       "easier": [],
       "harder": [
         "hollow-body-hold",
-        "reverse-crunch"
+        "own-hollow-rock"
       ],
       "alternatives": [
         "cable-pallof-press",
@@ -12513,7 +12511,7 @@
       "easier": [],
       "harder": [
         "hollow-body-hold",
-        "reverse-crunch"
+        "own-hollow-rock"
       ],
       "alternatives": [
         "cable-pallof-press",
@@ -12722,7 +12720,7 @@
       "easier": [],
       "harder": [
         "hollow-body-hold",
-        "reverse-crunch"
+        "own-hollow-rock"
       ],
       "alternatives": [
         "cable-pallof-press",
@@ -16461,7 +16459,7 @@
       ],
       "harder": [
         "behind-the-neck-press",
-        "suspension-inverted-shoulder-press"
+        "own-handstand-push-up"
       ],
       "alternatives": [
         "anti-gravity-press",
@@ -19446,7 +19444,7 @@
       "easier": [],
       "harder": [
         "hollow-body-hold",
-        "reverse-crunch"
+        "own-hollow-rock"
       ],
       "alternatives": [
         "cable-pallof-press",
@@ -20249,7 +20247,7 @@
       "easier": [],
       "harder": [
         "hollow-body-hold",
-        "reverse-crunch"
+        "own-hollow-rock"
       ],
       "alternatives": [
         "cable-pallof-press",
@@ -21108,7 +21106,7 @@
       "easier": [],
       "harder": [
         "hollow-body-hold",
-        "reverse-crunch"
+        "own-hollow-rock"
       ],
       "alternatives": [
         "cable-pallof-press",
@@ -21636,8 +21634,8 @@
         "distance"
       ],
       "easier": [
-        "own-shuttle-run",
-        "trail-run"
+        "own-star-jump",
+        "own-shuttle-run"
       ],
       "harder": [
         "own-double-unders"
@@ -21645,7 +21643,7 @@
       "alternatives": [
         "long-run",
         "tempo-run",
-        "jump-rope"
+        "own-star-jump"
       ],
       "cueDe": "Knie auf Hüfthöhe, schnell auf den Ballen",
       "descriptionDe": "Cardioübung mit Körpergewicht: Laufen auf der Stelle, bei dem jedes Knie im schnellen Wechsel bis etwa auf Hüfthöhe kommt.",
@@ -22704,8 +22702,8 @@
       ],
       "alternatives": [
         "running-cooldown",
-        "own-double-unders",
-        "high-knees-running"
+        "own-star-jump",
+        "own-double-unders"
       ],
       "cueDe": "Flach springen, Seil aus den Handgelenken drehen",
       "descriptionDe": "Durchgehendes beidbeiniges Seilspringen, bei dem beide Arme das Seil über den Kopf und unter den Füßen hindurch schwingen.",
@@ -24849,7 +24847,7 @@
       "easier": [],
       "harder": [
         "hollow-body-hold",
-        "reverse-crunch"
+        "own-hollow-rock"
       ],
       "alternatives": [
         "captains-chair-knee-raise",
@@ -25918,7 +25916,7 @@
       ],
       "easier": [
         "own-shuttle-run",
-        "trail-run"
+        "own-star-jump"
       ],
       "harder": [
         "own-double-unders"
@@ -26336,7 +26334,7 @@
       "easier": [],
       "harder": [
         "hollow-body-hold",
-        "reverse-crunch"
+        "own-hollow-rock"
       ],
       "alternatives": [
         "cable-pallof-press",
@@ -26728,7 +26726,7 @@
       "easier": [],
       "harder": [
         "hollow-body-hold",
-        "reverse-crunch"
+        "own-hollow-rock"
       ],
       "alternatives": [
         "cable-pallof-press",
@@ -28396,7 +28394,7 @@
       "easier": [],
       "harder": [
         "hollow-body-hold",
-        "reverse-crunch"
+        "own-hollow-rock"
       ],
       "alternatives": [
         "own-slider-mountain-climber",
@@ -29032,7 +29030,7 @@
       ],
       "harder": [
         "behind-the-neck-press",
-        "suspension-inverted-shoulder-press"
+        "own-handstand-push-up"
       ],
       "alternatives": [
         "anti-gravity-press",
@@ -29171,6 +29169,63 @@
       ]
     },
     {
+      "id": "own-burpee-broad-jump",
+      "nameDe": "Burpee mit Weitsprung",
+      "nameEn": "Burpee Broad Jump",
+      "aliases": [],
+      "patterns": [
+        "Cardio",
+        "Plyometric",
+        "Push"
+      ],
+      "equipment": [
+        "bodyweight"
+      ],
+      "difficulty": "intermediate",
+      "unilateral": false,
+      "primaryMuscles": [
+        "Chest",
+        "Quadriceps",
+        "Glutes"
+      ],
+      "secondaryMuscles": [
+        "Triceps",
+        "Shoulders",
+        "Core",
+        "Calves"
+      ],
+      "met": 10,
+      "load": "high",
+      "impact": true,
+      "noise": "high",
+      "space": "large",
+      "floor": true,
+      "secondsPerRep": 4.5,
+      "measure": [
+        "reps"
+      ],
+      "easier": [
+        "own-burpee-no-jump",
+        "trail-run"
+      ],
+      "harder": [],
+      "alternatives": [
+        "stair-climber",
+        "own-burpee-chest-to-floor",
+        "own-burpee-lateral-over-line"
+      ],
+      "cueDe": "Brust zum Boden, aufstehen und direkt beidbeinig nach vorn springen",
+      "descriptionDe": "Burpee mit Brust am Boden, danach ein Weitsprung nach vorn statt Strecksprung.",
+      "reviewed": false,
+      "source": [
+        {
+          "dataset": "own",
+          "id": "own-burpee-broad-jump",
+          "license": "eigen"
+        }
+      ]
+    },
+    {
       "id": "own-burpee-chest-to-floor",
       "nameDe": "Burpee (CrossFit-Standard)",
       "nameEn": "Burpee (Chest to Floor)",
@@ -29215,8 +29270,8 @@
       "harder": [],
       "alternatives": [
         "own-burpee-lateral-over-line",
-        "own-burpee-no-jump",
-        "assault-bike"
+        "own-burpee-broad-jump",
+        "own-burpee-no-jump"
       ],
       "cueDe": "Brust und Oberschenkel am Boden, oben kleiner Sprung mit Klatschen über Kopf",
       "descriptionDe": "Burpee mit Brust am Boden und Strecksprung am Ende.",
@@ -29273,8 +29328,8 @@
       "harder": [],
       "alternatives": [
         "own-burpee-chest-to-floor",
-        "own-burpee-no-jump",
-        "assault-bike"
+        "own-burpee-broad-jump",
+        "own-burpee-no-jump"
       ],
       "cueDe": "Brust zum Boden, beidbeinig seitlich über die Linie springen",
       "descriptionDe": "Burpee mit Brust am Boden, danach seitlicher Sprung über eine Linie am Boden.",
@@ -29340,6 +29395,57 @@
         {
           "dataset": "own",
           "id": "own-burpee-no-jump",
+          "license": "eigen"
+        }
+      ]
+    },
+    {
+      "id": "own-butterfly-sit-up",
+      "nameDe": "Sit-up mit Fußsohlen aneinander (AbMat)",
+      "nameEn": "Butterfly Sit-up",
+      "aliases": [
+        "AbMat Sit-up",
+        "CrossFit Sit-up"
+      ],
+      "patterns": [
+        "Core"
+      ],
+      "equipment": [
+        "bodyweight"
+      ],
+      "difficulty": "beginner",
+      "unilateral": false,
+      "primaryMuscles": [
+        "Core"
+      ],
+      "secondaryMuscles": [],
+      "met": 4,
+      "load": "low",
+      "impact": false,
+      "noise": "low",
+      "space": "medium",
+      "floor": true,
+      "secondsPerRep": 2,
+      "measure": [
+        "reps"
+      ],
+      "easier": [],
+      "harder": [
+        "hollow-body-hold",
+        "own-hollow-rock"
+      ],
+      "alternatives": [
+        "cable-pallof-press",
+        "cable-side-bend",
+        "captains-chair-knee-raise"
+      ],
+      "cueDe": "Fußsohlen zusammen, Arme über Kopf mitschwingen, vorn die Füße berühren",
+      "descriptionDe": "CrossFit-Sit-up: Fußsohlen aneinander, Hände tippen hinter dem Kopf auf den Boden und vorn an die Füße.",
+      "reviewed": false,
+      "source": [
+        {
+          "dataset": "own",
+          "id": "own-butterfly-sit-up",
           "license": "eigen"
         }
       ]
@@ -29660,6 +29766,117 @@
       ]
     },
     {
+      "id": "own-handstand-push-up",
+      "nameDe": "Handstand-Liegestütz an der Wand",
+      "nameEn": "Handstand Push-up",
+      "aliases": [
+        "HSPU",
+        "Strict Handstand Push-up"
+      ],
+      "patterns": [
+        "Push"
+      ],
+      "equipment": [
+        "wall"
+      ],
+      "difficulty": "advanced",
+      "unilateral": false,
+      "primaryMuscles": [
+        "Shoulders",
+        "Triceps"
+      ],
+      "secondaryMuscles": [
+        "Trapezius",
+        "Core"
+      ],
+      "met": 6,
+      "load": "high",
+      "impact": false,
+      "noise": "low",
+      "space": "medium",
+      "floor": true,
+      "secondsPerRep": 4,
+      "measure": [
+        "reps"
+      ],
+      "easier": [
+        "pike-push-up",
+        "own-wall-handstand-hold"
+      ],
+      "harder": [],
+      "alternatives": [
+        "suspension-inverted-shoulder-press",
+        "behind-the-neck-press",
+        "anti-gravity-press"
+      ],
+      "cueDe": "Kopf auf eine Unterlage, Kopf und Hände bilden ein Dreieck",
+      "descriptionDe": "Im Handstand an der Wand Kopf zum Boden senken und wieder hochdrücken. Leichter: Pike Push-up.",
+      "reviewed": false,
+      "source": [
+        {
+          "dataset": "own",
+          "id": "own-handstand-push-up",
+          "license": "eigen"
+        }
+      ]
+    },
+    {
+      "id": "own-hollow-rock",
+      "nameDe": "Hollow Rock",
+      "nameEn": "Hollow Rock",
+      "aliases": [
+        "Hollow Body Rock"
+      ],
+      "patterns": [
+        "Core"
+      ],
+      "equipment": [
+        "bodyweight"
+      ],
+      "difficulty": "intermediate",
+      "unilateral": false,
+      "primaryMuscles": [
+        "Core"
+      ],
+      "secondaryMuscles": [
+        "Quadriceps"
+      ],
+      "met": 4,
+      "load": "medium",
+      "impact": false,
+      "noise": "low",
+      "space": "medium",
+      "floor": true,
+      "secondsPerRep": 1,
+      "measure": [
+        "reps",
+        "time"
+      ],
+      "easier": [
+        "crunches",
+        "dead-bug"
+      ],
+      "harder": [
+        "rkc-plank",
+        "bench-dragon-flag"
+      ],
+      "alternatives": [
+        "dead-bug-weighted",
+        "dumbbell-decline-crunch-behind-head",
+        "dumbbell-side-plank"
+      ],
+      "cueDe": "Hollow-Position halten und als Ganzes vor und zurück schaukeln",
+      "descriptionDe": "Aus der Hollow-Body-Position mit gestreckten Armen und Beinen vor und zurück schaukeln.",
+      "reviewed": false,
+      "source": [
+        {
+          "dataset": "own",
+          "id": "own-hollow-rock",
+          "license": "eigen"
+        }
+      ]
+    },
+    {
       "id": "own-inchworm",
       "nameDe": "Inchworm",
       "nameEn": "Inchworm",
@@ -29724,6 +29941,65 @@
           "dataset": "free-exercise-db",
           "id": "Inchworm",
           "license": "Unlicense"
+        }
+      ]
+    },
+    {
+      "id": "own-jumping-lunge",
+      "nameDe": "Ausfallschritt mit Sprungwechsel",
+      "nameEn": "Jumping Lunge",
+      "aliases": [
+        "Jumping Lunges",
+        "Split Jump"
+      ],
+      "patterns": [
+        "Lunge",
+        "Plyometric"
+      ],
+      "equipment": [
+        "bodyweight"
+      ],
+      "difficulty": "intermediate",
+      "unilateral": false,
+      "primaryMuscles": [
+        "Quadriceps",
+        "Glutes"
+      ],
+      "secondaryMuscles": [
+        "Hamstrings",
+        "Calves"
+      ],
+      "met": 8,
+      "load": "high",
+      "impact": true,
+      "noise": "high",
+      "space": "medium",
+      "floor": false,
+      "secondsPerRep": 1.5,
+      "measure": [
+        "reps"
+      ],
+      "easier": [
+        "bodyweight-reverse-lunge",
+        "forward-lunge"
+      ],
+      "harder": [
+        "barbell-bulgarian-split-squat",
+        "suspension-lunge"
+      ],
+      "alternatives": [
+        "barbell-front-rack-step-up-knee-drive",
+        "barbell-split-squat",
+        "bodyweight-deficit-reverse-lunge"
+      ],
+      "cueDe": "Im Sprung die Beine wechseln, weich und tief landen",
+      "descriptionDe": "Aus dem Ausfallschritt hochspringen und in der Luft das vordere und hintere Bein wechseln.",
+      "reviewed": false,
+      "source": [
+        {
+          "dataset": "own",
+          "id": "own-jumping-lunge",
+          "license": "eigen"
         }
       ]
     },
@@ -30026,7 +30302,7 @@
       "easier": [],
       "harder": [
         "hollow-body-hold",
-        "reverse-crunch"
+        "own-hollow-rock"
       ],
       "alternatives": [
         "cable-pallof-press",
@@ -30290,7 +30566,7 @@
       ],
       "easier": [
         "hollow-body-hold",
-        "own-slider-knee-tuck"
+        "own-hollow-rock"
       ],
       "harder": [],
       "alternatives": [
@@ -30434,6 +30710,222 @@
       ]
     },
     {
+      "id": "own-star-jump",
+      "nameDe": "Hampelmann-Sprung (Star Jump)",
+      "nameEn": "Star Jump",
+      "aliases": [],
+      "patterns": [
+        "Cardio",
+        "Plyometric"
+      ],
+      "equipment": [
+        "bodyweight"
+      ],
+      "difficulty": "beginner",
+      "unilateral": false,
+      "primaryMuscles": [
+        "Quadriceps",
+        "Calves"
+      ],
+      "secondaryMuscles": [
+        "Shoulders",
+        "Glutes"
+      ],
+      "met": 8,
+      "load": "medium",
+      "impact": true,
+      "noise": "high",
+      "space": "medium",
+      "floor": false,
+      "secondsPerRep": 1.5,
+      "measure": [
+        "time",
+        "reps"
+      ],
+      "easier": [],
+      "harder": [
+        "high-knees-running",
+        "long-run"
+      ],
+      "alternatives": [
+        "long-run",
+        "jump-rope",
+        "hiking"
+      ],
+      "cueDe": "Aus der Hocke explosiv hoch, Arme und Beine zum Stern",
+      "descriptionDe": "Aus der halben Hocke hochspringen und Arme und Beine in der Luft zu einem X spreizen.",
+      "reviewed": false,
+      "source": [
+        {
+          "dataset": "own",
+          "id": "own-star-jump",
+          "license": "eigen"
+        }
+      ]
+    },
+    {
+      "id": "own-tuck-up",
+      "nameDe": "Tuck-up",
+      "nameEn": "Tuck-up",
+      "aliases": [
+        "Knee Tuck Crunch"
+      ],
+      "patterns": [
+        "Core"
+      ],
+      "equipment": [
+        "bodyweight"
+      ],
+      "difficulty": "beginner",
+      "unilateral": false,
+      "primaryMuscles": [
+        "Core"
+      ],
+      "secondaryMuscles": [],
+      "met": 4,
+      "load": "low",
+      "impact": false,
+      "noise": "low",
+      "space": "small",
+      "floor": true,
+      "secondsPerRep": 2,
+      "measure": [
+        "reps"
+      ],
+      "easier": [],
+      "harder": [
+        "hollow-body-hold",
+        "own-hollow-rock"
+      ],
+      "alternatives": [
+        "cable-pallof-press",
+        "cable-side-bend",
+        "captains-chair-knee-raise"
+      ],
+      "cueDe": "Knie und Oberkörper gleichzeitig zusammenziehen",
+      "descriptionDe": "Aus der Rückenlage Knie zur Brust ziehen und Oberkörper aufrichten, leichtere Variante des V-ups.",
+      "reviewed": false,
+      "source": [
+        {
+          "dataset": "own",
+          "id": "own-tuck-up",
+          "license": "eigen"
+        }
+      ]
+    },
+    {
+      "id": "own-wall-handstand-hold",
+      "nameDe": "Handstand an der Wand halten",
+      "nameEn": "Wall Handstand Hold",
+      "aliases": [
+        "Handstand Hold"
+      ],
+      "patterns": [
+        "Push",
+        "Core"
+      ],
+      "equipment": [
+        "wall"
+      ],
+      "difficulty": "intermediate",
+      "unilateral": false,
+      "primaryMuscles": [
+        "Shoulders"
+      ],
+      "secondaryMuscles": [
+        "Core",
+        "Triceps",
+        "Trapezius"
+      ],
+      "met": 4,
+      "load": "medium",
+      "impact": false,
+      "noise": "low",
+      "space": "small",
+      "floor": true,
+      "measure": [
+        "time"
+      ],
+      "easier": [
+        "band-overhead-press",
+        "cable-overhead-press"
+      ],
+      "harder": [
+        "own-wall-walk",
+        "behind-the-neck-press"
+      ],
+      "alternatives": [
+        "anti-gravity-press",
+        "arnold-press",
+        "barbell-overhead-press"
+      ],
+      "cueDe": "Arme gestreckt, Schultern zu den Ohren schieben, Körper eine Linie",
+      "descriptionDe": "Handstand mit Bauch oder Rücken zur Wand für eine Zeit halten.",
+      "reviewed": false,
+      "source": [
+        {
+          "dataset": "own",
+          "id": "own-wall-handstand-hold",
+          "license": "eigen"
+        }
+      ]
+    },
+    {
+      "id": "own-wall-walk",
+      "nameDe": "Wall Walk",
+      "nameEn": "Wall Walk",
+      "aliases": [
+        "Wandlauf"
+      ],
+      "patterns": [
+        "Push",
+        "Core"
+      ],
+      "equipment": [
+        "wall"
+      ],
+      "difficulty": "advanced",
+      "unilateral": false,
+      "primaryMuscles": [
+        "Shoulders",
+        "Core"
+      ],
+      "secondaryMuscles": [
+        "Triceps",
+        "Chest"
+      ],
+      "met": 6,
+      "load": "high",
+      "impact": false,
+      "noise": "low",
+      "space": "medium",
+      "floor": true,
+      "secondsPerRep": 10,
+      "measure": [
+        "reps"
+      ],
+      "easier": [
+        "own-wall-handstand-hold",
+        "pike-push-up"
+      ],
+      "harder": [],
+      "alternatives": [
+        "behind-the-neck-press",
+        "anti-gravity-press",
+        "arnold-press"
+      ],
+      "cueDe": "Bauch fest, Füße die Wand hoch, Hände zur Wand laufen, Nase bis fast an die Wand",
+      "descriptionDe": "Aus der Bauchlage die Füße die Wand hochlaufen, bis der Körper fast senkrecht im Handstand an der Wand steht, und kontrolliert zurück.",
+      "reviewed": false,
+      "source": [
+        {
+          "dataset": "own",
+          "id": "own-wall-walk",
+          "license": "eigen"
+        }
+      ]
+    },
+    {
       "id": "pallof-press",
       "nameDe": "Pallof Press mit Widerstandsband",
       "nameEn": "Pallof Press",
@@ -30472,7 +30964,7 @@
       "easier": [],
       "harder": [
         "hollow-body-hold",
-        "reverse-crunch"
+        "own-hollow-rock"
       ],
       "alternatives": [
         "cable-pallof-press",
@@ -30847,7 +31339,7 @@
       ],
       "harder": [
         "behind-the-neck-press",
-        "suspension-inverted-shoulder-press"
+        "own-handstand-push-up"
       ],
       "alternatives": [
         "anti-gravity-press",
@@ -32678,7 +33170,7 @@
       ],
       "easier": [
         "hollow-body-hold",
-        "reverse-crunch"
+        "own-hollow-rock"
       ],
       "harder": [],
       "alternatives": [
@@ -32737,7 +33229,7 @@
       "easier": [],
       "harder": [
         "hollow-body-hold",
-        "reverse-crunch"
+        "own-hollow-rock"
       ],
       "alternatives": [
         "cable-pallof-press",
@@ -33372,7 +33864,7 @@
       ],
       "harder": [
         "behind-the-neck-press",
-        "suspension-inverted-shoulder-press"
+        "own-handstand-push-up"
       ],
       "alternatives": [
         "anti-gravity-press",
@@ -34703,7 +35195,7 @@
       ],
       "harder": [
         "behind-the-neck-press",
-        "suspension-inverted-shoulder-press"
+        "own-handstand-push-up"
       ],
       "alternatives": [
         "anti-gravity-press",
@@ -35987,7 +36479,7 @@
       "easier": [],
       "harder": [
         "hollow-body-hold",
-        "reverse-crunch"
+        "own-hollow-rock"
       ],
       "alternatives": [
         "cable-pallof-press",
@@ -37137,7 +37629,7 @@
       ],
       "harder": [
         "behind-the-neck-press",
-        "suspension-inverted-shoulder-press"
+        "own-handstand-push-up"
       ],
       "alternatives": [
         "anti-gravity-press",
@@ -40828,9 +41320,9 @@
       ],
       "harder": [],
       "alternatives": [
+        "own-handstand-push-up",
         "behind-the-neck-press",
-        "anti-gravity-press",
-        "arnold-press"
+        "anti-gravity-press"
       ],
       "descriptionDe": "Stütze dich mit den Händen am Boden ab, die Füße in den Schlingengurten und die Hüfte über den Schultern. Senke den Kopf zwischen die Hände und drücke dich wieder hoch.",
       "reviewed": false,
@@ -40880,7 +41372,7 @@
       ],
       "easier": [
         "hollow-body-hold",
-        "reverse-crunch"
+        "own-hollow-rock"
       ],
       "harder": [],
       "alternatives": [
@@ -40938,7 +41430,7 @@
       ],
       "easier": [
         "hollow-body-hold",
-        "reverse-crunch"
+        "own-hollow-rock"
       ],
       "harder": [],
       "alternatives": [
@@ -41176,7 +41668,7 @@
       ],
       "easier": [
         "hollow-body-hold",
-        "reverse-crunch"
+        "own-hollow-rock"
       ],
       "harder": [],
       "alternatives": [
@@ -43270,7 +43762,7 @@
       ],
       "harder": [
         "behind-the-neck-press",
-        "suspension-inverted-shoulder-press"
+        "own-handstand-push-up"
       ],
       "alternatives": [
         "anti-gravity-press",
@@ -44698,7 +45190,7 @@
       ],
       "harder": [
         "behind-the-neck-press",
-        "suspension-inverted-shoulder-press"
+        "own-handstand-push-up"
       ],
       "alternatives": [
         "anti-gravity-press",

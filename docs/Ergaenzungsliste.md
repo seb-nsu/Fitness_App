@@ -8,7 +8,7 @@ Ergebnis der Auswertung vom 16.12.2026 (`data/analyse/uebungen-orte.csv`):
 
 ## Stand Phase 2 (16.12.2026)
 
-Angelegt in `data/uebungen/eigene.json` (23 Übungen): Double Unders, Kettlebell Swing amerikanisch und einarmig, Kettlebell Clean und Snatch, Kurzhantel Hang Clean, Renegade Row mit Kurzhanteln, Slider (Ausfallschritt rückwärts und seitlich, Mountain Climber, Pike, Knee Tuck), Band Pull Apart, Brustpresse mit Band, Burpees (CrossFit-Standard, seitlich über Linie, leise ohne Sprung), Pendellauf, Sprints, Dips am Stuhl, Hand-Release-Liegestütz, Schultertippen, Inchworm.
+Angelegt in `data/uebungen/eigene.json` (32 Übungen): Double Unders, Kettlebell Swing amerikanisch und einarmig, Kettlebell Clean und Snatch, Kurzhantel Hang Clean, Renegade Row mit Kurzhanteln, Slider (Ausfallschritt rückwärts und seitlich, Mountain Climber, Pike, Knee Tuck), Band Pull Apart, Brustpresse mit Band, Burpees (CrossFit-Standard, seitlich über Linie, leise ohne Sprung), Pendellauf, Sprints, Dips am Stuhl, Hand-Release-Liegestütz, Schultertippen, Inchworm; CrossFit ohne Geräte: Ausfallschritt mit Sprungwechsel, Hollow Rock, Tuck-up, Wall Walk, Handstand halten, Handstand-Liegestütz, Burpee mit Weitsprung, Star Jump, AbMat-Sit-up.
 
 Schon in movekit vorhanden und deshalb nicht doppelt angelegt: Rudergerät (Grundlage, Intervalle, Sprint; Equipment per Korrektur von „Maschine“ auf „Rudergerät“), Laufband (Laufen, Steigungsgehen, Tempolauf), Devil Press, Kurzhantel- und Kettlebell-Thruster, einarmiges Kurzhantel-Reißen, Kettlebell Swing (russisch), Seilspringen, Body Saw und Beinbeuger mit Gleitpads, Face Pull, Band-Rudern, Pallof Press.
 
