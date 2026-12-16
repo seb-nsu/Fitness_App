@@ -13,6 +13,8 @@ import { PackageError, buildLink, validatePackage } from "../shared/src/index.ts
 
 const root = resolve(import.meta.dirname, "..");
 const { values } = parseArgs({
+  // pnpm passes a leading "--" through to the script
+  args: process.argv.slice(2).filter((a) => a !== "--"),
   options: {
     in: { type: "string", default: "examples/paket-arbeit.json" },
     base: { type: "string", default: process.env.FITCORE_PLAYER_URL ?? "https://seb-nsu.github.io/fitcore/" },
