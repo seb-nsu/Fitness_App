@@ -35,4 +35,4 @@ pnpm build:uebungen -- --check   # nur prüfen, ob die Datei aktuell ist
 
 ## Lizenz
 
-movekit-Daten: „Exercise data by MoveKit (https://movekit.com), licensed under CC BY 4.0.“ Die Namensnennung steht in `CREDITS.md` und im Studio unter der Übungsliste. Bilder aus movekit (Wasserzeichen) und Medien aus ExerciseDB oder `hasaneyldrm/exercises-dataset` werden nicht verwendet.
+movekit-Daten: „Exercise data by MoveKit (https://movekit.com), licensed under CC BY 4.0.“ Die Namensnennung steht in `CREDITS.md` und im Studio unter der Übungsliste. Bilder aus movekit (Wasserzeichen) und Medien aus ExerciseDB oder `hasaneyldrm/exercises-dataset` werden nicht verwendet, ebenso die Fotos der Free Exercise DB (Rechte ungeklärt, siehe `CREDITS.md`). Eigene Strichzeichnungen liegen in `data/zeichnungen/`.

@@ -1,3 +1,4 @@
+import { drawingOf } from "./drawings.ts";
 import {
   MAX_EXERCISE_CATALOG_BYTES,
   exerciseCatalogSchema,
@@ -43,6 +44,7 @@ export interface ExerciseFilter {
   noFloor: boolean;
   noJumping: boolean;
   onlyUnreviewed: boolean;
+  onlyDrawn: boolean;
   /** Location id; only exercises possible there. */
   location: string;
   preference: ExercisePreference | "mastered" | "";
@@ -61,6 +63,7 @@ export const EMPTY_FILTER: ExerciseFilter = {
   noFloor: false,
   noJumping: false,
   onlyUnreviewed: false,
+  onlyDrawn: false,
   location: "",
   preference: "",
 };
@@ -91,6 +94,7 @@ export function filterExercises(list: readonly Exercise[], f: ExerciseFilter, ct
     if (f.noFloor && e.floor) return false;
     if (f.noJumping && e.impact) return false;
     if (f.onlyUnreviewed && e.reviewed) return false;
+    if (f.onlyDrawn && !drawingOf(e.id)) return false;
     if (words.length === 0) return true;
     const hay = fold([e.nameDe, e.nameEn, e.id, ...e.aliases].join(" "));
     return words.every((w) => hay.includes(w));

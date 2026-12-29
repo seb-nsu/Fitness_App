@@ -23,6 +23,8 @@ import {
   type PreferencesFile,
   type Unavailable,
 } from "@fitcore/shared/profile";
+import { DrawingView } from "./DrawingView.tsx";
+import { drawingOf } from "./drawings.ts";
 import { CatalogError, Loading } from "./States.tsx";
 import { EMPTY_FILTER, filterExercises, sortByGermanName, type CatalogLoad, type ExerciseFilter } from "./exercises.ts";
 
@@ -133,6 +135,9 @@ function Browser(props: ProfileProps & {
           <label>
             <input type="checkbox" checked={filter.onlyUnreviewed} onChange={(e) => set({ onlyUnreviewed: e.target.checked })} /> nur ungeprüfte
           </label>
+          <label>
+            <input type="checkbox" checked={filter.onlyDrawn} onChange={(e) => set({ onlyDrawn: e.target.checked })} /> mit Zeichnung
+          </label>
           <button className="link" onClick={() => setFilter(EMPTY_FILTER)}>
             Zurücksetzen
           </button>
@@ -225,6 +230,7 @@ function Detail(props: {
   onPref: ProfileProps["onPref"];
 }) {
   const { e, byId, onSelect, locations, pref, onPref } = props;
+  const drawing = drawingOf(e.id);
   const links = (ids: string[]) =>
     ids.length === 0 ? (
       <span className="muted">–</span>
@@ -242,6 +248,7 @@ function Detail(props: {
         {e.nameEn}
         {e.aliases.length > 0 && ` · ${e.aliases.slice(0, 4).join(" · ")}`}
       </p>
+      {drawing && <DrawingView key={e.id} drawing={drawing} name={e.nameDe} />}
       {e.cueDe && <p className="cue">{e.cueDe}</p>}
 
       <div className="pref">
