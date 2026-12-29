@@ -15,6 +15,7 @@ import {
   type ExerciseProgress,
 } from "@fitcore/shared/stats";
 import type { Folder } from "./folder.ts";
+import { LoadError } from "./States.tsx";
 import { loadDetails, loadPackages } from "./packages.ts";
 
 // Konzept-v3 Kap. 10: calendar, frequency, mix actual vs. target, loads per exercise, estimated 1RM,
@@ -31,20 +32,23 @@ export function StatsView(props: {
   settings: SettingsFile;
 }) {
   const [files, setFiles] = useState<{ packages: Map<string, Package>; details: Map<string, PackageDetails> } | null>(null);
+  const [failed, setFailed] = useState<string | null>(null);
+  const [attempt, setAttempt] = useState(0);
   const [days, setDays] = useState(28);
 
   useEffect(() => {
     let cancelled = false;
     if (!props.data) return;
+    setFailed(null);
     const ids = props.history.map((e) => e.result.packageId);
     Promise.all([loadPackages(props.data, ids), loadDetails(props.data, ids)]).then(
       ([packages, details]) => !cancelled && setFiles({ packages, details }),
-      () => !cancelled && setFiles({ packages: new Map(), details: new Map() }),
+      (e: unknown) => !cancelled && setFailed(e instanceof Error ? e.message : String(e)),
     );
     return () => {
       cancelled = true;
     };
-  }, [props.data, props.history]);
+  }, [props.data, props.history, attempt]);
 
   const catalog = useMemo(() => new Map((props.exercises ?? []).map((e) => [e.id, e])), [props.exercises]);
   const now = useMemo(() => new Date(), [props.history]);
@@ -56,6 +60,9 @@ export function StatsView(props: {
   if (!props.canRead) return <section className="card">Erst im Reiter „Training“ den Datenordner wählen und einrichten.</section>;
   if (props.history.length === 0)
     return <section className="card">Noch keine Trainings in der Historie. Sobald Ergebnisse vom iPhone eingelesen sind, erscheinen hier Kalender, Rekorde und Verläufe.</section>;
+
+  if (failed)
+    return <LoadError title="Die Pakete zu den Trainings ließen sich nicht lesen." reason={failed} help="Die Trainings selbst sind unverändert." action="Noch einmal versuchen" onAction={() => setAttempt(attempt + 1)} />;
 
   const s = summary(props.history, days, now);
   const mix = mixActualVsTarget(props.history, props.settings.generator, now);

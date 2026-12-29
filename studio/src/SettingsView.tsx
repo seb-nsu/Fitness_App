@@ -14,6 +14,8 @@ import {
   type SettingsFile,
 } from "@fitcore/shared/settings";
 import type { FileLoad } from "./profile.ts";
+import { numberError, useErrorsAfterLeaving } from "./errors.ts";
+import { Loading } from "./States.tsx";
 
 // Edit einstellungen.json. Starting values are the proposals from Konzept-v3; everything stays a draft until "Speichern".
 
@@ -29,9 +31,14 @@ const SAFETY_FIELDS: { key: Exclude<keyof Safety, "advancedOnlyIfMastered">; lab
 ];
 
 function Num(props: { value: number; min: number; max: number; step?: number; onChange: (n: number) => void; label: string }) {
+  const error = numberError(props.value, props.min, props.max);
+  const { errors, reveal } = useErrorsAfterLeaving(error ? [error] : []);
   return (
-    <input
+    <span className="num">
+      <input
       type="number"
+      onBlur={reveal}
+      aria-invalid={errors.length > 0}
       aria-label={props.label}
       value={Number.isFinite(props.value) ? props.value : ""}
       min={props.min}
@@ -39,13 +46,19 @@ function Num(props: { value: number; min: number; max: number; step?: number; on
       step={props.step ?? 1}
       onChange={(e) => props.onChange(e.target.value === "" ? NaN : Number(e.target.value))}
     />
+      {errors[0] && (
+        <span className="warn small" role="alert">
+          {errors[0]}
+        </span>
+      )}
+    </span>
   );
 }
 
 export function SettingsView(props: { canWrite: boolean; settings: FileLoad<SettingsFile> | null; onSave: (file: SettingsFile) => Promise<void> }) {
   const { canWrite, settings, onSave } = props;
   if (!canWrite) return <section className="card">Erst im Reiter „Training“ den Datenordner wählen und einrichten. Die Einstellungen werden dort gespeichert.</section>;
-  if (!settings) return <section className="card muted">Lade Einstellungen …</section>;
+  if (!settings) return <Loading what="Einstellungen" />;
   if (settings.state === "invalid")
     return (
       <section className="card">
@@ -68,6 +81,9 @@ function Editor(props: { saved: SettingsFile; isNew: boolean; onSave: (file: Set
   const [busy, setBusy] = useState(false);
   useEffect(() => setDraft(props.saved), [props.saved]);
 
+  const urlOk = settingsFileSchema.shape.playerUrl.safeParse(draft.playerUrl).success;
+  const { errors: urlErrors, reveal: revealUrl } = useErrorsAfterLeaving(urlOk ? [] : ["Bitte eine Adresse mit https:// eingeben"]);
+
   const g = draft.generator;
   const setG = (patch: Partial<GeneratorSettings>) => setDraft((d) => ({ ...d, generator: { ...d.generator, ...patch } }));
   const setSafety = (patch: Partial<Safety>) => setG({ safety: { ...g.safety, ...patch } });
@@ -79,7 +95,7 @@ function Editor(props: { saved: SettingsFile; isNew: boolean; onSave: (file: Set
     const parsed = settingsFileSchema.safeParse(draft);
     if (!parsed.success) {
       const i = parsed.error.issues[0];
-      setProblem(`Bitte prüfen: ${i?.path.join(" › ")} – ${i?.message}`);
+      setProblem(`Nicht gespeichert. Bitte prüfen: ${fieldName(i?.path ?? [])} – ${i?.message}`);
       return;
     }
     setProblem(null);
@@ -211,7 +227,15 @@ function Editor(props: { saved: SettingsFile; isNew: boolean; onSave: (file: Set
             ))}
           </span>
           <label>Adresse des Players</label>
-          <input type="text" value={draft.playerUrl} size={44} onChange={(e) => setDraft((d) => ({ ...d, playerUrl: e.target.value.trim() }))} />
+          <input type="text" value={draft.playerUrl} size={44} onChange={(e) => setDraft((d) => ({ ...d, playerUrl: e.target.value.trim() }))} onBlur={revealUrl} aria-invalid={urlErrors.length > 0} />
+          {urlErrors[0] && (
+            <>
+              <span />
+              <span className="warn small" role="alert">
+                {urlErrors[0]}
+              </span>
+            </>
+          )}
         </div>
         <p className="muted small">Design gilt für das Studio. Der Player behält vorerst sein Aussehen.</p>
       </section>
@@ -232,6 +256,25 @@ function Editor(props: { saved: SettingsFile; isNew: boolean; onSave: (file: Set
       </div>
     </div>
   );
+}
+
+const FIELD_NAMES: Record<string, string> = {
+  packageSize: "Paketgröße",
+  mix: "Paket-Mix",
+  targetMix: "Ziel-Mix",
+  historyDays: "Zeitraum in Tagen",
+  maxShift: "Höchstens verschobene Plätze",
+  windows: "Zeitfenster",
+  formats: "Formate",
+  playerUrl: "Adresse des Players",
+  ...Object.fromEntries(SAFETY_FIELDS.map((f) => [f.key, f.label])),
+  ...kindLabels,
+};
+
+/** "generator.mix.metcon" → "Paket-Mix › Metcon" */
+function fieldName(path: readonly PropertyKey[]): string {
+  const names = path.flatMap((p) => (typeof p === "number" ? [String(p + 1)] : FIELD_NAMES[String(p)] ? [FIELD_NAMES[String(p)]!] : []));
+  return names.join(" › ") || "Einstellungen";
 }
 
 function FragmentRow(props: { label: string; children: React.ReactNode }) {

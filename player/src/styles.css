@@ -147,3 +147,10 @@ main.flash-say { background: #5c4a1d; }
 .rest-setting { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
 .rest-setting select { font: inherit; color: var(--text); background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 6px 8px; }
 .form label.kg-row { flex-direction: row; }
+
+/* Extremfall: Namen ohne Leerzeichen brechen um, die Vorgabe bleibt sichtbar */
+h1, p, .cue, .notice, .muted, .set-name, .timer-label, .timer-sub, .kg-row span:first-child { overflow-wrap: anywhere; }
+.item-name, .workout-row .name { min-width: 0; overflow-wrap: anywhere; }
+.chip { max-width: 100%; overflow-wrap: anywhere; }
+input[aria-invalid="true"] { border-color: var(--bad); }
+.set-row .error, .form .error { font-size: 0.85rem; }

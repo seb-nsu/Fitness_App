@@ -23,6 +23,7 @@ import {
   type PreferencesFile,
   type Unavailable,
 } from "@fitcore/shared/profile";
+import { CatalogError, Loading } from "./States.tsx";
 import { EMPTY_FILTER, filterExercises, sortByGermanName, type CatalogLoad, type ExerciseFilter } from "./exercises.ts";
 
 // Read-only view of the exercise catalogue. Corrections go into data/uebungen/korrekturen.json
@@ -40,13 +41,8 @@ export function ExerciseBrowser(props: { catalog: CatalogLoad | null } & Profile
   const [selected, setSelected] = useState<string | null>(null);
   const load = props.catalog;
 
-  if (!load) return <section className="card muted">Lade Übungen …</section>;
-  if (!load.ok)
-    return (
-      <p className="banner error" role="alert">
-        {load.error}
-      </p>
-    );
+  if (!load) return <Loading what="Übungen" hint="Läuft das Studio noch? Sonst neu starten und die Seite neu laden." />;
+  if (!load.ok) return <CatalogError reason={load.error} />;
   return <Browser {...props} catalog={load.catalog} filter={filter} setFilter={setFilter} selected={selected} setSelected={setSelected} />;
 }
 
@@ -170,6 +166,15 @@ function Browser(props: ProfileProps & {
               ))}
             </tbody>
           </table>
+          {shown.length === 0 && (
+            <div className="no-hits">
+              <p>
+                <strong>Keine Übung gefunden{filter.query.trim() && ` für „${filter.query.trim()}“`}.</strong>
+              </p>
+              <p className="muted small">Anders schreiben, englisch suchen oder Filter weglassen.</p>
+              <button onClick={() => setFilter(EMPTY_FILTER)}>Alle Übungen zeigen</button>
+            </div>
+          )}
         </section>
         <section className="card detail">
           {current ? (

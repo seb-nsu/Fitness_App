@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { resultSchema, type Block, type Package, type PackageWorkout, type Result } from "@fitcore/shared";
 import { ItemRows } from "./Items.tsx";
+import { inputError, numberOrUndefined, parseTime, wholeOrUndefined, type InputKind } from "./inputs.ts";
 import { addResult, DEFAULT_REST_SEC, type Session, type Settings } from "./storage.ts";
 import { completeSet, itemKey, resultItems, setsDone, shownItem, undoSet } from "./sets.ts";
 import { beep, keepScreenOn, onWakeLockStatus, speak, unlockAudio, type WakeLockStatus } from "./device.ts";
@@ -308,12 +309,15 @@ function ClockPanel(props: { clock: Clock; now: number; onChange: (c: Clock | nu
   );
 }
 
-const numberOrUndefined = (s: string): number | undefined => {
-  const t = s.trim().replace(",", ".");
-  if (!t) return undefined;
-  const n = Number(t);
-  return Number.isFinite(n) && n >= 0 && n <= 1000 ? n : undefined;
-};
+/** Which fields were left with an entry. Only those show their error, so nobody is corrected while typing. */
+function useLeft() {
+  const [left, setLeft] = useState<Record<string, boolean>>({});
+  return {
+    leave: (...keys: string[]) => setLeft((l) => ({ ...l, ...Object.fromEntries(keys.map((k) => [k, true])) })),
+    reset: () => setLeft({}),
+    error: (key: string, kind: InputKind, text: string) => (left[key] ? inputError(kind, text) : null),
+  };
+}
 
 function SetTracker(props: {
   block: Block;
@@ -330,34 +334,47 @@ function SetTracker(props: {
   const swapKey = block.x.map((_, i) => session.swaps[itemKey(bi, i)] ?? "-").join(",");
   const [kg, setKg] = useState<Record<number, string>>({});
   const [reps, setReps] = useState<Record<number, string>>({});
+  const left = useLeft();
   useEffect(() => {
     setKg({});
     setReps({});
+    left.reset();
   }, [swapKey]);
   const kgValue = (i: number) => kg[i] ?? String(session.log?.[itemKey(bi, i)]?.kg ?? shown[i]!.kg ?? "").replace(".", ",");
   const repsValue = (i: number) => reps[i] ?? (shown[i]!.r !== undefined ? String(shown[i]!.r) : "");
+
+  const wrong = shown.flatMap((x, i) =>
+    x.r === undefined ? [] : [...(inputError("kg", kgValue(i)) ? [`kg${i}`] : []), ...(inputError("reps", repsValue(i)) ? [`reps${i}`] : [])],
+  );
 
   return (
     <div className="sets">
       <div className="sets-head">{done >= total ? `Alle ${total} Sätze erledigt ✓` : `Satz ${done + 1} von ${total}`}</div>
       {shown.map((x, i) => {
         const log = session.log?.[itemKey(bi, i)];
+        const kgError = left.error(`kg${i}`, "kg", kgValue(i));
+        const repsError = left.error(`reps${i}`, "reps", repsValue(i));
         return (
           <div key={i} className="set-row">
             <div className="set-name">{x.n}</div>
             <div className="set-inputs">
               {x.r !== undefined && (
                 <label>
-                  <input inputMode="decimal" value={kgValue(i)} onChange={(e) => setKg({ ...kg, [i]: e.target.value })} aria-label={`${x.n} kg`} /> kg
+                  <input inputMode="decimal" value={kgValue(i)} onChange={(e) => setKg({ ...kg, [i]: e.target.value })} onBlur={() => left.leave(`kg${i}`)} aria-invalid={!!kgError} aria-label={`${x.n} kg`} /> kg
                 </label>
               )}
               {x.r !== undefined && (
                 <label>
-                  <input inputMode="numeric" value={repsValue(i)} onChange={(e) => setReps({ ...reps, [i]: e.target.value })} aria-label={`${x.n} Wdh`} /> Wdh
+                  <input inputMode="numeric" value={repsValue(i)} onChange={(e) => setReps({ ...reps, [i]: e.target.value })} onBlur={() => left.leave(`reps${i}`)} aria-invalid={!!repsError} aria-label={`${x.n} Wdh`} /> Wdh
                 </label>
               )}
               {x.r === undefined && x.s !== undefined && <span className="muted">{x.s} s</span>}
             </div>
+            {x.r !== undefined && (kgError || repsError) && (
+              <div className="error" role="alert">
+                {kgError ? `Gewicht: ${kgError}` : `Wdh: ${repsError}`}
+              </div>
+            )}
             {log?.reps?.length ? <div className="muted small">erledigt: {log.reps.join(" · ")}</div> : null}
           </div>
         );
@@ -366,15 +383,16 @@ function SetTracker(props: {
         <button
           className="primary big-tap"
           disabled={done >= total}
-          onClick={() =>
+          onClick={() => {
+            if (wrong.length > 0) return left.leave(...wrong);
             props.onDone(
               shown.map((x, i) => ({
                 item: i,
                 reps: x.r !== undefined ? numberOrUndefined(repsValue(i)) : undefined,
                 kg: numberOrUndefined(kgValue(i)),
               })),
-            )
-          }
+            );
+          }}
         >
           Satz {Math.min(done + 1, total)} fertig
         </button>
@@ -414,6 +432,7 @@ function ResultForm(props: { pkg: Package; workout: PackageWorkout; session: Ses
   const [complaintNote, setComplaintNote] = useState("");
   const [note, setNote] = useState("");
   const [error, setError] = useState<string | null>(null);
+  const [blocked, setBlocked] = useState(false);
   // Loads in timed blocks (sets are logged during the session): planned value, editable.
   const loaded = w.b.flatMap((b, bi) =>
     b.fmt === "sets" || b.t === "warmup" || b.t === "cooldown"
@@ -425,16 +444,40 @@ function ResultForm(props: { pkg: Package; workout: PackageWorkout; session: Ses
   );
   const [kgText, setKgText] = useState<Record<string, string>>(() => Object.fromEntries(loaded.map((l) => [l.key, String(l.kg).replace(".", ",")])));
 
-  const parseTime = (s: string): number | undefined => {
-    const m = /^(\d{1,3}):([0-5]\d)$/.exec(s.trim());
-    return m ? Number(m[1]) * 60 + Number(m[2]) : undefined;
+  const left = useLeft();
+  const fields: [key: string, kind: InputKind, text: string][] = [
+    ["rounds", "whole", rounds],
+    ["reps", "whole", reps],
+    ["time", "time", timeText],
+    ...loaded.map((l): [string, InputKind, string] => [l.key, "kg", kgText[l.key] ?? ""]),
+  ];
+  const wrong = fields.filter(([, kind, text]) => inputError(kind, text));
+  const errorOf = (key: string) => {
+    const field = fields.find((f) => f[0] === key);
+    return field ? left.error(...field) : null;
   };
-  const int = (s: string) => (s.trim() && /^\d+$/.test(s.trim()) ? Number(s.trim()) : undefined);
+  const fieldError = (key: string) => {
+    const text = errorOf(key);
+    return text && (
+      <span className="error" role="alert">
+        {text}
+      </span>
+    );
+  };
+  const watch = (key: string) => ({ onBlur: () => left.leave(key), "aria-invalid": !!errorOf(key) });
+
 
   const save = () => {
+    if (wrong.length > 0) {
+      left.leave(...wrong.map((f) => f[0]));
+      setBlocked(true);
+      return;
+    }
+    setBlocked(false);
+    setError(null);
     const score = {
-      rounds: int(rounds),
-      reps: int(reps),
+      rounds: wholeOrUndefined(rounds),
+      reps: wholeOrUndefined(reps),
       timeSec: parseTime(timeText),
       text: scoreText.trim() || undefined,
     };
@@ -466,7 +509,7 @@ function ResultForm(props: { pkg: Package; workout: PackageWorkout; session: Ses
       return;
     }
     if (!addResult(parsed.data)) {
-      setError("Speichern fehlgeschlagen (Speicher voll?)");
+      setError("Speichern fehlgeschlagen: Der Speicher ist voll oder gesperrt. Die Eingaben bleiben stehen. Speicher freigeben und noch einmal auf „Ergebnis speichern“ tippen.");
       return;
     }
     props.onSaved();
@@ -484,18 +527,21 @@ function ResultForm(props: { pkg: Package; workout: PackageWorkout; session: Ses
           <div className="row2">
             <label>
               Runden
-              <input inputMode="numeric" value={rounds} onChange={(e) => setRounds(e.target.value)} />
+              <input inputMode="numeric" value={rounds} onChange={(e) => setRounds(e.target.value)} {...watch("rounds")} />
+              {fieldError("rounds")}
             </label>
             <label>
               + Wiederholungen
-              <input inputMode="numeric" value={reps} onChange={(e) => setReps(e.target.value)} />
+              <input inputMode="numeric" value={reps} onChange={(e) => setReps(e.target.value)} {...watch("reps")} />
+              {fieldError("reps")}
             </label>
           </div>
         )}
         {main?.cfg.fmt === "fortime" && (
           <label>
             Zeit (m:ss, leer wenn Zeitlimit erreicht)
-            <input inputMode="numeric" value={timeText} onChange={(e) => setTimeText(e.target.value)} placeholder="12:34" />
+            <input inputMode="numeric" value={timeText} onChange={(e) => setTimeText(e.target.value)} placeholder="12:34" {...watch("time")} />
+            {fieldError("time")}
           </label>
         )}
         {loaded.length > 0 && (
@@ -505,7 +551,8 @@ function ResultForm(props: { pkg: Package; workout: PackageWorkout; session: Ses
               <label key={l.key} className="kg-row">
                 <span>{l.name}</span>
                 <span>
-                  <input inputMode="decimal" value={kgText[l.key] ?? ""} onChange={(e) => setKgText({ ...kgText, [l.key]: e.target.value })} /> kg
+                  <input inputMode="decimal" value={kgText[l.key] ?? ""} onChange={(e) => setKgText({ ...kgText, [l.key]: e.target.value })} {...watch(l.key)} /> kg
+                  {fieldError(l.key)}
                 </span>
               </label>
             ))}
@@ -533,7 +580,16 @@ function ResultForm(props: { pkg: Package; workout: PackageWorkout; session: Ses
           Notiz
           <textarea value={note} maxLength={1000} rows={3} onChange={(e) => setNote(e.target.value)} />
         </label>
-        {error && <p className="error">{error}</p>}
+        {blocked && wrong.length > 0 && (
+          <p className="error" role="alert">
+            Noch nicht gespeichert. Bitte die markierten Felder prüfen.
+          </p>
+        )}
+        {error && (
+          <p className="error" role="alert">
+            {error}
+          </p>
+        )}
         <button className="primary wide" onClick={save}>
           Ergebnis speichern
         </button>

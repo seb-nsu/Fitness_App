@@ -37,7 +37,7 @@ function write(key: string, value: unknown): boolean {
 
 export const loadPackage = (): Package | null => read(KEY.pkg, packageSchema);
 
-export type ImportOutcome = "new" | "already-seen";
+export type ImportOutcome = "new" | "already-seen" | "not-stored";
 
 /**
  * Stores a package. A package id that was imported before is not imported again: the link
@@ -47,7 +47,7 @@ export type ImportOutcome = "new" | "already-seen";
 export function importPackage(pkg: Package, { force = false } = {}): ImportOutcome {
   const seen = read(KEY.seen, z.array(z.string()).max(200)) ?? [];
   if (!force && seen.includes(pkg.id) && loadPackage() !== null) return "already-seen";
-  write(KEY.pkg, pkg);
+  if (!write(KEY.pkg, pkg)) return "not-stored";
   write(KEY.seen, [pkg.id, ...seen.filter((id) => id !== pkg.id)].slice(0, 50));
   return "new";
 }

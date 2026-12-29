@@ -9,6 +9,10 @@ pnpm build:uebungen -- --check   # nur prüfen, ob die Datei aktuell ist
 
 `pnpm test` schlägt fehl, wenn die Datei nicht zu den Quellen und den drei Pflegedateien passt.
 
+## Übungsnummern für die Links
+
+`woerterbuch.json` wird im selben Lauf erzeugt. Es enthält je Übung ID, Name und Standard-Hinweis. Die Position in der Liste ist die Übungsnummer im Paket-Link (Format 2) und **bleibt für immer gleich**: neue Übungen kommen ans Ende, gelöschte behalten ihren Platz. Die Datei deshalb nie von Hand sortieren, kürzen oder neu anlegen. Der Player bringt sie mit; nach neuen Übungen muss er neu bereitgestellt und auf dem Handy einmal aktualisiert werden, sonst meldet er unbekannte Übungen.
+
 ## Was gepflegt wird
 
 | Datei | Inhalt |

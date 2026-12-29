@@ -84,7 +84,8 @@ export function fromEditable(
   if (!parsed.success) {
     for (const issue of parsed.error.issues.slice(0, 6)) {
       const where = issue.path.map((p) => (typeof p === "number" ? `#${p + 1}` : (FIELD[String(p)] ?? String(p)))).join(" › ");
-      errors.push(`${where || "Workout"}: ${issue.message}`);
+      const missing = issue.code === "too_small" && (issue.origin === "string" || issue.origin === "array");
+      errors.push(`${where || "Workout"}: ${missing ? "fehlt noch" : issue.message}`);
     }
     return { errors, warnings };
   }

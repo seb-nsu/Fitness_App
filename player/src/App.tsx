@@ -54,6 +54,11 @@ export function App() {
     try {
       const next = await decodePackage(data);
       const outcome = importPackage(next, { force: source === "paste" });
+      if (outcome === "not-stored") {
+        setPkg(next);
+        setScreen({ name: "list" });
+        setNotice({ kind: "error", text: "Paket geöffnet, aber nicht gespeichert: Der Speicher ist voll oder gesperrt. Nach dem Schließen ist es weg; dann den Link noch einmal öffnen." });
+      }
       if (outcome === "new") {
         setPkg(next);
         setScreen({ name: "list" });
@@ -245,6 +250,9 @@ function ListView(props: {
         <button className="secondary" onClick={props.onImport}>
           Paket-Link einfügen
         </button>
+        <p className="muted small">
+          Übungsnamen teils von MoveKit (movekit.com), Lizenz CC BY 4.0, gekürzt und um eigene Hinweise ergänzt.
+        </p>
       </details>
     </main>
   );

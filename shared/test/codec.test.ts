@@ -58,7 +58,7 @@ describe("base64url", () => {
 describe("encodePackage / decodePackage", () => {
   it("round-trips the example package", async () => {
     const encoded = await encodePackage(example);
-    expect(encoded).toMatch(/^[A-Za-z0-9_-]+$/);
+    expect(encoded).toMatch(/^2\.[A-Za-z0-9_-]+$/);
     expect(await decodePackage(encoded)).toEqual(example);
   });
 

@@ -1,4 +1,8 @@
+import { packCompact, unpackCompact } from "./compact.ts";
+import { PackageError } from "./package-error.ts";
 import { packageSchema, type Package } from "./schema.ts";
+
+export { PackageError };
 
 /** Upper limit for the package as JSON (uncompressed). Also caps decompression (zip bombs). */
 export const MAX_PACKAGE_BYTES = 64 * 1024;
@@ -6,17 +10,12 @@ export const MAX_PACKAGE_BYTES = 64 * 1024;
 export const MAX_ENCODED_CHARS = Math.ceil((MAX_PACKAGE_BYTES * 4) / 3) + 4;
 /** Name of the hash parameter: https://<player>/#p=<data> */
 export const HASH_KEY = "p";
+/**
+ * Marks link format 2 (compact.ts): "2.<data>". Without a mark the data is format 1, plain JSON.
+ * The dot is no base64url character, so the two can never be confused.
+ */
+export const COMPACT_MARK = "2.";
 
-export class PackageError extends Error {
-  readonly code: "too-large" | "bad-encoding" | "bad-compression" | "bad-json" | "invalid";
-  readonly details?: string[];
-  constructor(code: PackageError["code"], message: string, details?: string[]) {
-    super(message);
-    this.name = "PackageError";
-    this.code = code;
-    this.details = details;
-  }
-}
 
 // ---------- base64url ----------
 
@@ -111,23 +110,29 @@ export async function inflateRaw(bytes: Uint8Array, limit = MAX_PACKAGE_BYTES): 
 
 // ---------- package ----------
 
-/** Validates and encodes a package: JSON → deflate-raw → base64url. */
-export async function encodePackage(pkg: Package): Promise<string> {
-  const parsed = validatePackage(pkg);
-  const json = new TextEncoder().encode(JSON.stringify(parsed));
-  if (json.byteLength > MAX_PACKAGE_BYTES) {
-    throw new PackageError("too-large", `Paket hat ${json.byteLength} Bytes, erlaubt sind ${MAX_PACKAGE_BYTES}`);
-  }
-  return toBase64Url(await deflateRaw(json));
+function checkJsonSize(pkg: Package): void {
+  const size = new TextEncoder().encode(JSON.stringify(pkg)).byteLength;
+  if (size > MAX_PACKAGE_BYTES) throw new PackageError("too-large", `Paket hat ${size} Bytes, erlaubt sind ${MAX_PACKAGE_BYTES}`);
 }
 
-/** Decodes untrusted link data. Throws PackageError on every kind of problem. */
+/** Validates and encodes a package: compact bytes → deflate-raw → base64url, with the format mark in front. */
+export async function encodePackage(pkg: Package): Promise<string> {
+  const parsed = validatePackage(pkg);
+  checkJsonSize(parsed);
+  return COMPACT_MARK + toBase64Url(await deflateRaw(packCompact(parsed)));
+}
+
+/** Decodes untrusted link data of both formats. Throws PackageError on every kind of problem. */
 export async function decodePackage(encoded: string): Promise<Package> {
   const text = encoded.trim();
   if (text.length === 0) throw new PackageError("bad-encoding", "Keine Paketdaten");
   if (text.length > MAX_ENCODED_CHARS) throw new PackageError("too-large", "Link ist zu lang");
-  const compressed = fromBase64Url(text);
-  const json = await inflateRaw(compressed);
+  if (text.startsWith(COMPACT_MARK)) {
+    const pkg = validatePackage(unpackCompact(await inflateRaw(fromBase64Url(text.slice(COMPACT_MARK.length)))));
+    checkJsonSize(pkg); // exercise numbers unpack to much longer texts
+    return pkg;
+  }
+  const json = await inflateRaw(fromBase64Url(text));
   let data: unknown;
   try {
     data = JSON.parse(new TextDecoder("utf-8", { fatal: true }).decode(json));
@@ -165,6 +170,6 @@ export function extractPackageData(input: string): string | null {
   const params = new URLSearchParams(fragment);
   const value = params.get(HASH_KEY);
   if (value) return value;
-  if (hashIndex < 0 && /^[A-Za-z0-9_-]+$/.test(text)) return text;
+  if (hashIndex < 0 && /^(2\.)?[A-Za-z0-9_-]+$/.test(text)) return text;
   return null;
 }

@@ -4,6 +4,7 @@ import type { Exercise } from "@fitcore/shared/exercise";
 import { editItem, fromEditable, move, type EditBlock, type EditItem, type EditWorkout } from "@fitcore/shared/editor";
 import { kindLabels, type GeneratedWorkout, type ItemEnv } from "@fitcore/shared/generator";
 import { weightsFor } from "@fitcore/shared/profile";
+import { useErrorsAfterLeaving } from "./errors.ts";
 import { fold } from "./exercises.ts";
 
 // Workout editor (v1.1): change a workout of the package or build one by hand.
@@ -53,6 +54,8 @@ export function WorkoutEditor(props: {
     [draft, props.catalog, props.env.settings, usableIds, props.reasons],
   );
 
+  const { errors, reveal } = useErrorsAfterLeaving(check.errors);
+
   const setBlock = (bi: number, patch: Partial<EditBlock>) => setDraft((d) => ({ ...d, b: d.b.map((b, i) => (i === bi ? { ...b, ...patch } : b)) }));
   const setItem = (bi: number, ii: number, it: EditItem) => setBlock(bi, { x: draft.b[bi]!.x.map((x, i) => (i === ii ? it : x)) });
 
@@ -67,7 +70,7 @@ export function WorkoutEditor(props: {
   }
 
   return (
-    <section className="card workout editor">
+    <section className="card workout editor" onBlur={(e) => e.target instanceof HTMLInputElement && e.target.type !== "search" && reveal()}>
       <div className="editor-head">
         <label className="mini grow">
           Name
@@ -189,8 +192,8 @@ export function WorkoutEditor(props: {
         + Block
       </button>
 
-      {check.errors.map((e) => (
-        <p key={e} className="banner error small">
+      {errors.map((e) => (
+        <p key={e} className="banner error small" role="alert">
           {e}
         </p>
       ))}
@@ -200,7 +203,7 @@ export function WorkoutEditor(props: {
         </p>
       ))}
       <div className="actions">
-        <button className="primary" disabled={!check.workout} onClick={() => check.workout && props.onSave(check.workout)}>
+        <button className="primary" onClick={() => (check.workout ? props.onSave(check.workout) : reveal())}>
           Übernehmen
         </button>
         <button onClick={props.onCancel}>Abbrechen</button>

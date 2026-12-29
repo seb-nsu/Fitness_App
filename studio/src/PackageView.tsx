@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { drawQr, planQr } from "./qr.ts";
-import { buildLink, type Block, type HistoryEntry, type Item, type Package } from "@fitcore/shared";
+import { buildLink, shortWorkoutId, type Block, type HistoryEntry, type Item, type Package } from "@fitcore/shared";
 import type { Exercise } from "@fitcore/shared/exercise";
 import {
   analyzeHistory,
@@ -19,6 +19,7 @@ import type { Location, PreferencesFile } from "@fitcore/shared/profile";
 import { formatLabels, type SettingsFile } from "@fitcore/shared/settings";
 import { workoutRecords } from "@fitcore/shared/stats";
 import type { Folder } from "./folder.ts";
+import { CatalogError, Loading } from "./States.tsx";
 import { loadGeneratorHistory, saveGenerated } from "./packages.ts";
 import { WorkoutEditor } from "./WorkoutEditor.tsx";
 import { AiBridge } from "./AiBridge.tsx";
@@ -89,7 +90,10 @@ export function PackageView(props: {
   canWrite: boolean;
   data: Folder | null;
   exercises: readonly Exercise[] | null;
+  catalogError: string | null;
   locations: readonly Location[];
+  /** Why orte.json could not be used, if it exists but is invalid. */
+  locationsProblem: string | null;
   prefs: PreferencesFile;
   settings: SettingsFile;
   history: readonly HistoryEntry[];
@@ -106,6 +110,7 @@ export function PackageView(props: {
   const [progression, setProgression] = useState<Map<string, LastPerformance>>(new Map());
   const [locked, setLocked] = useState<Set<number>>(new Set());
   const [facts, setFacts] = useState<HistoryFact[] | null>(null);
+  const [historyFailed, setHistoryFailed] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [saved, setSaved] = useState<{ pkg: Package; link: string; copied: boolean } | null>(null);
 
@@ -124,10 +129,15 @@ export function PackageView(props: {
     loadGeneratorHistory(props.data, props.history, props.exercises, Math.max(g.historyDays, 28), new Date()).then(
       (h) => {
         if (cancelled) return;
+        setHistoryFailed(false);
         setFacts(h.facts);
         setProgression(h.progression);
       },
-      () => !cancelled && setFacts([]),
+      () => {
+        if (cancelled) return;
+        setFacts([]);
+        setHistoryFailed(true);
+      },
     );
     return () => {
       cancelled = true;
@@ -156,7 +166,14 @@ export function PackageView(props: {
   const usable = useMemo(() => (input ? usableExercises(input) : []), [input]);
 
   if (!props.canWrite) return <section className="card">Erst im Reiter „Training“ den Datenordner wählen und einrichten.</section>;
-  if (!props.exercises) return <section className="card muted">Lade Übungskatalog …</section>;
+  if (props.catalogError) return <CatalogError reason={props.catalogError} />;
+  if (!props.exercises) return <Loading what="Übungskatalog" hint="Läuft das Studio noch? Sonst neu starten und die Seite neu laden." />;
+  if (props.locationsProblem)
+    return (
+      <p className="banner error" role="alert">
+        <code>orte.json</code> im Datenordner ist ungültig ({props.locationsProblem}). Bitte die Datei prüfen oder umbenennen, dann die Seite neu laden.
+      </p>
+    );
   if (locations.length === 0) return <section className="card">Erst im Reiter „Orte“ die Orte anlegen.</section>;
 
   function run(nextSeed: string, keepLocked: boolean) {
@@ -214,7 +231,7 @@ export function PackageView(props: {
     setError(null);
     try {
       const pkg = withBest(
-        toPackage(gen, { id: crypto.randomUUID(), created: localDate(), locationName: location.name, workoutId: () => crypto.randomUUID() }),
+        toPackage(gen, { id: crypto.randomUUID(), created: localDate(), locationName: location.name, workoutId: shortWorkoutId }),
         props.history,
       );
       await saveGenerated(props.data, pkg, toDetails(gen, pkg));
@@ -274,9 +291,9 @@ export function PackageView(props: {
           </label>
           <label>
             Seed
-            <input type="text" value={seed} size={8} maxLength={40} onChange={(e) => setSeed(e.target.value.trim() || newSeed())} />
+            <input type="text" value={seed} size={8} maxLength={40} onChange={(e) => setSeed(e.target.value.trim())} onBlur={() => !seed && setSeed(newSeed())} />
           </label>
-          <button className="primary" disabled={!input} onClick={() => run(seed, false)}>
+          <button className="primary" disabled={!input} onClick={() => run(seed || newSeed(), false)}>
             Generieren
           </button>
           {gen && (
@@ -288,6 +305,8 @@ export function PackageView(props: {
         <p className="muted small">
           {facts === null
             ? "Lese Historie …"
+            : historyFailed
+              ? "Die Historie ließ sich nicht auswerten. Das Paket entsteht ohne sie, also auch ohne Rücksicht auf die letzten Trainings."
             : `Historie: ${facts.length} Training(s) der letzten Wochen berücksichtigt. Gleicher Seed, gleiche Eingaben → gleiches Paket.`}
         </p>
       </section>

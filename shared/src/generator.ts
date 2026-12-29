@@ -393,11 +393,11 @@ interface Dose {
   seconds: number;
 }
 
-function itemName(ex: Exercise): string {
+export function itemName(ex: Exercise): string {
   return ex.nameDe.length <= 80 ? ex.nameDe : `${ex.nameDe.slice(0, 79)}…`;
 }
 
-function itemCue(ex: Exercise, extra?: string): string | undefined {
+export function itemCue(ex: Exercise, extra?: string): string | undefined {
   const parts = [ex.unilateral ? "je Seite" : "", extra ?? "", ex.cueDe ?? ""].filter(Boolean);
   const cue = parts.join(" · ");
   return cue ? cue.slice(0, 200) : undefined;
