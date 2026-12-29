@@ -31,10 +31,9 @@ Rechner plant, Handy spielt ab.
 
 ## Loslegen
 
-1. Offene Punkte klären (`docs/Konzept-v3.md`, Kapitel 12): Browser, iCloud oder OneDrive, Gewichte.
-2. Git initialisieren und privates Repo `seb-nsu/fitcore` anlegen (Name prüfen).
-3. Claude Code in diesem Ordner starten und den Prompt aus `docs/Phase-0-Prompt.md` einfügen.
-4. Player-Prototyp auf dem iPhone 13 Pro testen (Abnahmeschritte stehen im Prompt).
+1. Repo klonen: `git clone https://github.com/seb-nsu/Fitness_App.git`
+2. Studio einrichten, siehe „Studio einrichten (einmalig)“ unten. Was noch einzutragen ist (Gewichte, Studioausstattung, beherrschte Skills), steht in `docs/Konzept-v3.md`, Kapitel 12.
+3. Player auf dem iPhone testen: `docs/abnahme-phase-0.md`.
 
 ## Entwickeln
 
