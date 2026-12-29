@@ -112,6 +112,8 @@ interface Drawing {
   steps?: number;
   /** A box to stand or sit on: left edge, top, width. */
   crate?: [x: number, top: number, w: number];
+  /** Back rest on the bench. */
+  back?: [x: number, top: number, w: number, h: number];
 }
 
 const flat = (ankle: P): Leg => ({ ankle, foot: 90 });
@@ -319,13 +321,60 @@ function walkingLunge(t: number): Omit<Pose, "arms"> {
   return { ...upper([18, mix(90.8, 70.6, up)], mix(6, 2, up), 4), legs: second ? [moving, standing] : [standing, moving] };
 }
 
-function curl(t: number, top: number): Pose {
-  const up = pulse(t, 0.06, 0.4, 0.5, 0.92);
-  const body = upper(STAND, 0, 2);
-  const elbow = polar(body.shoulder, L.upper, mix(-3, 6, up));
+function curlArms(shoulder: P, up: number, top: number): Pick<Pose, "arms" | "dumbbells"> {
+  const elbow = polar(shoulder, L.upper, mix(-3, 6, up));
   const angle = mix(12, top, up);
   const hand = polar(elbow, L.fore - 0.1, angle);
-  return { ...body, legs: [flat([38, FLAT])], arms: [{ hand, bend: LEFT }], dumbbells: pair(hand, angle + 84) };
+  return { arms: [{ hand, bend: LEFT }], dumbbells: pair(hand, angle + 84) };
+}
+function curl(t: number, top: number): Pose {
+  const body = upper(STAND, 0, 2);
+  return { ...body, legs: [flat([38, FLAT])], ...curlArms(body.shoulder, pulse(t, 0.06, 0.4, 0.5, 0.92), top) };
+}
+
+/** Lying on a flat bench, head on the left, feet on the floor. */
+const BENCH: [number, number, number] = [8, 96, 54];
+const onBench = (): Omit<Pose, "arms"> => ({ shoulder: [30, 90], hip: [58, 90], head: [16.5, 90], legs: [{ ankle: [79, FLAT], foot: 90, bend: UP }] });
+/** Sitting with a back rest. */
+const SEAT: [number, number, number] = [16, 94.5, 28];
+const BACK: [number, number, number, number] = [18, 52, 6, 42.5];
+const seated = (): Omit<Pose, "arms"> => ({ ...upper([30, 88.5], 0, 0), legs: [{ ankle: [54, FLAT], foot: 90, bend: [1, -1] }] });
+
+/** Step onto a low box and down again. */
+function lowStep(t: number): Omit<Pose, "arms"> {
+  const up = pulse(t, 0.06, 0.4, 0.56, 0.92);
+  const hip = mixP([29, 71.6], [51, 55.6], ease(0, 0.85, up));
+  const via: P = [32, 96];
+  const far = up < 0.5 ? mixP([26, FLAT], via, up * 2) : mixP(via, [54, 101], up * 2 - 1);
+  const lean = 11 * Math.sin(Math.PI * up) + 2;
+  return { ...upper(hip, lean, lean * 0.6), legs: [flat([51, 101]), { ankle: far, foot: 90 - 25 * Math.sin(Math.PI * up) }] };
+}
+
+/** Push-up on dumbbells, a row on each side, clean into the squat, stand up and press. */
+function manMaker(t: number): Pose {
+  const stand: P = [40, 69.4];
+  const crouch: P = [27, 93];
+  const deep: P = [22, 95];
+  const top = plank(TOES, LEG + L.torso, 85.6);
+  const low = plank(TOES, LEG + L.torso, 104);
+  const [a, b] = [leanOf(top.hip, top.shoulder), leanOf(low.hip, low.shoulder)];
+  const hip = keysP(t, [[0, stand], [0.1, crouch], [0.13, crouch], [0.19, top.hip], [0.25, low.hip], [0.31, top.hip], [0.55, top.hip], [0.61, crouch], [0.64, crouch], [0.71, deep], [0.75, deep], [0.84, stand], [1, stand]]);
+  const lean = keys(t, [[0, 1], [0.1, 78], [0.13, 78], [0.19, a], [0.25, b], [0.31, a], [0.55, a], [0.61, 78], [0.64, 78], [0.71, 27], [0.75, 27], [0.84, 1], [1, 1]]);
+  const body = upper(hip, lean, lean * mix(1, 0.6, pulse(t, 0.64, 0.71, 0.75, 0.84)));
+  const away = pulse(t, 0.13, 0.19, 0.55, 0.61);
+  const foot = keys(t, [[0, 90], [0.1, 55], [0.64, 55], [0.71, 90], [1, 90]]);
+  const leg = onToes([mix(46, -7.2, away), 116.2 - 5 * Math.sin(Math.PI * away)], mix(foot, 28, away));
+  if (away > 0.97) leg.knee = mixP(hip, leg.ankle, 0.5);
+  const onFloor = pulse(t, 0.04, 0.1, 0.64, 0.69);
+  const racked = pulse(t, 0.65, 0.72, 0.95, 1);
+  const pressed = press(body.shoulder, pulse(t, 0.82, 0.89, 0.92, 0.96)).arms[0].hand;
+  const arm = (x: number, row: number): Arm => {
+    const floor = mixP([x, 112.4], plus(top.shoulder, x - 72, 13), row);
+    const hand = mixP(mixP(polar(body.shoulder, ARM, 2), floor, onFloor), pressed, racked);
+    return { hand: reach(body.shoulder, hand, ARM), bend: t < 0.65 || t > 0.995 ? [-1, -0.4] : [1, 0.35], length: mix(L.upper, 10.5, t > 0.82 && t < 0.95 ? 1 - pulse(t, 0.82, 0.89, 0.92, 0.95) : racked) };
+  };
+  const arms: [Arm, Arm] = [arm(58, pulse(t, 0.32, 0.37, 0.39, 0.43)), arm(63, pulse(t, 0.43, 0.48, 0.5, 0.54))];
+  return { ...body, legs: [leg], arms, dumbbells: arms.map((x) => ({ at: x.hand, angle: 90 })) };
 }
 
 /** Skipping: the rope comes down in front, passes under the feet and rises behind, `turns` times per jump. */
@@ -1592,14 +1641,7 @@ const drawings: Drawing[] = [
     still: [0, 0.48],
     steps: 32,
     crate: [40, 104, 34],
-    pose: (t) => {
-      const up = pulse(t, 0.06, 0.4, 0.56, 0.92);
-      const hip = mixP([29, 71.6], [51, 55.6], ease(0, 0.85, up));
-      const via: P = [32, 96];
-      const far = up < 0.5 ? mixP([26, FLAT], via, up * 2) : mixP(via, [54, 101], up * 2 - 1);
-      const lean = 11 * Math.sin(Math.PI * up) + 2;
-      return hanging({ ...upper(hip, lean, lean * 0.6), legs: [flat([51, 101]), { ankle: far, foot: 90 - 25 * Math.sin(Math.PI * up) }] });
-    },
+    pose: (t) => hanging(lowStep(t)),
   },
   {
     id: "bulgarian-split-squat",
@@ -1624,6 +1666,196 @@ const drawings: Drawing[] = [
       return { ...body, legs: [{ ankle: [68, 113.8], foot: 130, bend: UP }], arms: [{ hand: [17.5, 91.5], bend: LEFT }] };
     },
   },
+  {
+    id: "dumbbell-bench-press",
+    seconds: 3,
+    box: [-4, 46, 104, 80],
+    still: [0, 0.48],
+    crate: BENCH,
+    pose: (t) => {
+      const body = onBench();
+      const hand = plus(body.shoulder, ...mixP([8, -9], [1, -27.5], pulse(t, 0.06, 0.42, 0.52, 0.94)));
+      return { ...body, arms: [{ hand, bend: RIGHT }], dumbbells: pair(hand, 90) };
+    },
+  },
+  {
+    id: "dumbbell-pullover",
+    seconds: 3.6,
+    box: [-12, 46, 112, 80],
+    still: [0, 0.48],
+    crate: BENCH,
+    pose: (t) => {
+      const body = onBench();
+      const angle = mix(178, 258, pulse(t, 0.06, 0.44, 0.52, 0.94));
+      const hand = polar(body.shoulder, 26.6, angle);
+      return { ...body, arms: [{ hand, bend: LEFT }], dumbbells: [{ at: polar(hand, 4.5, angle), angle }] };
+    },
+  },
+  {
+    id: "dumbbell-skullcrusher",
+    seconds: 2.8,
+    box: [-4, 46, 104, 80],
+    still: [0, 0.48],
+    crate: BENCH,
+    pose: (t) => {
+      const body = onBench();
+      const elbow = polar(body.shoulder, L.upper, 186);
+      const angle = mix(180, 284, pulse(t, 0.06, 0.42, 0.5, 0.94));
+      const hand = polar(elbow, L.fore, angle);
+      return { ...body, arms: [{ hand, elbow }], dumbbells: pair(hand, angle + 90) };
+    },
+  },
+  {
+    id: "floor-press",
+    seconds: 2.8,
+    box: [-4, 66, 108, 60],
+    still: [0, 0.48],
+    pose: (t) => {
+      const shoulder: P = [30, 111.5];
+      const hand = plus(shoulder, ...mixP([9, -11], [1, -27.5], pulse(t, 0.08, 0.42, 0.52, 0.92)));
+      return { shoulder, hip: [58, 111.5], head: [16.5, 111.5], legs: [{ ankle: [86, FLAT], foot: 90, bend: UP }], arms: [{ hand, bend: RIGHT }], dumbbells: pair(hand, 90) };
+    },
+  },
+  {
+    id: "dumbbell-row-unilateral",
+    seconds: 2.6,
+    box: [-6, 44, 96, 82],
+    still: [0, 0.45],
+    crate: [2, 96, 72],
+    pose: (t) => {
+      const pull = pulse(t, 0.06, 0.38, 0.5, 0.92);
+      const hip: P = [30, 70.4];
+      const shoulder: P = [58, 69];
+      const knee: P = [31, 93.2];
+      const hand = mixP(polar(shoulder, ARM, -1), [45, 73], pull);
+      return { hip, shoulder, head: [70.8, 66.5], legs: [flat([34, FLAT]), { ankle: polar(knee, L.shin, -90), foot: -90, knee }], arms: [{ hand, bend: LEFT }, { hand: [61, 94.6], bend: LEFT }], dumbbells: [{ at: hand, angle: 90 }] };
+    },
+  },
+  {
+    id: "dumbbell-seated-overhead-press",
+    seconds: 3,
+    box: [-2, 14, 88, 112],
+    still: [0, 0.48],
+    crate: SEAT,
+    back: BACK,
+    pose: (t) => {
+      const body = seated();
+      return { ...body, ...press(body.shoulder, pulse(t, 0.06, 0.42, 0.54, 0.94)) };
+    },
+  },
+  {
+    id: "seated-dumbbell-curl",
+    seconds: 2.6,
+    box: [-2, 34, 88, 92],
+    still: [0, 0.45],
+    crate: SEAT,
+    back: BACK,
+    pose: (t) => {
+      const body = seated();
+      return { ...body, ...curlArms(body.shoulder, pulse(t, 0.06, 0.4, 0.5, 0.92), 142) };
+    },
+  },
+  {
+    id: "kettlebell-hip-thrust",
+    seconds: 3,
+    box: [-10, 66, 106, 60],
+    still: [0, 0.48],
+    crate: [-4, 96.5, 23],
+    pose: (t) => {
+      const up = pulse(t, 0.06, 0.4, 0.58, 0.94);
+      const shoulder: P = [20, 90];
+      const hip = polar(shoulder, L.torso, mix(47, 91, up));
+      const bell = plus(hip, mix(4, -1, up), -10.5);
+      return { hip, shoulder, head: polar(shoulder, 13, mix(212, 262, up)), legs: [{ ankle: [70, FLAT], foot: 90, bend: UP }], arms: [{ hand: plus(bell, -5, -1.5), bend: DOWN }], bells: [bell] };
+    },
+  },
+  {
+    id: "man-maker",
+    seconds: 10,
+    box: [-24, -6, 116, 132],
+    still: [0.4, 0.74],
+    steps: 100,
+    pose: manMaker,
+  },
+  {
+    id: "kettlebell-gorilla-row",
+    seconds: 4,
+    box: [-10, 46, 100, 80],
+    still: [0, 0.22],
+    steps: 32,
+    pose: (t) => {
+      const body = upper([20, 85], 79, 64);
+      const arm = (x: number, up: number): Arm => ({ hand: mixP([x, 105.6], plus(body.hip, 13, 4), up), bend: LEFT });
+      const arms: [Arm, Arm] = [arm(48, pulse(t, 0.04, 0.18, 0.27, 0.44)), arm(54, pulse(t, 0.54, 0.68, 0.77, 0.94))];
+      return { ...body, legs: [flat([36, FLAT])], arms, bells: arms.map((a) => plus(a.hand, 0, 7.4)) };
+    },
+  },
+  {
+    id: "own-sprint",
+    seconds: 0.6,
+    box: [-14, 6, 108, 120],
+    still: [0, 0.25],
+    steps: 32,
+    pose: (t) => {
+      const wave = Math.cos(2 * Math.PI * t);
+      const body = upper([36, 70.5 - 2.5 * Math.abs(wave)], 12, 6);
+      // Backwards on the floor, then the heel comes up and the knee drives forward.
+      const leg = (phase: number): Leg => {
+        const p = phase % 1;
+        const foot = keys(p, [[0, 82], [0.25, 72], [0.5, 30], [0.66, 5], [0.9, 80], [1, 82]]);
+        const floor = 116.2 - 1.2 - 6 * Math.cos((foot * Math.PI) / 180);
+        const lift = p < 0.5 ? 0 : 27 * Math.sin(Math.PI * (p * 2 - 1));
+        return { ankle: reach(body.hip, [body.hip[0] - 1 + 17 * Math.cos(2 * Math.PI * p), Math.min(FLAT - lift, floor)], LEG), foot, bend: RIGHT };
+      };
+      return { ...body, legs: [leg(t), leg(t + 0.5)], arms: [runArm(body.shoulder, -46 * wave), runArm(plus(body.shoulder, 1.2), 46 * wave)] };
+    },
+  },
+  {
+    id: "kettlebell-calf-raise",
+    seconds: 2.4,
+    box: [-4, 4, 88, 122],
+    still: [0, 0.48],
+    pose: (t) => {
+      const leg = onToes([44, 116.2], mix(90, 40, pulse(t, 0.06, 0.4, 0.54, 0.94)));
+      const body = upper(plus(leg.ankle, 0, -45.6), 1, 1);
+      const hand = polar(body.shoulder, ARM, 1);
+      return { ...body, legs: [leg], arms: [{ hand, bend: LEFT }], bells: [plus(hand, 0, 7.5), plus(hand, 5, 7.5)] };
+    },
+  },
+  {
+    id: "half-kneeling-hip-flexor-rock",
+    seconds: 3.6,
+    box: [-22, 38, 106, 88],
+    still: [0, 0.48],
+    pose: (t) => {
+      const push = pulse(t, 0.06, 0.44, 0.54, 0.94);
+      const knee: P = [18, 114.4];
+      const body = upper(polar(knee, L.thigh, mix(184, 150, push)), mix(3, -4, push), mix(2, -3, push));
+      return { ...body, legs: [flat([51, FLAT]), { ankle: [-4.8, 113.4], foot: -84, knee }], arms: [handsOnHips(body.hip)] };
+    },
+  },
+  {
+    id: "bodyweight-step-up",
+    seconds: 3.4,
+    box: [-6, 0, 98, 126],
+    still: [0, 0.48],
+    steps: 32,
+    crate: [40, 104, 34],
+    pose: (t) => {
+      const body = lowStep(t);
+      return { ...body, arms: [handsOnHips(body.hip)] };
+    },
+  },
+  {
+    id: "dumbbell-goblet-forward-lunge",
+    seconds: 3.4,
+    box: [-8, 12, 100, 114],
+    still: [0, 0.48],
+    pose: (t) => {
+      const pose = forwardLunge(t);
+      return { ...pose, ...goblet(pose.shoulder) };
+    },
+  },
 ];
 
 // ---- Seen from the front, for movements to the side ----
@@ -1633,6 +1865,8 @@ interface FrontLeg {
   ankle: P;
   /** How far the knee goes out to the side when it bends: 0 = only towards the viewer, 1 = fully. */
   out?: number;
+  /** Fixed knee, for sitting. */
+  knee?: P;
   /** Tip of the foot relative to the ankle. */
   toe?: P;
 }
@@ -1711,6 +1945,13 @@ function sidePlank(up: number): Trunk & Pick<FrontPose, "legs"> & { support: Arm
 const standing = (x: number): [FrontLeg, FrontLeg] => both((s) => ({ ankle: [MID + s * x, FLAT] }));
 /** One arm from the shoulder (0) to overhead (1), elbow beside the body. */
 const pressSide = (b: Trunk, s: Side, up: number): Arm => ({ hand: plus(shoulderJoint(b, s), s * (mix(5, 0.5, up) + 4 * Math.sin(Math.PI * up)), mix(-4, -27.4, up)), bend: [s, 1], length: mix(11.5, L.upper, up) });
+
+/** Fold sideways over the hips, right arm straight up, left hand sliding down the leg. */
+function windmill(t: number): FrontPose {
+  const down = pulse(t, 0.05, 0.44, 0.55, 0.94);
+  const body = trunk([MID + 6 * down, mix(onLeg(14 - HIPS), 74, down)], mix(0, -66, down), L.torso, mix(0, -50, down));
+  return { ...body, legs: both((s) => ({ ankle: [MID + s * 14, FLAT], out: 0.4 })), arms: [{ hand: polar(shoulderJoint(body, -1), ARM, mix(-9, 0, down)), bend: [-1, 0] }, { hand: polar(shoulderJoint(body, 1), ARM, 179), bend: [1, 0] }] };
+}
 
 const frontDrawings: FrontDrawing[] = [
   {
@@ -1881,10 +2122,8 @@ const frontDrawings: FrontDrawing[] = [
     still: [0, 0.5],
     steps: 28,
     front: (t) => {
-      const down = pulse(t, 0.05, 0.44, 0.55, 0.94);
-      const body = trunk([MID + 6 * down, mix(onLeg(14 - HIPS), 74, down)], mix(0, -66, down), L.torso, mix(0, -50, down));
-      const top = polar(shoulderJoint(body, 1), ARM, 179);
-      return { ...body, legs: both((s) => ({ ankle: [MID + s * 14, FLAT], out: 0.4 })), arms: [{ hand: polar(shoulderJoint(body, -1), ARM, mix(-9, 0, down)), bend: [-1, 0] }, { hand: top, bend: [1, 0] }], bells: [polar(top, 6.4, 62)] };
+      const pose = windmill(t);
+      return { ...pose, bells: [polar(pose.arms[1].hand, 6.4, 62)] };
     },
   },
   {
@@ -1967,6 +2206,69 @@ const frontDrawings: FrontDrawing[] = [
       const body = trunk([MID, 69.6]);
       const arm = pressSide(body, 1, pulse(t, 0.06, 0.42, 0.54, 0.94));
       return { ...body, legs: standing(6), arms: [sideArm(body, -1, 14), arm], bells: [polar(arm.hand, 6.4, 58)] };
+    },
+  },
+  {
+    id: "dumbbell-cossack-squat",
+    seconds: 5.6,
+    box: [-18, 18, 116, 108],
+    still: [0.26, 0.76],
+    steps: 44,
+    front: (t) => {
+      const body = cossack(pulse(t, 0.03, 0.22, 0.3, 0.48) - pulse(t, 0.53, 0.72, 0.8, 0.98));
+      const arms = both((s): Arm => ({ hand: plus(body.shoulder, s * 5.5, 26.5), bend: [s, 0] }));
+      return { ...body, arms, dumbbells: inHands(arms) };
+    },
+  },
+  {
+    id: "dumbbell-rear-delt-fly",
+    seconds: 2.8,
+    box: [-6, 40, 92, 86],
+    still: [0, 0.48],
+    front: (t) => {
+      // Bent forward towards the viewer: the back is short, the head is in front of the chest.
+      const hip: P = [MID, 73];
+      const shoulder: P = [MID, 63];
+      const body = { hip, shoulder, head: [MID, 62] as P };
+      const arms = both((s) => sideArm(body, s, mix(-4, 84, pulse(t, 0.06, 0.42, 0.52, 0.94))));
+      return { ...body, legs: standing(7), arms, dumbbells: inHands(arms) };
+    },
+  },
+  {
+    id: "kettlebell-suitcase-carry",
+    seconds: 1.5,
+    box: [-6, 12, 92, 114],
+    still: [0.25, 0.75],
+    steps: 28,
+    front: (t) => {
+      const wave = Math.sin(2 * Math.PI * t);
+      const body = trunk([MID - 0.8 * wave, 69.8]);
+      const arms: [Arm, Arm] = [sideArm(body, -1, 14), sideArm(body, 1, 9)];
+      return { ...body, legs: both((s) => ({ ankle: [MID + s * 5.5, FLAT - 7 * Math.max(0, s * wave)] })), arms, bells: [plus(arms[1].hand, 0.5, 7.5)] };
+    },
+  },
+  {
+    id: "dumbbell-seated-lateral-raises",
+    seconds: 2.8,
+    box: [-6, 32, 92, 94],
+    still: [0, 0.48],
+    crate: [31, 94, 18],
+    back: [30, 50, 20, 44],
+    front: (t) => {
+      const body = trunk([MID, 88.5]);
+      const arms = both((s) => sideArm(body, s, mix(12, 89, pulse(t, 0.06, 0.42, 0.52, 0.94))));
+      return { ...body, legs: both((s) => ({ ankle: [MID + s * 9, FLAT], knee: [MID + s * 9, 92.5] })), arms, dumbbells: inHands(arms) };
+    },
+  },
+  {
+    id: "dumbbell-windmill",
+    seconds: 4.4,
+    box: [-24, 2, 118, 124],
+    still: [0, 0.5],
+    steps: 28,
+    front: (t) => {
+      const pose = windmill(t);
+      return { ...pose, dumbbells: [{ at: pose.arms[1].hand, angle: 90 }] };
     },
   },
 ];
@@ -2091,7 +2393,7 @@ function solveFront(p: FrontPose) {
     const l = p.legs[i]!;
     const hip = hipJoint(p, s);
     const straight = mixP(hip, l.ankle, 0.5);
-    return { hip, knee: mixP(straight, joint(hip, l.ankle, L.thigh, L.shin, [s, 0]), l.out ?? 0), ankle: l.ankle, toe: plus(l.ankle, ...(l.toe ?? ([s * 2.5, 1.2] as P))) };
+    return { hip, knee: l.knee ?? mixP(straight, joint(hip, l.ankle, L.thigh, L.shin, [s, 0]), l.out ?? 0), ankle: l.ankle, toe: plus(l.ankle, ...(l.toe ?? ([s * 2.5, 1.2] as P))) };
   });
   const arms = ([-1, 1] as const).map((s, i) => {
     const a = p.arms[i]!;
@@ -2169,7 +2471,8 @@ const nearest = (p: SolvedFront, bell: P): P => {
 };
 
 const escape = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
-const floor = ({ box: [x, , w], crate }: Pick<Drawing, "box" | "crate">) =>
+const floor = ({ box: [x, , w], crate, back }: Pick<Drawing, "box" | "crate" | "back">) =>
+  (back ? `<rect x="${back[0]}" y="${back[1]}" width="${back[2]}" height="${back[3]}" rx="1" fill="${WOOD}" stroke="${INK}" stroke-width="${PEN}"/>` : "") +
   (crate ? `<rect x="${crate[0]}" y="${crate[1]}" width="${crate[2]}" height="${n(GROUND + 0.6 - crate[1])}" rx="1" fill="${WOOD}" stroke="${INK}" stroke-width="${PEN}"/>` : "") +
   `<path d="M${x + 6} ${GROUND + 0.6}H${x + w - 6}" stroke="${INK}" stroke-width=".8"/>`;
 const page = (title: string, [x, y, w, h]: Drawing["box"], inner: string) =>
