@@ -28,7 +28,12 @@ function csp(): Plugin {
 export default defineConfig({
   base: "./",
   plugins: [react(), csp()],
-  build: { target: "chrome120", sourcemap: false },
+  build: {
+    target: "chrome120",
+    sourcemap: false,
+    // Small SVGs would become data: URLs, which the policy above blocks.
+    assetsInlineLimit: (file) => (file.endsWith(".svg") ? false : undefined),
+  },
   // Fixed port: Edge stores folder permissions per origin, a changing port would ask again.
   server: { port: 5180, strictPort: true, host: "localhost" },
   preview: { port: 5180, strictPort: true, host: "localhost" },

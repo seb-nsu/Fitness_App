@@ -207,6 +207,14 @@ textarea.answer { width: 100%; font: 0.85rem Consolas, monospace; color: var(--t
 .app > .banner.error { position: sticky; top: 8px; z-index: 10; background: var(--card); }
 .card, .banner { min-width: 0; overflow-wrap: anywhere; }
 .card.list { overflow-wrap: normal; }
-td { overflow-wrap: anywhere; }
+td { overflow-wrap: break-word; }
+td:first-child { overflow-wrap: anywhere; }
+.list td:first-child { min-width: 150px; }
+.pref label { white-space: nowrap; }
 td.nowrap { overflow-wrap: normal; }
 nav.tabs { flex-wrap: wrap; }
+
+/* Strichzeichnung in der Übungsansicht. Fester heller Grund, weil die Linien dunkel sind. */
+.drawing { margin: 0 0 12px; }
+.drawing img { display: block; width: 100%; height: 240px; object-fit: contain; background: #fdfcf8; border-radius: 8px; }
+.drawing figcaption { margin-top: 4px; font-size: 0.85rem; }

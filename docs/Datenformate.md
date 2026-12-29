@@ -36,7 +36,7 @@ type Exercise = {
   cueDe?: string;             // eine Zeile Ausführungshinweis, geht später ins Paket
   descriptionDe?: string;     // movekit-Beschreibung (deutsch)
   instructionsEn?: string[];  // Free Exercise DB
-  imagesFedb?: string[];      // Bildpfade in der Free Exercise DB, nicht mitgeliefert
+  imagesFedb?: string[];      // Bildpfade in der Free Exercise DB; die Fotos werden nicht verwendet (Entscheidung 25)
   reviewed: boolean;          // true, wenn ein Mensch die Zusatzfelder geprüft hat
   source: { dataset: string; id: string; license: string; url?: string }[];
 };
