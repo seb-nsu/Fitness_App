@@ -1,6 +1,6 @@
 # Baut player/ und stellt ihn auf GitHub Pages bereit.
 # Voraussetzung: Repository-Einstellungen → Pages → Source: "GitHub Actions".
-# Läuft bei Push auf main (nur wenn Player oder shared/ sich ändern) oder von Hand.
+# Läuft bei Push auf main (nur wenn sich Player, shared/ oder die Übungsnummern ändern) oder von Hand.
 name: Player auf GitHub Pages
 
 on:
@@ -9,6 +9,7 @@ on:
     paths:
       - "player/**"
       - "shared/**"
+      - "data/uebungen/woerterbuch.json" # Übungsnummern, im Player enthalten
       - "package.json"
       - "pnpm-lock.yaml"
       - "pnpm-workspace.yaml"
