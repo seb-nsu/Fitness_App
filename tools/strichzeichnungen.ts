@@ -18,6 +18,8 @@ const INK = "#1c1c1c";
 const PAPER = "#fdfcf8";
 const SHIRT = "#ff8a4c";
 const WOOD = "#ead9b8";
+/** Resistance band. */
+const BAND = "#2a7f86";
 const GROUND = 118;
 /** Ankle height of a flat foot. */
 const FLAT = 115;
@@ -101,6 +103,10 @@ interface Pose {
   bar?: P;
   /** Cable from the pulley to the handle, `under` = it runs between the legs. */
   cable?: { path: P[]; under?: boolean };
+  /** Resistance band, the last point is in the hand. */
+  band?: P[];
+  /** Round back (up) or hollow back (negative), 0 = straight. */
+  arch?: number;
   /** Round pad of a machine. */
   pad?: P;
   /** Cushion that moves along. */
@@ -2665,6 +2671,197 @@ const drawings: Drawing[] = [
       return onCable({ ...body, legs: [{ ankle: [66.5, 97], foot: 152, bend: UP }], arms: [{ hand, bend: [-1, 0.6] }], cushion: [[hip[0] - 5, 101.5], [hip[0] + 5, 101.5]] }, [93, 86]);
     },
   },
+  {
+    id: "hand-plank",
+    seconds: 4,
+    box: [-20, 66, 112, 60],
+    still: [0, 0.5],
+    pose: (t) => {
+      // Only the breath moves.
+      const { hip, shoulder } = plank(TOES, LEG + L.torso, 89.2 + 0.5 * Math.cos(2 * Math.PI * t));
+      return { hip, shoulder, head: plus(shoulder, 12.5, -4), legs: [straightLeg(hip, TOES, 28)], arms: [{ hand: [highPlank.shoulder[0], PALM], bend: LEFT }] };
+    },
+  },
+  {
+    id: "cat-camel",
+    seconds: 5,
+    box: [-10, 66, 100, 60],
+    still: [0.2, 0.7],
+    steps: 28,
+    pose: (t) => {
+      const round = Math.sin(2 * Math.PI * (t - 0.45));
+      const hip: P = [30, 91.8];
+      return { hip, shoulder: [57.9, 90.4], head: [mix(70.4, 69.6, (round + 1) / 2), mix(83, 97, (round + 1) / 2)], arch: mix(-3.5, 6, (round + 1) / 2), legs: [{ ankle: [7, 114.4], foot: -88, knee: [30, 114.6] }], arms: [{ hand: [58, PALM], bend: LEFT }] };
+    },
+  },
+  {
+    id: "wall-sit",
+    seconds: 4,
+    box: [-2, 40, 84, 86],
+    still: [0, 0.5],
+    rig: [[[18, 44], [18, GROUND]]],
+    pose: (t) => {
+      const body = upper([25.5, 92 + 0.4 * Math.cos(2 * Math.PI * t)], 0, 0);
+      return { ...body, legs: [{ ankle: [48.5, FLAT], foot: 90, bend: [1, -1] }], arms: [{ hand: [40, 86.5], bend: [-0.5, 1] }] };
+    },
+  },
+  {
+    id: "pause-squat",
+    seconds: 5,
+    box: [-4, 12, 90, 114],
+    still: [0, 0.5],
+    steps: 28,
+    pose: (t) => {
+      const down = pulse(t, 0.03, 0.27, 0.73, 0.95);
+      const body = squat(down);
+      return { ...body, legs: [flat([38, FLAT])], arms: [{ hand: polar(body.shoulder, 27.5, mix(6, 88, down)), bend: LEFT }] };
+    },
+  },
+  {
+    id: "hip-hinge-drill",
+    seconds: 3.4,
+    box: [-10, 12, 98, 114],
+    still: [0, 0.5],
+    pose: (t) => {
+      const body = hinge(pulse(t, 0.05, 0.46, 0.55, 0.94));
+      const [fx, fy] = front(leanOf(body.hip, body.shoulder));
+      return { ...body, legs: [flat([36, FLAT])], arms: [{ hand: plus(mixP(body.hip, body.shoulder, 0.2), 4 * fx, 4 * fy), bend: [-fx, -fy] }] };
+    },
+  },
+  {
+    id: "single-leg-balance",
+    seconds: 6,
+    box: [-4, 12, 88, 114],
+    still: [0, 0.5],
+    steps: 40,
+    pose: (t) => {
+      const up = pulse(t, 0.03, 0.16, 0.84, 0.97);
+      const sway = up * Math.sin(6 * Math.PI * t);
+      const body = upper(plus(STAND, 0.5 * sway), 1.5 * sway, 0);
+      const knee = polar(body.hip, L.thigh, mix(3, 84, up));
+      return { ...body, legs: [{ ankle: polar(knee, L.shin - 0.1, mix(-3, 2, up)), foot: mix(90, 72, up), knee }, flat([38, FLAT])], arms: [handsOnHips(body.hip)] };
+    },
+  },
+  {
+    id: "tibialis-raise",
+    seconds: 2,
+    box: [0, 10, 78, 116],
+    still: [0, 0.45],
+    rig: [[[18.5, 14], [18.5, GROUND]]],
+    pose: (t) => {
+      const up = pulse(t, 0.06, 0.38, 0.52, 0.9);
+      return { ...upper([26.5, 70.9], -3, -1), legs: [{ ankle: [38, FLAT], foot: mix(90, 126, up) }], arms: [{ hand: [27.5, 70], bend: LEFT }] };
+    },
+  },
+  {
+    id: "own-chair-dip",
+    seconds: 2.8,
+    box: [-6, 42, 92, 84],
+    still: [0, 0.48],
+    crate: [2, 91, 20],
+    back: [2, 58, 3, 33],
+    pose: (t) => {
+      const down = pulse(t, 0.05, 0.44, 0.52, 0.92);
+      const shoulder = mixP([25, 62.8], [26.5, 80], down);
+      const hip = polar(shoulder, L.torso, mix(14, 12, down));
+      return { hip, shoulder, head: polar(shoulder, 13, 176), legs: [{ ankle: [67, FLAT], foot: 95, bend: UP }], arms: [{ hand: [20.5, 89.5], bend: LEFT }] };
+    },
+  },
+  {
+    id: "prone-press-up-spinal-extension",
+    seconds: 4,
+    box: [-18, 70, 112, 56],
+    still: [0, 0.5],
+    pose: (t) => {
+      const up = pulse(t, 0.06, 0.42, 0.58, 0.94);
+      const hip: P = [40, 112];
+      const shoulder = polar(hip, L.torso, mix(91, 130, up));
+      return { hip, shoulder, head: polar(shoulder, 13, mix(99, 166, up)), arch: -5 * up, legs: [straightLeg(hip, [-5.4, 113.6], -84)], arms: [{ hand: [63.5, PALM], bend: [-1, -1] }] };
+    },
+  },
+  {
+    id: "own-handstand-push-up",
+    seconds: 3,
+    box: [-2, 0, 92, 126],
+    still: [0, 0.48],
+    rig: [[[58, 4], [58, GROUND]]],
+    pose: (t) => {
+      const down = pulse(t, 0.06, 0.44, 0.52, 0.92);
+      const shoulder: P = [mix(43, 42, down), mix(89.4, 99.4, down)];
+      const hip = polar(shoulder, L.torso, 176);
+      const ankle = polar(hip, LEG, 174);
+      return { hip, shoulder, head: polar(shoulder, 13, mix(-6, -12, down)), legs: [straightLeg(hip, ankle, 200)], arms: [{ hand: [42, PALM], bend: LEFT }] };
+    },
+  },
+  {
+    id: "band-row",
+    seconds: 2.6,
+    box: [-4, 12, 104, 114],
+    still: [0, 0.45],
+    rig: [[[92, 30], [92, GROUND]]],
+    pose: (t) => {
+      const body = upper([36, 69.6], -2, 0);
+      const hand = mixP(polar(body.shoulder, ARM, 80), plus(body.shoulder, 5, 16), pulse(t, 0.06, 0.4, 0.52, 0.94));
+      return { ...body, legs: [flat([38, FLAT])], arms: [{ hand, bend: [-1, 0.4] }], band: [[92, 52], hand] };
+    },
+  },
+  {
+    id: "own-band-chest-press",
+    seconds: 2.6,
+    box: [-24, 12, 110, 114],
+    still: [0, 0.45],
+    rig: [[[-14, 24], [-14, GROUND]]],
+    pose: (t) => {
+      const body = upper([35, 71], 8, 5);
+      const hand = plus(body.shoulder, ...mixP([5, 7], [27.2, 2], pulse(t, 0.06, 0.4, 0.5, 0.92)));
+      return { ...body, legs: SPLIT, arms: [{ hand, bend: [-1, 0.5] }], band: [[-14, 46], hand] };
+    },
+  },
+  {
+    id: "band-curl",
+    seconds: 2.6,
+    box: [-4, 12, 88, 114],
+    still: [0, 0.45],
+    pose: (t) => {
+      const { dumbbells: _, ...pose } = curl(t, 138);
+      return { ...pose, band: [[41, 116.6], pose.arms[0].hand] };
+    },
+  },
+  {
+    id: "band-overhead-press",
+    seconds: 2.8,
+    box: [-4, -4, 88, 130],
+    still: [0, 0.48],
+    pose: (t) => {
+      const body = upper(STAND, 0, 0);
+      const { arms } = press(body.shoulder, pulse(t, 0.06, 0.42, 0.54, 0.94));
+      return { ...body, legs: [flat([38, FLAT])], arms, band: [[41, 116.6], arms[0].hand] };
+    },
+  },
+  {
+    id: "band-good-morning",
+    seconds: 3.4,
+    box: [-10, 12, 98, 114],
+    still: [0, 0.5],
+    pose: (t) => {
+      const body = hinge(pulse(t, 0.05, 0.46, 0.55, 0.94));
+      const { arms, bar } = onBack(body.shoulder, leanOf(body.hip, body.shoulder));
+      return { ...body, legs: [flat([36, FLAT])], arms, band: [[40, 116.6], bar!] };
+    },
+  },
+  {
+    id: "alternating-hammer-curl",
+    seconds: 4,
+    box: [-4, 12, 88, 114],
+    still: [0.25, 0.75],
+    steps: 32,
+    pose: (t) => {
+      const body = upper(STAND, 0, 1);
+      const near = curlArms(body.shoulder, pulse(t, 0.03, 0.21, 0.27, 0.47), 138);
+      const far = curlArms(plus(body.shoulder, 1.2), pulse(t, 0.53, 0.71, 0.77, 0.97), 138);
+      return { ...body, legs: [flat([38, FLAT])], arms: [near.arms[0], far.arms[0]], dumbbells: [near.dumbbells![0]!, far.dumbbells![0]!] };
+    },
+  },
 ];
 
 // ---- Seen from the front, for movements to the side ----
@@ -2701,6 +2898,9 @@ interface FrontPose {
   cables?: P[][];
   /** Moving arms of a machine, behind the body. */
   levers?: P[][];
+  bands?: P[][];
+  /** Sitting on the floor: the legs are in front of the upper body. */
+  legsInFront?: boolean;
   /** Round pads of a machine. */
   pads?: P[];
   /** Arms and weights are behind the head: 0 or 1. */
@@ -2778,6 +2978,14 @@ function hipMachine(open: number, side: Side): FrontPose {
   const body = trunk([MID, 88.5]);
   const x = mix(side === 1 ? 5.5 : 10, 20, open);
   return { ...body, legs: both((s) => ({ ankle: [MID + s * (x + 0.5), FLAT - 3], knee: [MID + s * x, 93 - 1.5 * open] })), arms: both((s) => ({ hand: [MID + s * 13, 86], bend: [s, 0] })), pads: both((s) => [MID + s * (x + side * 6.4), 94 - 1.5 * open]) };
+}
+
+/** Sitting on the floor, leaning back, both hands from side to side. */
+function russianTwist(t: number): FrontPose {
+  const turn = Math.sin(2 * Math.PI * t);
+  const body = trunk([MID, 111.5], 5 * turn, 25);
+  const hand: P = [MID + 17 * turn, 91 + 10 * turn * turn];
+  return { ...body, legsInFront: true, legs: both((s) => ({ ankle: [MID + s * 7, FLAT - 1], knee: [MID + s * 6, 98] })), arms: both((s) => ({ hand: plus(hand, s * 1.6), bend: [s, 0.8], length: 13.5 })) };
 }
 
 const frontDrawings: FrontDrawing[] = [
@@ -3195,6 +3403,44 @@ const frontDrawings: FrontDrawing[] = [
     back: [33, 42, 14, 53],
     front: (t) => hipMachine(1 - pulse(t, 0.06, 0.4, 0.52, 0.94), -1),
   },
+  { id: "bodyweight-russian-twist", seconds: 2.8, box: [-6, 62, 92, 64], still: [0.25, 0.75], steps: 28, front: russianTwist },
+  {
+    id: "dumbbell-russian-twist",
+    seconds: 3.2,
+    box: [-6, 62, 92, 64],
+    still: [0.25, 0.75],
+    steps: 28,
+    front: (t) => {
+      const pose = russianTwist(t);
+      return { ...pose, dumbbells: [{ at: mixP(pose.arms[0].hand, pose.arms[1].hand, 0.5), angle: 90 }] };
+    },
+  },
+  {
+    id: "own-band-pull-apart",
+    seconds: 2.6,
+    box: [-6, 12, 92, 114],
+    still: [0, 0.45],
+    front: (t) => {
+      const wide = pulse(t, 0.06, 0.4, 0.52, 0.94);
+      const body = trunk([MID, 69.6]);
+      const arms = both((s): Arm => {
+        const from = shoulderJoint(body, s);
+        return { hand: mixP(plus(from, s * -1, 4), polar(from, ARM, s * 88), wide), elbow: mixP(plus(from, s * 1.5, 5), polar(from, L.upper - 0.1, s * 86), wide) };
+      });
+      return { ...body, legs: standing(6), arms, bands: [[arms[0].hand, arms[1].hand]] };
+    },
+  },
+  {
+    id: "band-lateral-raise",
+    seconds: 2.8,
+    box: [-6, 12, 92, 114],
+    still: [0, 0.48],
+    front: (t) => {
+      const body = trunk([MID, 69.6]);
+      const arms = both((s) => sideArm(body, s, mix(9, 88, pulse(t, 0.06, 0.42, 0.52, 0.94))));
+      return { ...body, legs: standing(6), arms, bands: [[arms[0].hand, [MID - 7, 117], [MID + 7, 117], arms[1].hand]] };
+    },
+  },
 ];
 
 const n = (v: number) => String(Math.round(v * 10) / 10);
@@ -3297,6 +3543,12 @@ function figure(poses: Solved[], seconds: number): string {
     const m = mixP(a, b, 0.55);
     return `M${n(a[0])} ${n(a[1])}Q${n(m[0] + (b[1] - a[1]) * -0.16)} ${n(m[1] + (b[0] - a[0]) * 0.16)} ${n(b[0])} ${n(b[1])}`;
   };
+  const back = (p: Solved) => {
+    if (p.arch === undefined) return line(p.hip, p.shoulder);
+    const [m, long] = [mixP(p.hip, p.shoulder, 0.5), dist(p.hip, p.shoulder)];
+    const [dx, dy] = [(p.shoulder[0] - p.hip[0]) / long, (p.shoulder[1] - p.hip[1]) / long];
+    return `M${n(p.hip[0])} ${n(p.hip[1])}Q${n(m[0] + 2 * p.arch * dy)} ${n(m[1] - 2 * p.arch * dx)} ${n(p.shoulder[0])} ${n(p.shoulder[1])}`;
+  };
   const cable = (under: boolean) => (poses[0]!.cable && !!poses[0]!.cable.under === under ? limb((p) => line(...p.cable!.path), 1.2, INK) : "");
   const dumbbells = poses[0]!.dumbbells?.length ?? 0;
   const dumbbell = (i: number) => weight((p) => p.dumbbells![i]!);
@@ -3311,13 +3563,14 @@ function figure(poses: Solved[], seconds: number): string {
     cable(true),
     leg(0),
     limb((p) => line(p.shoulder, mixP(p.shoulder, p.head, 0.6)), 4.2, PAPER),
-    limb((p) => line(p.hip, p.shoulder), 11, SHIRT),
+    limb(back, 11, SHIRT),
     circle((p) => p.head, 5.4, PAPER),
     bells > 0 ? bell(0) : "",
     dumbbells > 0 ? dumbbell(0) : "",
     poses[0]!.rope ? limb(rope, 1.4, INK) : "",
     poses[0]!.pad ? circle((p) => p.pad!, 3.4, WOOD) : "",
     cable(false),
+    poses[0]!.band ? limb((p) => line(...p.band!), 2, BAND, BAND) : "",
     arm(0),
     poses[0]!.cable ? circle((p) => p.cable!.path.at(-1)!, 1.8, INK) : "",
     // The plate is see-through, otherwise it would hide the hands and half of the body.
@@ -3378,6 +3631,11 @@ function frontFigure(poses: SolvedFront[], seconds: number): string {
     limb((p) => bend(p.legs[i]!.hip, p.legs[i]!.knee, p.legs[i]!.ankle), 6.4, PAPER) +
     limb((p) => line(p.legs[i]!.ankle, p.legs[i]!.toe), 4.4, INK) +
     limb((p) => line(p.legs[i]!.hip, mixP(p.legs[i]!.hip, p.legs[i]!.knee, 0.6)), 8.6, INK); // shorts
+  /** Knee drawn up towards the viewer: the shin hides most of the thigh. */
+  const shinInFront = (i: 0 | 1) =>
+    limb((p) => line(p.legs[i]!.hip, p.legs[i]!.knee), 8.6, INK) +
+    limb((p) => line(p.legs[i]!.knee, p.legs[i]!.ankle), 6.4, PAPER) +
+    limb((p) => line(p.legs[i]!.ankle, p.legs[i]!.toe), 4.4, INK);
   /** Corner of the shirt, a bit inside because the outline is round. */
   const corner = (p: SolvedFront, s: Side, top: boolean): P => (top ? mixP(p.shoulder, p.arms[s === 1 ? 1 : 0]!.shoulder, 0.68) : mixP(p.hip, p.legs[s === 1 ? 1 : 0]!.hip, 0.75));
   const arms =
@@ -3391,7 +3649,8 @@ function frontFigure(poses: SolvedFront[], seconds: number): string {
   const barbell = poses[0]!.bar ? limb(rod(-40, 40), 1.8, INK) + disk(-34) + disk(34) : "";
   const cables = (poses[0]!.cables ?? []).map((_, i) => limb((p) => line(...p.cables![i]!), 1.2, INK)).join("");
   const rodInHands = poses[0]!.rod ? limb((p) => line(...p.rod!), 2.2, INK) : "";
-  const held = cables + rodInHands + barbell + bells + weights + arms + plates;
+  const bands = (poses[0]!.bands ?? []).map((_, i) => limb((p) => line(...p.bands![i]!), 2, BAND, BAND)).join("");
+  const held = bands + cables + rodInHands + barbell + bells + (poses[0]!.legsInFront ? arms + weights : weights + arms) + plates;
   // Once behind the head and once in front, only one of them visible at a time.
   const shown = (behind: number) => {
     const list = poses.map((p) => ((p.behind ?? 0) === behind ? "1" : "0"));
@@ -3402,12 +3661,12 @@ function frontFigure(poses: SolvedFront[], seconds: number): string {
   return [
     levers,
     shown(1),
-    leg(0),
-    leg(1),
+    poses[0]!.legsInFront ? "" : leg(0) + leg(1),
     limb((p) => line(p.legs[0]!.hip, p.legs[1]!.hip), 8.6, INK),
     limb((p) => line(p.shoulder, mixP(p.shoulder, p.head, 0.6)), 4.2, PAPER),
     area((p) => [corner(p, -1, true), corner(p, 1, true), corner(p, 1, false), corner(p, -1, false)], 7, SHIRT),
     circle((p) => p.head, 5.4, PAPER),
+    poses[0]!.legsInFront ? shinInFront(0) + shinInFront(1) : "",
     pads,
     shown(0),
   ].join("");
