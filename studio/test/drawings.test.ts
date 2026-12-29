@@ -14,7 +14,7 @@ const list = load.catalog.exercises;
 describe("Strichzeichnungen", () => {
   it("jede gehört zu einer Übung und hat Bewegung und Standbild", () => {
     const ids = new Set(list.map((e) => e.id));
-    expect(drawnIds().length).toBeGreaterThan(40);
+    expect(drawnIds().length).toBeGreaterThan(60);
     expect(drawnIds().filter((id) => !ids.has(id))).toEqual([]);
     expect(readdirSync(dir).filter((f) => f.endsWith(".svg"))).toHaveLength(2 * drawnIds().length);
     expect(drawingOf("gibt-es-nicht")).toBeUndefined();
