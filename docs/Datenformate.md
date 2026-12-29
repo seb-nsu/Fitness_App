@@ -75,7 +75,16 @@ type PreferencesFile = {
 
 ## Workout-Paket (Rechner → Handy)
 
-Kompakt halten, damit der Link kurz bleibt. Kodierung: JSON → deflate-raw → base64url → `https://<player>/#p=<daten>`.
+Kompakt halten, damit der Link kurz bleibt. Zwei Link-Formate, der Player liest beide:
+
+| Format | Link | Kodierung |
+|---|---|---|
+| 1 (bis Dezember 2026) | `https://<player>/#p=<daten>` | JSON → deflate-raw → base64url |
+| 2 (wird geschrieben) | `https://<player>/#p=2.<daten>` | Bytes mit Übungsnummern → deflate-raw → base64url |
+
+Der Punkt kommt in base64url nicht vor, deshalb sind die Formate eindeutig zu unterscheiden. Format 2 (`shared/src/compact.ts`) ist verlustfrei: Name und Standard-Hinweis einer Übung werden zur Nummer aus `data/uebungen/woerterbuch.json`, häufige Wendungen des Generators („AMRAP “, „Kniebeuge“ …) zu einem Zeichen, alles andere bleibt Text. Nummern und Wendungen dürfen nur hinten ergänzt werden. Nach dem Lesen gilt für beide Formate dieselbe Zod-Prüfung und die Grenze von 64 KB als JSON. Im Datenordner (`pakete/<id>.json`) steht weiter das volle JSON mit Texten.
+
+Workout-IDs neuer Pakete heißen `w1` bis `w12` und sind zusammen mit der Paket-ID eindeutig; ältere Pakete haben UUIDs.
 
 ```ts
 type Package = {

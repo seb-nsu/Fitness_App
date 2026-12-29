@@ -1,6 +1,6 @@
 # Entscheidungen
 
-Stand 16.12.2026 (Nr. 16–18 aus Phase 1, Nr. 19–20 aus Phase 4, Nr. 21–22 aus v1.1). Neue Entscheidungen unten anhängen, alte nicht löschen, sondern als „ersetzt durch Nr. X“ markieren.
+Stand 16.12.2026 (Nr. 16–18 aus Phase 1, Nr. 19–20 aus Phase 4, Nr. 21–22 aus v1.1, Nr. 23–24 vom 29.12.2026). Neue Entscheidungen unten anhängen, alte nicht löschen, sondern als „ersetzt durch Nr. X“ markieren.
 
 | Nr. | Entscheidung | Begründung | Verworfen |
 |---|---|---|---|
@@ -26,3 +26,5 @@ Stand 16.12.2026 (Nr. 16–18 aus Phase 1, Nr. 19–20 aus Phase 4, Nr. 21–22 
 | 20 | Begründung und Übungs-IDs eines generierten Pakets stehen in `pakete/details/` im Datenordner, nicht im Paket | Link bleibt kürzer; Begründung kann Beschwerden nennen (nie aufs Handy) | Begründung im Paket |
 | 21 | KI-Brücke: Prompt enthält Ort, Equipment, Gewichte, Regeln, Übungsliste und Anzahl der letzten Trainings je Art, aber keine Beschwerden, Notizen oder RPE; Antworten werden wie unsichere Eingaben geprüft (Größe, Zod, Übung im Katalog und am Ort möglich, Gewicht auf vorhandene gerundet, Sicherheitsgrenzen) | Prompt geht an einen externen Dienst; Gesundheitsangaben bleiben im Datenordner | Freie Übernahme der KI-Antwort |
 | 22 | Progression als Doppelprogression je Übung aus dem letzten Ergebnis (Bereich Plan−3 bis Plan, mindestens 5 Wdh.), nur vorhandene Gewichte, abschaltbar | Konzept Kap. 6; kein Maximaltest | Prozent vom 1RM |
+| 23 | Paket-Link in **Format 2**: Übungsnummern statt Texte, der Player bringt dafür ein Wörterbuch (nur Name und Hinweis je Übung) mit; Format 1 bleibt lesbar. Backlog 1, freigegeben von Sebastian am 29.12.2026 | 8 Workouts passen damit in einen QR-Code (Version 18–22 statt gar nicht). Das Wörterbuch ist keine Übungsdatenbank im Sinne von Nr. 6: keine Suche, keine Muster, keine Bilder | Nur kürzere Texte (Backlog 10), höhere QR-Grenze (Backlog 13) |
+| 24 | Kurze Workout-IDs `w1`–`w12`, eindeutig zusammen mit der Paket-ID. Backlog 2, freigegeben von Sebastian am 29.12.2026 | Rund 340 Zeichen Link | UUID je Workout |

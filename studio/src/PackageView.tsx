@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { drawQr, planQr } from "./qr.ts";
-import { buildLink, type Block, type HistoryEntry, type Item, type Package } from "@fitcore/shared";
+import { buildLink, shortWorkoutId, type Block, type HistoryEntry, type Item, type Package } from "@fitcore/shared";
 import type { Exercise } from "@fitcore/shared/exercise";
 import {
   analyzeHistory,
@@ -214,7 +214,7 @@ export function PackageView(props: {
     setError(null);
     try {
       const pkg = withBest(
-        toPackage(gen, { id: crypto.randomUUID(), created: localDate(), locationName: location.name, workoutId: () => crypto.randomUUID() }),
+        toPackage(gen, { id: crypto.randomUUID(), created: localDate(), locationName: location.name, workoutId: shortWorkoutId }),
         props.history,
       );
       await saveGenerated(props.data, pkg, toDetails(gen, pkg));

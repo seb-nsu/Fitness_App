@@ -245,6 +245,9 @@ function ListView(props: {
         <button className="secondary" onClick={props.onImport}>
           Paket-Link einfügen
         </button>
+        <p className="muted small">
+          Übungsnamen teils von MoveKit (movekit.com), Lizenz CC BY 4.0, gekürzt und um eigene Hinweise ergänzt.
+        </p>
       </details>
     </main>
   );
