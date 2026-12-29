@@ -103,6 +103,10 @@ interface Pose {
   cable?: { path: P[]; under?: boolean };
   /** Round pad of a machine. */
   pad?: P;
+  /** Cushion that moves along. */
+  cushion?: [P, P];
+  /** Moving arm of a machine, behind the body. */
+  lever?: P[];
   /** Foot plate of the leg press. */
   sled?: [P, P];
   /** Skipping rope: the middle of the loop, seen from the side. */
@@ -132,6 +136,8 @@ interface Drawing {
   pulleys?: P[];
   /** Sloped cushion to lie on. */
   rest?: P[];
+  /** Flywheel of a rowing machine. */
+  wheel?: P;
 }
 
 const flat = (ankle: P): Leg => ({ ankle, foot: 90 });
@@ -454,6 +460,21 @@ const onBack = (shoulder: P, lean: number): Pick<Pose, "arms" | "bar"> => {
   const [fx, fy] = front(lean);
   const bar = plus(shoulder, -4.5 * fx + 1.5 * fy, -4.5 * fy - 1.5 * fx);
   return { arms: [{ hand: bar, bend: [-0.2, 1], length: 10 }], bar };
+};
+
+/** Lying back on an incline bench, feet on the floor. */
+const INCLINE: Pick<Drawing, "rest" | "rig"> = { rest: [[13, 69.5], [40, 96.5], [42.5, 98.8], [56, 98.8]], rig: [[[24, 81], [24, GROUND]], [[49, 99], [49, GROUND]]] };
+const inclined = (): Omit<Pose, "arms"> => {
+  const hip: P = [46, 90];
+  const shoulder = polar(hip, L.torso, 225);
+  return { hip, shoulder, head: polar(shoulder, 13, 222), legs: [{ ankle: [70, FLAT], foot: 90, bend: [1, -1] }] };
+};
+/** The same body higher up, for example on a treadmill. */
+const higher = (p: Pose, by: number): Pose => {
+  const up = (q: P) => plus(q, 0, -by);
+  const legs = p.legs.map((l) => ({ ...l, ankle: up(l.ankle) })) as Pose["legs"];
+  const arms = p.arms.map((a) => ({ ...a, hand: up(a.hand) })) as Pose["arms"];
+  return { ...p, hip: up(p.hip), shoulder: up(p.shoulder), head: up(p.head), legs, arms };
 };
 
 const drawings: Drawing[] = [
@@ -2376,6 +2397,274 @@ const drawings: Drawing[] = [
       return { hip, shoulder, head: polar(shoulder, 13, mix(176, 174, up)), legs: [straightLeg(hip, polar(hip, LEG, angle), angle + 30)], arms: [{ hand, bend: LEFT }] };
     },
   },
+  {
+    id: "dumbbell-incline-bench-press",
+    seconds: 3,
+    box: [-4, 24, 92, 102],
+    still: [0, 0.48],
+    ...INCLINE,
+    pose: (t) => {
+      const body = inclined();
+      const hand = plus(body.shoulder, ...mixP([8, -5], [1, -27.4], pulse(t, 0.06, 0.42, 0.52, 0.94)));
+      return { ...body, arms: [{ hand, bend: [1, 0.6] }], dumbbells: pair(hand, 90) };
+    },
+  },
+  {
+    id: "dumbbell-incline-curl",
+    seconds: 2.8,
+    box: [-4, 40, 92, 86],
+    still: [0, 0.45],
+    ...INCLINE,
+    pose: (t) => {
+      const body = inclined();
+      const up = pulse(t, 0.06, 0.4, 0.5, 0.92);
+      const elbow = polar(body.shoulder, L.upper, mix(0, 6, up));
+      const angle = mix(6, 146, up);
+      const hand = polar(elbow, L.fore - 0.1, angle);
+      return { ...body, arms: [{ hand, elbow }], dumbbells: pair(hand, angle + 84) };
+    },
+  },
+  {
+    id: "chest-supported-dumbbell-row",
+    seconds: 2.6,
+    box: [-10, 38, 96, 88],
+    still: [0, 0.45],
+    rest: [[32.4, 88], [62, 63.4]],
+    rig: [[[49, 76], [49, GROUND]]],
+    pose: (t) => {
+      const body = upper([30, 82], 50, 40);
+      const hand = mixP(polar(body.shoulder, ARM, 2), plus(body.shoulder, -11, 15), pulse(t, 0.06, 0.38, 0.5, 0.92));
+      return { ...body, legs: [onToes([6, 116.2], 50)], arms: [{ hand, bend: [-1, -0.5] }], dumbbells: pair(hand, 90) };
+    },
+  },
+  {
+    id: "dumbbell-preacher-curl",
+    seconds: 2.8,
+    box: [-2, 38, 86, 88],
+    still: [0, 0.45],
+    crate: [18, 96.5, 20],
+    rest: [[39, 74.5], [51.5, 85]],
+    rig: [[[47, 82], [47, GROUND]]],
+    pose: (t) => {
+      const body = upper([28, 90.5], 14, 10);
+      const elbow = polar(body.shoulder, L.upper, 50);
+      const angle = mix(68, 160, pulse(t, 0.06, 0.4, 0.5, 0.92));
+      const hand = polar(elbow, L.fore - 0.1, angle);
+      return { ...body, legs: [{ ankle: [54, FLAT], foot: 90, bend: [1, -1] }], arms: [{ hand, elbow }], dumbbells: pair(hand, angle + 84) };
+    },
+  },
+  {
+    id: "machine-chest-press",
+    seconds: 2.8,
+    box: [-6, 16, 94, 110],
+    still: [0, 0.45],
+    crate: SEAT,
+    back: BACK,
+    towers: [[0, 21]],
+    rig: [[[8, 26], [46, 26]]],
+    pose: (t) => {
+      const body = seated();
+      const hand = plus(body.shoulder, ...mixP([7, 7], [27.2, 4], pulse(t, 0.06, 0.4, 0.5, 0.92)));
+      return { ...body, arms: [{ hand, bend: [-1, 0.6] }], lever: [[46, 26], hand] };
+    },
+  },
+  {
+    id: "selectorized-overhead-press-machine",
+    seconds: 2.8,
+    box: [-6, 20, 86, 106],
+    still: [0, 0.45],
+    crate: SEAT,
+    back: BACK,
+    towers: [[0, 34]],
+    pose: (t) => {
+      const body = seated();
+      const up = pulse(t, 0.06, 0.42, 0.52, 0.94);
+      const hand = plus(body.shoulder, mix(7, 3, up), mix(-4, -27, up));
+      return { ...body, arms: [{ hand, bend: [1, 0.6], length: mix(11.5, L.upper, up) }], lever: [[8, 46], hand] };
+    },
+  },
+  {
+    id: "machine-hack-squat",
+    seconds: 3.4,
+    box: [-8, 16, 104, 110],
+    still: [0, 0.48],
+    rig: [[[1, 32], [60, 116.3]], [[1, 32], [1, GROUND]], [[56, 116.3], [77.5, 101.2]], [[77.5, 101.2], [77.5, GROUND]]],
+    pose: (t) => {
+      const ankle: P = [66, 105];
+      const hip = polar(ankle, mix(45.5, 23, pulse(t, 0.05, 0.44, 0.52, 0.94)), 215);
+      const shoulder = polar(hip, L.torso, 215);
+      const behind = (p: P) => polar(p, 8.7, 305);
+      return { hip, shoulder, head: polar(shoulder, 13, 206), legs: [{ ankle, foot: 125, bend: [1, -0.8] }], arms: [{ hand: plus(shoulder, 9, -3), bend: [1, 1], length: 11 }], cushion: [behind(polar(shoulder, 5, 215)), behind(polar(hip, 5, 35))], pad: plus(shoulder, 3.5, -6) };
+    },
+  },
+  {
+    id: "smith-machine-squat",
+    seconds: 3.4,
+    box: [-6, 6, 94, 120],
+    still: [0, 0.48],
+    rig: [[[34, GROUND], [34, 11], [8, 11], [8, GROUND]]],
+    pose: (t) => {
+      // The bar runs on a rail, so the body moves around it.
+      const down = pulse(t, 0.05, 0.42, 0.52, 0.92);
+      const lean = mix(3, 34, down);
+      const free = upper(squat(down).hip, lean, mix(3, 22, down));
+      const dx = 34 - onBack(free.shoulder, lean).bar![0];
+      const body = { hip: plus(free.hip, dx), shoulder: plus(free.shoulder, dx), head: plus(free.head, dx) };
+      return { ...body, legs: [flat([42, FLAT])], ...onBack(body.shoulder, lean) };
+    },
+  },
+  {
+    id: "machine-seated-calf-raises",
+    seconds: 2.4,
+    box: [-2, 38, 104, 88],
+    still: [0, 0.45],
+    crate: [18, 95, 22],
+    rig: [[[53, GROUND], [53, 113.4], [64, 113.4], [64, GROUND]], [[88, 96], [88, GROUND]]],
+    pose: (t) => {
+      const body = upper([30, 89], 4, 4);
+      const leg = onToes([57, 111], mix(112, 56, pulse(t, 0.06, 0.4, 0.54, 0.92)), [1, -1]);
+      const knee = joint(body.hip, leg.ankle, L.thigh, L.shin, [1, -1]);
+      const pad = plus(knee, -4, -6.5);
+      const pivot: P = [88, 96];
+      return { ...body, legs: [leg], arms: [{ hand: plus(pad, 1, -3), bend: [-0.5, 1] }], pad, lever: [pad, pivot], bar: mixP(pad, pivot, 0.55) };
+    },
+  },
+  {
+    id: "seated-leg-curl",
+    seconds: 2.8,
+    box: [0, 34, 88, 92],
+    still: [0, 0.45],
+    crate: [16, 90.5, 25],
+    back: [18, 46, 6, 44.5],
+    rest: [[42, 76], [48, 76.3]],
+    pose: (t) => {
+      const body = upper([30, 84.5], 0, 0);
+      const knee = plus(body.hip, L.thigh, 0.5);
+      const shin = mix(84, -8, pulse(t, 0.06, 0.4, 0.5, 0.92));
+      return { ...body, legs: [{ ankle: polar(knee, L.shin, shin), foot: shin + 84, knee }], arms: [{ hand: [42, 73], bend: [-0.6, 1] }], pad: polar(polar(knee, 19, shin), 5.4, shin - 90) };
+    },
+  },
+  {
+    id: "machine-assisted-pull-up",
+    seconds: 3.2,
+    box: [-10, -16, 90, 142],
+    still: [0, 0.48],
+    towers: [[-5, -11]],
+    rig: [[[3, 8], [46, 8]]],
+    grip: [46, 8],
+    pose: (t) => {
+      const up = pulse(t, 0.06, 0.42, 0.5, 0.94);
+      const hand: P = [46, 8];
+      const lean = mix(1, 6, up);
+      const shoulder = mixP(polar(hand, ARM, -8), [37, 18], up);
+      const hip = polar(shoulder, L.torso, lean);
+      const knee = polar(hip, L.thigh, 4);
+      const y = knee[1] + 6.6;
+      return { hip, shoulder, head: polar(shoulder, 13, 180 + lean * 0.4), legs: [{ ankle: polar(knee, L.shin, -90), foot: -86, knee }], arms: [{ hand, bend: [0.3, 1] }], cushion: [[knee[0] - 15, y], [knee[0] + 4, y]], lever: [[3, y + 3], [knee[0] + 2, y + 3]] };
+    },
+  },
+  {
+    id: "machine-45-degree-back-extension",
+    seconds: 3,
+    box: [-8, 32, 110, 94],
+    still: [0, 0.48],
+    rest: [[51, 85], [43, 91.7]],
+    rig: [[[47, 88], [47, GROUND]], [[5.4, 102.8], [15.5, 115]], [[10, 108.5], [10, GROUND]]],
+    pose: (t) => {
+      const down = pulse(t, 0.06, 0.44, 0.52, 0.94);
+      const ankle: P = [14, 104];
+      const hip = polar(ankle, 45.6, 130);
+      const lean = mix(50, 132, down);
+      const body = upper(hip, lean, mix(50, 146, down));
+      const [fx, fy] = front(lean);
+      return { ...body, legs: [straightLeg(hip, ankle, 40)], arms: [{ hand: plus(mixP(body.shoulder, hip, 0.2), 6 * fx, 6 * fy), bend: [fx, fy], length: 9 }], pad: plus(mixP(ankle, hip, 0.12), -4, -4.8) };
+    },
+  },
+  {
+    id: "machine-neutral-row",
+    seconds: 2.8,
+    box: [-2, 36, 98, 90],
+    still: [0, 0.45],
+    crate: [18, 94.5, 22],
+    towers: [[80, 41]],
+    rig: [[[42.5, 72], [80, 72]], [[62, 102], [80, 102]]],
+    rest: [[41, 64], [41, 79]],
+    pose: (t) => {
+      const body = upper([30, 88.5], 3, 2);
+      const hand = mixP(polar(body.shoulder, 27, 82), plus(body.shoulder, 3, 15), pulse(t, 0.06, 0.4, 0.52, 0.94));
+      return { ...body, legs: [{ ankle: [54, FLAT], foot: 90, bend: [1, -1] }], arms: [{ hand, bend: [-1, -0.2] }], lever: [[62, 102], hand] };
+    },
+  },
+  {
+    id: "arnold-press",
+    seconds: 3,
+    box: [-2, 22, 82, 104],
+    still: [0, 0.48],
+    crate: SEAT,
+    back: BACK,
+    pose: (t) => {
+      const body = seated();
+      const up = pulse(t, 0.06, 0.44, 0.52, 0.94);
+      const hand = plus(body.shoulder, mix(10, 1.5, up), mix(-3, -27.4, up));
+      return { ...body, arms: [{ hand, bend: [1, 1], length: mix(12, L.upper, up) }], dumbbells: pair(hand, 90) };
+    },
+  },
+  {
+    id: "ski-erg",
+    seconds: 2.2,
+    box: [-10, -4, 108, 130],
+    still: [0, 0.45],
+    steps: 28,
+    towers: [[80, 1]],
+    pulleys: [[74, 7]],
+    pose: (t) => {
+      const down = pulse(t, 0.05, 0.42, 0.52, 0.95);
+      const body = hinge(0.62 * down, 38, 17, 72);
+      const angle = mix(142, -8, pulse(t, 0.03, 0.42, 0.52, 0.97));
+      const hand = polar(body.shoulder, ARM * (1 - 0.3 * Math.sin((Math.PI * (angle + 8)) / 150)), angle);
+      return onCable({ ...body, legs: [flat([38, FLAT])], arms: [{ hand, bend: [-0.6, 1] }] }, [74, 7]);
+    },
+  },
+  {
+    id: "treadmill-run",
+    seconds: 0.75,
+    box: [-22, 0, 116, 126],
+    still: [0, 0.25],
+    steps: 32,
+    crate: [-14, 111.4, 94],
+    rig: [[[74, 111], [80, 60], [66, 57]]],
+    pose: (t) => {
+      const wave = Math.cos(2 * Math.PI * t);
+      const body = upper([36, 71 - 2 * Math.abs(wave)], 6, 3);
+      const leg = (phase: number): Leg => {
+        const p = phase % 1;
+        const foot = keys(p, [[0, 88], [0.25, 88], [0.5, 40], [0.66, 15], [0.9, 88], [1, 88]]);
+        const floor = 116.2 - 1.2 - 6 * Math.max(0, Math.cos((foot * Math.PI) / 180));
+        const lift = p < 0.5 ? 0 : 19 * Math.sin(Math.PI * (p * 2 - 1));
+        return { ankle: reach(body.hip, [body.hip[0] + 14 * Math.cos(2 * Math.PI * p), Math.min(FLAT - lift, floor)], LEG), foot, bend: RIGHT };
+      };
+      return higher({ ...body, legs: [leg(t), leg(t + 0.5)], arms: [runArm(body.shoulder, -34 * wave), runArm(plus(body.shoulder, 1.2), 34 * wave)] }, 7);
+    },
+  },
+  {
+    id: "rowing-machine-steady-state",
+    seconds: 2.8,
+    box: [-10, 44, 124, 82],
+    still: [0, 0.42],
+    steps: 32,
+    rig: [[[2, 105], [93, 105]], [[6, 105], [6, GROUND]], [[93, GROUND], [93, 88]], [[66.5, 105], [73, 93]]],
+    wheel: [93, 86],
+    pose: (t) => {
+      // Legs, back, arms on the way out, the other way round on the way back.
+      const push = pulse(t, 0.03, 0.3, 0.62, 0.95);
+      const lean = mix(26, -20, pulse(t, 0.14, 0.38, 0.5, 0.74));
+      const pull = pulse(t, 0.24, 0.42, 0.46, 0.62);
+      const hip: P = [mix(44, 23, push), 93.5];
+      const body = upper(hip, lean, lean * 0.6);
+      const hand = mixP(polar(body.shoulder, ARM, 78), plus(body.shoulder, 9, 14), pull);
+      return onCable({ ...body, legs: [{ ankle: [66.5, 97], foot: 152, bend: UP }], arms: [{ hand, bend: [-1, 0.6] }], cushion: [[hip[0] - 5, 101.5], [hip[0] + 5, 101.5]] }, [93, 86]);
+    },
+  },
 ];
 
 // ---- Seen from the front, for movements to the side ----
@@ -2410,6 +2699,10 @@ interface FrontPose {
   /** Short bar without plates. */
   rod?: [P, P];
   cables?: P[][];
+  /** Moving arms of a machine, behind the body. */
+  levers?: P[][];
+  /** Round pads of a machine. */
+  pads?: P[];
   /** Arms and weights are behind the head: 0 or 1. */
   behind?: number;
 }
@@ -2476,6 +2769,15 @@ function windmill(t: number): FrontPose {
   const down = pulse(t, 0.05, 0.44, 0.55, 0.94);
   const body = trunk([MID + 6 * down, mix(onLeg(14 - HIPS), 74, down)], mix(0, -66, down), L.torso, mix(0, -50, down));
   return { ...body, legs: both((s) => ({ ankle: [MID + s * 14, FLAT], out: 0.4 })), arms: [{ hand: polar(shoulderJoint(body, -1), ARM, mix(-9, 0, down)), bend: [-1, 0] }, { hand: polar(shoulderJoint(body, 1), ARM, 179), bend: [1, 0] }] };
+}
+
+/** Sitting, seen from the front: the thighs point at the viewer. */
+const SEATED_FRONT: [FrontLeg, FrontLeg] = both((s) => ({ ankle: [MID + s * 9, FLAT], knee: [MID + s * 9, 92.5] }));
+/** Sitting with the knees together (0) or apart (1), pads outside (1) or inside (-1) of the knees. */
+function hipMachine(open: number, side: Side): FrontPose {
+  const body = trunk([MID, 88.5]);
+  const x = mix(side === 1 ? 5.5 : 10, 20, open);
+  return { ...body, legs: both((s) => ({ ankle: [MID + s * (x + 0.5), FLAT - 3], knee: [MID + s * x, 93 - 1.5 * open] })), arms: both((s) => ({ hand: [MID + s * 13, 86], bend: [s, 0] })), pads: both((s) => [MID + s * (x + side * 6.4), 94 - 1.5 * open]) };
 }
 
 const frontDrawings: FrontDrawing[] = [
@@ -2860,6 +3162,39 @@ const frontDrawings: FrontDrawing[] = [
       return { ...body, legs: standing(6), arms: [{ hand: plus(body.hip, -8, -4), bend: LEFT }, arm], cables: [[[-7, 108], arm.hand]] };
     },
   },
+  {
+    id: "machine-pec-fly",
+    seconds: 3,
+    box: [-10, 14, 100, 112],
+    still: [0, 0.48],
+    crate: [28, 94.5, 24],
+    back: [34, 52, 12, 43],
+    rig: [[[MID, 60], [MID, 22]]],
+    front: (t) => {
+      const close = pulse(t, 0.06, 0.44, 0.54, 0.94);
+      const body = trunk([MID, 88.5]);
+      const arms = both((s): Arm => ({ hand: mixP(polar(shoulderJoint(body, s), 26.5, s * 92), [MID + s * 2.6, body.shoulder[1] + 9], close), elbow: mixP(polar(shoulderJoint(body, s), 13.6, s * 84), plus(shoulderJoint(body, s), s * 3.5, 9), close) }));
+      return { ...body, legs: SEATED_FRONT, arms, levers: both((s) => { const [x, y] = arms[s === 1 ? 1 : 0].hand; return [[MID, 22], [x, 22], [x, y + 5]] as P[]; }) };
+    },
+  },
+  {
+    id: "machine-hip-abduction",
+    seconds: 2.8,
+    box: [-10, 30, 100, 96],
+    still: [0, 0.45],
+    crate: [26, 94.5, 28],
+    back: [33, 42, 14, 53],
+    front: (t) => hipMachine(pulse(t, 0.06, 0.4, 0.52, 0.94), 1),
+  },
+  {
+    id: "machine-hip-adduction",
+    seconds: 2.8,
+    box: [-10, 30, 100, 96],
+    still: [0, 0.45],
+    crate: [26, 94.5, 28],
+    back: [33, 42, 14, 53],
+    front: (t) => hipMachine(1 - pulse(t, 0.06, 0.4, 0.52, 0.94), -1),
+  },
 ];
 
 const n = (v: number) => String(Math.round(v * 10) / 10);
@@ -2969,6 +3304,8 @@ function figure(poses: Solved[], seconds: number): string {
     dumbbells > 1 ? dumbbell(1) : "",
     bells > 1 ? bell(1) : "",
     poses[0]!.sled ? limb((p) => line(...p.sled!), 3.4, INK) : "",
+    poses[0]!.lever ? limb((p) => line(...p.lever!), 2, INK) : "",
+    poses[0]!.cushion ? limb((p) => line(...p.cushion!), 6.4, WOOD) : "",
     arm(1),
     leg(1),
     cable(true),
@@ -3060,7 +3397,10 @@ function frontFigure(poses: SolvedFront[], seconds: number): string {
     const list = poses.map((p) => ((p.behind ?? 0) === behind ? "1" : "0"));
     return new Set(list).size === 1 ? (list[0] === "1" ? held : "") : `<g opacity="${list[0]}">${animate("opacity", list)}${held}</g>`;
   };
+  const levers = (poses[0]!.levers ?? []).map((_, i) => limb((p) => line(...p.levers![i]!), 2, INK)).join("");
+  const pads = (poses[0]!.pads ?? []).map((_, i) => circle((p) => p.pads![i]!, 3.4, WOOD)).join("");
   return [
+    levers,
     shown(1),
     leg(0),
     leg(1),
@@ -3068,6 +3408,7 @@ function frontFigure(poses: SolvedFront[], seconds: number): string {
     limb((p) => line(p.shoulder, mixP(p.shoulder, p.head, 0.6)), 4.2, PAPER),
     area((p) => [corner(p, -1, true), corner(p, 1, true), corner(p, 1, false), corner(p, -1, false)], 7, SHIRT),
     circle((p) => p.head, 5.4, PAPER),
+    pads,
     shown(0),
   ].join("");
 }
@@ -3084,10 +3425,11 @@ const machinery = ({ towers = [], pulleys = [] }: Pick<Drawing, "towers" | "pull
   towers.map(([x, top]) => `<rect x="${x}" y="${top}" width="8" height="${n(GROUND + 0.6 - top)}" rx="1" fill="${PAPER}" stroke="${INK}" stroke-width="${PEN}"/><path d="${[88, 93, 98, 103, 108, 113].map((y) => `M${x + 2.4} ${y}h3.2`).join("")}" stroke="${INK}" stroke-width="3"/>`).join("") +
   pulleys.map(([px, py]) => `<circle cx="${px}" cy="${py}" r="3" fill="${PAPER}" stroke="${INK}" stroke-width="1.4"/>`).join("");
 const cushion = (ps: P[]) => [[INK, 6.4], [WOOD, 6.4 - 2 * PEN]].map(([color, w]) => `<path d="${line(...ps)}" stroke="${color}" stroke-width="${w}"/>`).join("");
-const floor = ({ box: [x, , w], crate, back, rig, grip, towers, pulleys, rest }: Omit<Drawing, "pose">) =>
+const floor = ({ box: [x, , w], crate, back, rig, grip, towers, pulleys, rest, wheel }: Omit<Drawing, "pose">) =>
   machinery({ towers, pulleys }) +
   (rig ?? []).map((ps) => `<path d="${line(...ps)}" stroke="${INK}" stroke-width="2"/>`).join("") +
   (grip ? `<circle cx="${grip[0]}" cy="${grip[1]}" r="2.6" fill="${INK}"/>` : "") +
+  (wheel ? `<circle cx="${wheel[0]}" cy="${wheel[1]}" r="10" fill="${PAPER}" stroke="${INK}" stroke-width="2"/><circle cx="${wheel[0]}" cy="${wheel[1]}" r="2" fill="${INK}"/>` : "") +
   (rest ? cushion(rest) : "") +
   (back ? `<rect x="${back[0]}" y="${back[1]}" width="${back[2]}" height="${back[3]}" rx="1" fill="${WOOD}" stroke="${INK}" stroke-width="${PEN}"/>` : "") +
   (crate ? `<rect x="${crate[0]}" y="${crate[1]}" width="${crate[2]}" height="${n(GROUND + 0.6 - crate[1])}" rx="1" fill="${WOOD}" stroke="${INK}" stroke-width="${PEN}"/>` : "") +
