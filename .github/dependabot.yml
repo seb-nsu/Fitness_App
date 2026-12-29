@@ -1,0 +1,23 @@
+# Hält GitHub Actions und die Pakete dieses Repos aktuell.
+# Einmal im Monat, je Bereich alles in einem Pull Request.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: monthly
+    groups:
+      actions:
+        patterns: ["*"]
+
+  # Das Lockfile im Hauptordner gilt für shared/, player/ und studio/ (pnpm-Workspace).
+  - package-ecosystem: npm
+    directory: "/"
+    schedule:
+      interval: monthly
+    groups:
+      pakete:
+        patterns: ["*"]
+      sicherheit:
+        applies-to: security-updates
+        patterns: ["*"]
