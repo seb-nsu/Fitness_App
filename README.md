@@ -78,3 +78,7 @@ Phase 0 (Player) abgeschlossen und auf GitHub Pages. Phase 1 (Studio-Gerüst, Da
 ### Paket erzeugen (seit Phase 4)
 
 Reiter „Paket“: Ort, Zeitfenster und Anzahl wählen → „Generieren“. Einzelne Workouts „Sperren“ oder „Tauschen“, „Neu würfeln“ behält gesperrte. „Paket speichern und Link kopieren“ legt `pakete/<id>.json` und `pakete/details/<id>.json` im Datenordner ab und kopiert den Player-Link. Gleicher Seed und gleiche Eingaben ergeben dasselbe Paket. Die Begründung je Workout bleibt im Studio.
+
+## Lizenz
+
+Der eigene Code steht unter der [MIT-Lizenz](LICENSE). Sie gilt nicht für die übernommenen Übungsdaten in `data/`: MoveKit steht unter CC BY 4.0, Free Exercise DB unter der Unlicense. Quellen und Namensnennung stehen in [CREDITS.md](CREDITS.md).
