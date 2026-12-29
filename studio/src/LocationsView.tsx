@@ -15,6 +15,8 @@ import {
   type PreferencesFile,
 } from "@fitcore/shared/profile";
 import type { FileLoad } from "./profile.ts";
+import { useErrorsAfterLeaving } from "./errors.ts";
+import { Loading } from "./States.tsx";
 
 // Edit orte.json: equipment, weights, pairs, preferences and options per location.
 // Changes stay in a draft until "Speichern".
@@ -40,7 +42,7 @@ export function LocationsView(props: {
 }) {
   const { canWrite, locations, onSave } = props;
   if (!canWrite) return <section className="card">Erst im Reiter „Training“ den Datenordner wählen und einrichten. Die Orte werden dort gespeichert.</section>;
-  if (!locations) return <section className="card muted">Lade Orte …</section>;
+  if (!locations) return <Loading what="Orte" />;
   if (locations.state === "invalid")
     return (
       <p className="banner error" role="alert">
@@ -93,6 +95,9 @@ function Editor(props: {
 
   const dirty = JSON.stringify(draft) !== JSON.stringify(saved);
   const valid = locationsFileSchema.safeParse(draft);
+  const { errors: shownErrors, reveal } = useErrorsAfterLeaving(
+    draft.locations.some((l) => !l.name.trim()) ? ["Jeder Ort braucht einen Namen."] : valid.success ? [] : [`Bitte prüfen: ${valid.error.issues[0]?.message}`],
+  );
   const loc = draft.locations.find((l) => l.id === current) ?? draft.locations[0]!;
 
   const update = (next: Location) => setDraft({ ...draft, locations: draft.locations.map((l) => (l.id === loc.id ? next : l)) });
@@ -149,7 +154,11 @@ function Editor(props: {
             </button>
           </div>
         </div>
-        {!valid.success && <p className="warn">Bitte prüfen: {valid.error.issues[0]?.message}</p>}
+        {shownErrors.map((e) => (
+          <p key={e} className="warn" role="alert">
+            {e}
+          </p>
+        ))}
       </section>
 
       {draft.locations.length > 0 && (
@@ -157,7 +166,7 @@ function Editor(props: {
           <section className="card">
             <div className="field">
               <label htmlFor="loc-name">Name</label>
-              <input id="loc-name" type="text" value={loc.name} maxLength={40} onChange={(e) => update({ ...loc, name: e.target.value })} />
+              <input id="loc-name" type="text" value={loc.name} maxLength={40} onChange={(e) => update({ ...loc, name: e.target.value })} onBlur={reveal} aria-invalid={shownErrors.length > 0 && !loc.name.trim()} />
             </div>
             {loc.note && <p className="muted">{loc.note}</p>}
 
@@ -278,13 +287,16 @@ function WeightsInput({ value, onCommit }: { value: number[] | undefined; onComm
         className="weights"
         placeholder="kg, noch offen"
         value={text}
-        onChange={(e) => setText(e.target.value)}
+        onChange={(e) => {
+          setText(e.target.value);
+          if (bad !== null && parseWeights(e.target.value).ok) setBad(null);
+        }}
         onBlur={commit}
         onKeyDown={(e) => e.key === "Enter" && commit()}
         aria-invalid={bad !== null}
       />{" "}
       <span className="muted small">kg</span>
-      {bad && <span className="warn small"> „{bad}“ ist kein Gewicht</span>}
+      {bad && <span className="warn small"> „{bad}“ ist kein Gewicht. Das Feld ist noch nicht übernommen.</span>}
     </span>
   );
 }
@@ -303,7 +315,7 @@ function Summary({ loc, prefs, exercises }: { loc: Location; prefs: PreferencesF
     }
     return { ok, needPair, byOption };
   }, [exercises, loc, prefs]);
-  if (!stats) return <p className="muted">Lade Übungen …</p>;
+  if (!stats) return <p className="muted">Die Zahl der möglichen Übungen erscheint, sobald der Übungskatalog geladen ist.</p>;
   const openWeights = loc.equipment.filter((e) => WEIGHTED_EQUIPMENT.includes(e.key) && (e.weightsKg ?? []).length === 0);
   return (
     <div>

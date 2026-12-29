@@ -24,6 +24,7 @@ import {
   saveHandle,
   type FolderRole,
 } from "./handles.ts";
+import { LoadError, Loading, SlowHint, useSlow } from "./States.tsx";
 import { ExerciseBrowser } from "./ExerciseBrowser.tsx";
 import { LocationsView } from "./LocationsView.tsx";
 import { PackageView } from "./PackageView.tsx";
@@ -80,6 +81,7 @@ function Studio() {
   const [data, setData] = useState<FolderSlot>(EMPTY);
   const [inbox, setInbox] = useState<FolderSlot>(EMPTY);
   const [dataState, setDataState] = useState<DataFolderState | null>(null);
+  const [readError, setReadError] = useState<string | null>(null);
   const [loaded, setLoaded] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -103,6 +105,17 @@ function Studio() {
 
   const refreshData = useCallback(async (handle: FileSystemDirectoryHandle) => {
     const folder = new HandleFolder(handle);
+    setReadError(null);
+    try {
+      return await readData(folder);
+    } catch (e) {
+      // Without this the views would stay on "Lade …" or look empty.
+      setReadError(errorText(e));
+      throw e;
+    }
+  }, []);
+
+  async function readData(folder: HandleFolder) {
     const state = await inspectDataFolder(folder);
     setDataState(state);
     if (state === "ready") {
@@ -122,7 +135,7 @@ function Studio() {
       setPrefsProblem(null);
     }
     return state;
-  }, []);
+  }
 
   const importing = useRef(false);
   const runImport = useCallback(
@@ -310,6 +323,24 @@ function Studio() {
   const dataFolder = useMemo(() => (data.handle && data.granted ? new HandleFolder(data.handle) : null), [data.handle, data.granted]);
   useEffect(() => applyDesign(activeSettings.design), [activeSettings.design]);
 
+  // Until all files are read, the views show "Lade …" or the read error instead of an empty state.
+  const starting = !loaded && !ready;
+  const reading = ready && !(history && locations && settings);
+  const gate =
+    readError && data.granted ? (
+      <LoadError
+        title="Der Datenordner ließ sich nicht vollständig lesen."
+        reason={readError}
+        help="Ist die Datei gesperrt oder noch nicht aus OneDrive geladen? Danach noch einmal versuchen."
+        action="Noch einmal versuchen"
+        onAction={() => data.handle && refreshData(data.handle).catch(() => undefined)}
+      />
+    ) : starting || reading ? (
+      <Loading what="Datenordner" />
+    ) : null;
+  const catalogError = catalog && !catalog.ok ? catalog.error : null;
+  const importSlow = useSlow(busy);
+
   const needsPermission = (data.handle && !data.granted) || (inbox.handle && !inbox.granted);
 
   return (
@@ -366,12 +397,16 @@ function Studio() {
         />
       )}
 
-      {view === "package" && (
+      {gate && view !== "exercises" && gate}
+
+      {view === "package" && !gate && (
         <PackageView
           canWrite={ready}
           data={ready ? dataFolder : null}
           exercises={catalog?.ok ? catalog.catalog.exercises : null}
+          catalogError={catalogError}
           locations={locations?.state === "ok" ? locations.data.locations : []}
+          locationsProblem={locations?.state === "invalid" ? locations.reason : null}
           prefs={prefs}
           settings={activeSettings}
           history={history?.entries ?? NO_ENTRIES}
@@ -379,7 +414,7 @@ function Studio() {
         />
       )}
 
-      {view === "stats" && (
+      {view === "stats" && !gate && (
         <StatsView
           canRead={ready}
           data={ready ? dataFolder : null}
@@ -389,9 +424,9 @@ function Studio() {
         />
       )}
 
-      {view === "settings" && <SettingsView canWrite={ready} settings={settings} onSave={storeSettings} />}
+      {view === "settings" && !gate && <SettingsView canWrite={ready} settings={settings} onSave={storeSettings} />}
 
-      {view === "locations" && (
+      {view === "locations" && !gate && (
         <LocationsView
           canWrite={ready}
           locations={locations}
@@ -465,6 +500,7 @@ function Studio() {
               {busy ? "Lese ein …" : "Jetzt einlesen"}
             </button>
           </div>
+          {importSlow && <SlowHint />}
           {report && <ImportSummary report={report} />}
         </section>
       )}
@@ -553,7 +589,7 @@ function HistoryTable({ history }: { history: HistoryLoad }) {
     <section className="card">
       <h2>Historie</h2>
       {history.entries.length === 0 ? (
-        <p className="muted">Noch keine Trainings.</p>
+        <p className="muted">Noch keine Trainings. Auf dem iPhone nach dem Training „Ergebnis teilen“ und im Eingangsordner sichern, dann hier „Jetzt einlesen“.</p>
       ) : (
         <table>
           <thead>

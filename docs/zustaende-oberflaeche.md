@@ -30,18 +30,20 @@ Vorbild: [nexu-io/opengame](https://github.com/nexu-io/opengame), `library/desig
 
 ## Kleine Lücken
 
+Alle zehn sind in diesem Zug behoben und im Browser nachgeprüft.
+
 | Nr. | Lücke | Beobachtet | Stand |
 |---|---|---|---|
-| 1 | Laden ohne Ende und ohne Hinweis | Hängt eine Datei (z. B. OneDrive), steht dauerhaft „Lade …“. Beim Start steht in den Reitern sogar „Erst den Datenordner wählen“, obwohl er gewählt ist | offen |
-| 2 | Lesefehler sieht wie „leer“ oder „lädt“ aus | Ist `historie/` nicht lesbar, sagt die Statistik „Noch keine Trainings“, Orte und Einstellungen laden für immer. Bei ungültiger `orte.json` sagt „Paket“, man solle Orte anlegen | offen |
-| 3 | Fehlender Übungskatalog | „Übungen“ zeigt eine englische Browsermeldung ohne Ausweg, „Paket“ lädt für immer | offen |
-| 4 | Feld „Seed“ lässt sich nicht leeren | Beim Löschen springt sofort ein neuer Zufallswert hinein | offen |
-| 5 | Formularfehler zum falschen Zeitpunkt und auf Englisch | Orte und Workout-Editor melden schon beim Tippen „Too small: expected string to have >=1 characters“; Einstellungen melden falsche Zahlen erst beim Speichern und nicht am Feld | offen |
-| 6 | Falsche Gewichte gehen still verloren | „4 abc“ und „Speichern“ meldet „Orte gespeichert“, ohne die Gewichte. Der Fehler bleibt stehen, auch wenn der Text schon stimmt | offen |
-| 7 | Leere Listen ohne nächsten Schritt | Suche ohne Treffer zeigt nur die Tabellenköpfe; Historie und Ergebnisliste sagen nicht, wie etwas hineinkommt | offen |
-| 8 | Lange Wörter sprengen das Layout | Name ohne Leerzeichen läuft aus der Karte, im Player verschwindet dabei die Vorgabe (Wdh, kg); Historie 468 px zu breit | offen |
-| 9 | Player verwirft falsche Eingaben still | Zeit „12.3“ oder Gewicht „12kg“: Ergebnis wird ohne diesen Wert gespeichert, ohne Meldung | offen |
-| 10 | Player meldet „gespeichert“, obwohl der Speicher voll ist | Paket wäre nach dem Schließen weg | offen |
+| 1 | Laden ohne Ende und ohne Hinweis | Hängt eine Datei (z. B. OneDrive), steht dauerhaft „Lade …“. Beim Start steht in den Reitern sogar „Erst den Datenordner wählen“, obwohl er gewählt ist | behoben: „Lade Datenordner …“, nach 15 s Hinweis mit Ausweg (`studio/src/States.tsx`) |
+| 2 | Lesefehler sieht wie „leer“ oder „lädt“ aus | Ist `historie/` nicht lesbar, sagt die Statistik „Noch keine Trainings“, Orte und Einstellungen laden für immer. Bei ungültiger `orte.json` sagt „Paket“, man solle Orte anlegen | behoben: eigene Fehlerkarte mit Grund und „Noch einmal versuchen“ |
+| 3 | Fehlender Übungskatalog | „Übungen“ zeigt eine englische Browsermeldung ohne Ausweg, „Paket“ lädt für immer | behoben: Fehlerkarte mit Grund und „Seite neu laden“ |
+| 4 | Feld „Seed“ lässt sich nicht leeren | Beim Löschen springt sofort ein neuer Zufallswert hinein | behoben: Zufallswert erst nach Verlassen des Feldes |
+| 5 | Formularfehler zum falschen Zeitpunkt und auf Englisch | Orte und Workout-Editor melden schon beim Tippen „Too small: expected string to have >=1 characters“; Einstellungen melden falsche Zahlen erst beim Speichern und nicht am Feld | behoben: Meldung am Feld nach dem Verlassen, verschwindet beim Korrigieren, Texte deutsch |
+| 6 | Falsche Gewichte gehen still verloren | „4 abc“ und „Speichern“ meldet „Orte gespeichert“, ohne die Gewichte. Der Fehler bleibt stehen, auch wenn der Text schon stimmt | behoben: Meldung sagt, dass das Feld nicht übernommen ist, und verschwindet beim Korrigieren. „Speichern“ sperrt sie nicht |
+| 7 | Leere Listen ohne nächsten Schritt | Suche ohne Treffer zeigt nur die Tabellenköpfe; Historie und Ergebnisliste sagen nicht, wie etwas hineinkommt | behoben |
+| 8 | Lange Wörter sprengen das Layout | Name ohne Leerzeichen läuft aus der Karte, im Player verschwindet dabei die Vorgabe (Wdh, kg); Historie 468 px zu breit | behoben: Umbruch, 0 px zu breit |
+| 9 | Player verwirft falsche Eingaben still | Zeit „12.3“ oder Gewicht „12kg“: Ergebnis wird ohne diesen Wert gespeichert, ohne Meldung | behoben: Meldung am Feld, Speichern erst mit gültiger oder leerer Eingabe |
+| 10 | Player meldet „gespeichert“, obwohl der Speicher voll ist | Paket wäre nach dem Schließen weg | behoben: Meldung, dass das Paket nicht gespeichert ist |
 
 ## Größere Lücken (nur Vorschlag, nicht umgesetzt)
 

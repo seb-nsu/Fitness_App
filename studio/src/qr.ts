@@ -20,12 +20,17 @@ export function planQr(text: string, maxVersion = MAX_QR_VERSION): QrPlan {
   return { ok: true, version: qr.version, size: qr.modules.size, modules: qr.modules.data };
 }
 
-/** Draws the code on a canvas (no data: URL needed, the CSP allows only own images). */
-export function drawQr(canvas: HTMLCanvasElement, plan: Extract<QrPlan, { ok: true }>, scale = 6): void {
+/** Screen size of one module in CSS pixels. */
+const MODULE_CSS_PX = 4;
+
+/** Draws the code on a canvas (no data: URL needed, the CSP allows only own images). Every module gets the same whole number of screen pixels: uneven ones are hard to scan. */
+export function drawQr(canvas: HTMLCanvasElement, plan: Extract<QrPlan, { ok: true }>, ratio = window.devicePixelRatio || 1): void {
+  const scale = Math.max(1, Math.round(MODULE_CSS_PX * ratio));
   const quiet = 4;
   const px = (plan.size + quiet * 2) * scale;
   canvas.width = px;
   canvas.height = px;
+  canvas.style.width = `${px / ratio}px`;
   const ctx = canvas.getContext("2d");
   if (!ctx) return;
   ctx.fillStyle = "#fff";

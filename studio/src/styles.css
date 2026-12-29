@@ -155,7 +155,7 @@ button.swatch[aria-pressed="true"] { border-color: var(--text); }
 .saved .ok { color: var(--ok); }
 .saved textarea { width: 100%; font: 0.8rem Consolas, monospace; color: var(--text); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 8px; overflow-wrap: anywhere; }
 .grid-form > select, .grid-form > input[type="text"] { justify-self: start; }
-.qr canvas { width: 280px; height: 280px; image-rendering: pixelated; border-radius: 8px; }
+.qr canvas { max-width: none; height: auto; image-rendering: pixelated; border-radius: 8px; }
 
 /* Phase 6: Statistik */
 .tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 12px 0 16px; }
@@ -198,3 +198,15 @@ button.pick { color: var(--text); text-align: left; white-space: normal; padding
 details.ai summary { cursor: pointer; }
 textarea.answer { width: 100%; font: 0.85rem Consolas, monospace; color: var(--text); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 8px; margin: 8px 0; }
 .report .ok { color: var(--ok); }
+
+/* Zustände: lädt, leer, Fehler, Extremfall */
+.slow-hint { display: block; margin-top: 8px; }
+.load-error { color: var(--bad); }
+.no-hits { padding: 24px 20px; display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
+.num { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.app > .banner.error { position: sticky; top: 8px; z-index: 10; background: var(--card); }
+.card, .banner { min-width: 0; overflow-wrap: anywhere; }
+.card.list { overflow-wrap: normal; }
+td { overflow-wrap: anywhere; }
+td.nowrap { overflow-wrap: normal; }
+nav.tabs { flex-wrap: wrap; }

@@ -1,7 +1,9 @@
 import { z } from "zod";
+import de from "zod/v4/locales/de.js";
 
 // No code generation: the player's CSP forbids eval, and Zod would otherwise probe with new Function().
-z.config({ jitless: true });
+// Messages in German: the studio and the player show them.
+z.config({ jitless: true, ...de() });
 
 // Schemas follow docs/Datenformate.md. Package fields use short keys to keep the link short.
 // All text fields are capped: package and result data are untrusted input.

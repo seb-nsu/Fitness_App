@@ -54,6 +54,11 @@ export function App() {
     try {
       const next = await decodePackage(data);
       const outcome = importPackage(next, { force: source === "paste" });
+      if (outcome === "not-stored") {
+        setPkg(next);
+        setScreen({ name: "list" });
+        setNotice({ kind: "error", text: "Paket geöffnet, aber nicht gespeichert: Der Speicher ist voll oder gesperrt. Nach dem Schließen ist es weg; dann den Link noch einmal öffnen." });
+      }
       if (outcome === "new") {
         setPkg(next);
         setScreen({ name: "list" });

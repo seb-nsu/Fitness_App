@@ -51,7 +51,7 @@ export function ResultsView(props: { onBack: () => void; onChange: () => void })
       </button>
       <h1>Ergebnisse</h1>
       <p className="muted small">„Teilen“ öffnet das iOS-Teilen-Menü. Dort „In Dateien sichern“ und den Ordner FITCORE-Eingang (iCloud Drive oder OneDrive) wählen.</p>
-      {sorted.length === 0 && <p>Noch keine Ergebnisse.</p>}
+      {sorted.length === 0 && <p>Noch keine Ergebnisse. Nach einem Training auf „Training beenden“ tippen, dann steht das Ergebnis hier zum Teilen.</p>}
       <ul className="results">
         {sorted.map(({ result: r, sentAt }) => (
           <li key={r.id} className={sentAt ? "sent" : "open"}>
