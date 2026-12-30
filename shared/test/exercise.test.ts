@@ -197,6 +197,26 @@ describe("Übungskatalog data/uebungen/uebungen.json", () => {
     expect(built.exercises.find((e) => e.id === "push-up")?.cueDe).toBeTruthy();
   });
 
+  it("lässt unpassende Anleitungen der Free Exercise DB weg", () => {
+    for (const [id, c] of Object.entries(input.corrections)) {
+      if (c.fedb !== false) continue;
+      const e = built.exercises.find((x) => x.id === id)!;
+      expect(e.instructionsEn, id).toBeUndefined();
+      expect(e.imagesFedb, id).toBeUndefined();
+      expect(e.source.map((s) => s.dataset), id).toEqual(["movekit"]);
+      expect(e, id).not.toHaveProperty("fedb");
+    }
+    expect(built.exercises.find((e) => e.id === "cable-bench-press")?.instructionsEn).toBeUndefined();
+    expect(built.exercises.find((e) => e.id === "push-up")?.instructionsEn).toBeDefined();
+  });
+
+  it("markiert Bodenübungen an Geräten, aber nicht die im Stand", () => {
+    const floor = (id: string) => built.exercises.find((e) => e.id === id)?.floor;
+    expect(floor("suspension-high-plank")).toBe(true);
+    expect(floor("z-press")).toBe(true);
+    expect(floor("bodyweight-hip-abduction")).toBe(false);
+  });
+
   it("enthält keine persönlichen Angaben", () => {
     for (const e of built.exercises) {
       expect(e).not.toHaveProperty("preference");

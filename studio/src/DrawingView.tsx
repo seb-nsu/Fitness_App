@@ -8,6 +8,7 @@ export function DrawingView({ drawing, name }: { drawing: Drawing; name: string 
     <figure className="drawing">
       <img src={moving ? drawing.moving : drawing.still} alt={`Strichzeichnung: ${name}`} />
       <figcaption>
+        {drawing.hint && <p>Nicht zu sehen: {drawing.hint}</p>}
         <button className="link" onClick={() => setMoving(!moving)}>
           {moving ? "Anhalten" : "Bewegung zeigen"}
         </button>

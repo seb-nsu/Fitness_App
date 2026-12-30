@@ -33,6 +33,22 @@ describe("Strichzeichnungen", () => {
     expect(execFileSync(process.execPath, [resolve(root, "tools/strichzeichnungen.ts"), "--check"], { encoding: "utf8" })).toContain("aktuell");
   });
 
+  it("gleich aussehende Zeichnungen haben je einen eigenen Hinweis", () => {
+    const groups = new Map<string, string[]>();
+    for (const id of drawnIds()) {
+      const picture = readFileSync(resolve(dir, `${id}.svg`), "utf8").replace(/<title>.*?<\/title>/s, "").replace(/ aria-label="[^"]*"/, "");
+      groups.set(picture, [...(groups.get(picture) ?? []), id]);
+    }
+    const shared = [...groups.values()].filter((ids) => ids.length > 1);
+    expect(shared.length).toBeGreaterThan(0);
+    for (const ids of shared) {
+      const hints = ids.map((id) => drawingOf(id)?.hint);
+      expect(hints.every(Boolean), ids.join(", ")).toBe(true);
+      expect(new Set(hints).size, ids.join(", ")).toBe(ids.length);
+    }
+    expect(Object.keys(JSON.parse(readFileSync(resolve(dir, "hinweise.json"), "utf8"))).sort()).toEqual(shared.flat().sort());
+  });
+
   it("Filter „mit Zeichnung“", () => {
     expect(filterExercises(list, { ...EMPTY_FILTER, onlyDrawn: true }).map((e) => e.id).sort()).toEqual(drawnIds().sort());
   });

@@ -19,7 +19,7 @@ pnpm build:uebungen -- --check   # nur prüfen, ob die Datei aktuell ist
 |---|---|
 | `auswahl.json` | Welche movekit-Übungen übernommen werden: erlaubtes Equipment, Ausschlüsse mit Grund, Ausnahmen (`include`) |
 | `eigene.json` | Eigene Übungen (`own-…`), z. B. Double Unders, Slider, Burpee-Varianten, Kettlebell-Varianten |
-| `korrekturen.json` | Pro Übungs-ID Felder, die die Regelwerte überschreiben (z. B. `"floor": true`, `"cueDe": "…"`, `"reviewed": true`) |
+| `korrekturen.json` | Pro Übungs-ID Felder, die die Regelwerte überschreiben (z. B. `"floor": true`, `"cueDe": "…"`, `"reviewed": true`). `"fedb": false` lässt eine unpassende Anleitung der Free Exercise DB weg |
 
 ## Wie der Katalog entsteht
 
