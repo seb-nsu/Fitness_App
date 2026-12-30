@@ -11,7 +11,7 @@ import {
   type HistoryEntry,
   type Package,
 } from "@fitcore/shared";
-import type { Folder } from "./folder.ts";
+import { FileTooLargeError, type Folder } from "./folder.ts";
 
 // The data folder: marker file, packages and history. Everything is plain JSON so it can live in a private Git repo.
 
@@ -45,6 +45,14 @@ export interface HistoryLoad {
   problems: { file: string; reason: string }[];
 }
 
+/** Why a history file is missing from the list, for people. */
+function readProblem(error: unknown): string {
+  if (error instanceof SyntaxError) return "Die Datei ist beschädigt (kein gültiges JSON).";
+  if (error instanceof FileTooLargeError) return `Die Datei ist zu groß (${Math.ceil(error.size / 1024)} KB, erlaubt ${error.maxBytes / 1024} KB).`;
+  const detail = error instanceof Error ? error.message : String(error);
+  return `Die Datei ließ sich nicht öffnen. Ist sie gesperrt oder noch nicht aus OneDrive geladen? (${detail})`;
+}
+
 /** Reads historie/<yyyy>/*.json, newest first. Broken files are listed, not thrown. */
 export async function loadHistory(data: Folder): Promise<HistoryLoad> {
   const result: HistoryLoad = { entries: [], problems: [] };
@@ -59,9 +67,9 @@ export async function loadHistory(data: Folder): Promise<HistoryLoad> {
       try {
         const parsed = historyEntrySchema.safeParse(JSON.parse(await dir.readText(name, MAX_HISTORY_FILE_BYTES)));
         if (parsed.success) result.entries.push(parsed.data);
-        else result.problems.push({ file, reason: "Schema-Prüfung fehlgeschlagen" });
+        else result.problems.push({ file, reason: `Der Inhalt ist kein gültiges FITCORE-Training (Feld: ${parsed.error.issues[0]?.path.join(".") || "ganze Datei"}).` });
       } catch (error) {
-        result.problems.push({ file, reason: error instanceof Error ? error.message : String(error) });
+        result.problems.push({ file, reason: readProblem(error) });
       }
     }
   }
