@@ -96,7 +96,11 @@ export const ownExercisesSchema = z.object({ v: z.literal(1), exercises: z.array
 export const correctionSchema = exerciseSchema
   .omit({ id: true, source: true })
   .partial()
-  .extend({ note: z.string().optional() });
+  .extend({
+    note: z.string().optional(),
+    /** false: the crosswalk hit describes another movement, take neither its text nor its source. */
+    fedb: z.literal(false).optional(),
+  });
 export type Correction = z.infer<typeof correctionSchema>;
 export const correctionsSchema = z.object({ v: z.literal(1), corrections: z.record(z.string(), correctionSchema) });
 
@@ -334,7 +338,7 @@ export function buildCatalog(input: BuildInput, sources: ExerciseCatalog["source
     const ps = [...new Set(x.movementPattern.map(mapPattern))];
     const equipment = normalizeEquipment(x.equipment.map(mapEquipmentName));
     const difficulty = mapDifficulty(x.difficulty);
-    const f = fedbFields(fedbFor(x.slug, input.crosswalk, fedb));
+    const f = fedbFields(input.corrections[x.slug]?.fedb === false ? undefined : fedbFor(x.slug, input.crosswalk, fedb));
     const base = dropUndefined({
       id: x.slug,
       nameDe: de.name,
@@ -415,8 +419,9 @@ function pickLinks(c: Correction | undefined): Correction | undefined {
 
 function applyCorrection(e: Exercise, c: Correction | undefined, skip: (keyof Correction)[]): Exercise {
   if (!c) return e;
-  const { note: _note, ...fields } = c;
+  const { note: _note, fedb: _fedb, ...fields } = c;
   void _note;
+  void _fedb;
   const patch = Object.fromEntries(Object.entries(fields).filter(([k, v]) => v !== undefined && !skip.includes(k as keyof Correction)));
   const next = { ...e, ...patch } as Exercise;
   if (patch.equipment) next.equipment = normalizeEquipment(next.equipment);

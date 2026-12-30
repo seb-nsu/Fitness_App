@@ -218,3 +218,6 @@ nav.tabs { flex-wrap: wrap; }
 .drawing { margin: 0 0 12px; }
 .drawing img { display: block; width: 100%; height: 240px; object-fit: contain; background: #fdfcf8; border-radius: 8px; }
 .drawing figcaption { margin-top: 4px; font-size: 0.85rem; }
+.block .drawing { margin: 6px 0 10px; }
+button.show-drawing { display: inline; padding: 0; border: none; border-radius: 2px; color: inherit; text-align: left; white-space: normal; text-decoration: underline dotted; text-underline-offset: 3px; }
+button.show-drawing:hover, button.show-drawing[aria-expanded="true"] { color: var(--accent); }

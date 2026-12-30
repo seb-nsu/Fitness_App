@@ -1,4 +1,6 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { Fragment, useEffect, useMemo, useRef, useState } from "react";
+import { DrawingView } from "./DrawingView.tsx";
+import { drawingOf } from "./drawings.ts";
 import { drawQr, planQr } from "./qr.ts";
 import { buildLink, shortWorkoutId, type Block, type HistoryEntry, type Item, type Package } from "@fitcore/shared";
 import type { Exercise } from "@fitcore/shared/exercise";
@@ -56,17 +58,37 @@ export function blockTitle(b: Block): string {
   return b.rounds ? `${base} · ${b.rounds} Runden` : base;
 }
 
-function ItemLine({ x }: { x: Item }) {
+/** Names open the line drawing below the item. Without a drawing the name stays plain text. */
+function ItemLine({ x, exerciseId, altIds }: { x: Item; exerciseId?: string; altIds: readonly string[] }) {
+  const [open, setOpen] = useState<string | null>(null);
+  const shown = [{ id: exerciseId, n: x.n }, ...(x.alt ?? []).map((a, i) => ({ id: altIds[i], n: a.n }))].find((e) => e.id !== undefined && e.id === open);
+  const drawing = shown?.id ? drawingOf(shown.id) : undefined;
+  const name = (id: string | undefined, n: string) =>
+    id && drawingOf(id) ? (
+      <button className="show-drawing" aria-expanded={open === id} title="Zeichnung zeigen" onClick={() => setOpen(open === id ? null : id)}>
+        {n}
+      </button>
+    ) : (
+      n
+    );
   return (
     <li>
-      <span className="amount">{amount(x)}</span> {x.n}
+      <span className="amount">{amount(x)}</span> {name(exerciseId, x.n)}
       {x.kg !== undefined && <span className="tag">{x.kg.toLocaleString("de-DE")} kg</span>}
       {x.cue && <span className="muted small"> · {x.cue}</span>}
       {x.alt && (
         <div className="muted small">
-          Alternativen: {x.alt.map((a) => `${a.n} (${amount(a)}${a.kg !== undefined ? ` · ${a.kg.toLocaleString("de-DE")} kg` : ""})`).join(" / ")}
+          Alternativen:{" "}
+          {x.alt.map((a, i) => (
+            <Fragment key={i}>
+              {i > 0 && " / "}
+              {name(altIds[i], a.n)} ({amount(a)}
+              {a.kg !== undefined && ` · ${a.kg.toLocaleString("de-DE")} kg`})
+            </Fragment>
+          ))}
         </div>
       )}
+      {shown && drawing && <DrawingView key={shown.id} drawing={drawing} name={shown.n} />}
     </li>
   );
 }
@@ -403,9 +425,10 @@ export function PackageView(props: {
                   <div key={bi} className="block">
                     <div className="block-title">{blockTitle(b)}</div>
                     <ul>
-                      {b.x.map((x, xi) => (
-                        <ItemLine key={xi} x={x} />
-                      ))}
+                      {b.x.map((x, xi) => {
+                        const ref = w.refs.find((r) => r.block === bi && r.item === xi);
+                        return <ItemLine key={xi} x={x} exerciseId={ref?.id} altIds={ref?.alt ?? []} />;
+                      })}
                     </ul>
                   </div>
                 ))}
