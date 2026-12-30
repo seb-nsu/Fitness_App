@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { resultFileName } from "@fitcore/shared";
-import { loadPackage, loadResults, markResultSent, type StoredResult } from "./storage.ts";
+import { countBrokenResults, loadPackage, loadResults, markResultSent, type StoredResult } from "./storage.ts";
 import { shareFile, type ShareOutcome } from "./device.ts";
 import { formatClock } from "./timer.ts";
 
@@ -25,6 +25,7 @@ function scoreText(r: StoredResult["result"]): string {
 export function ResultsView(props: { onBack: () => void; onChange: () => void }) {
   const [results, setResults] = useState(() => loadResults());
   const [message, setMessage] = useState<Record<string, string>>({});
+  const broken = countBrokenResults();
   const pkg = loadPackage();
   const nameOf = (r: StoredResult["result"]) =>
     pkg?.id === r.packageId ? (pkg.w.find((w) => w.id === r.workoutId)?.name ?? "Workout") : "Workout aus älterem Paket";
@@ -51,6 +52,12 @@ export function ResultsView(props: { onBack: () => void; onChange: () => void })
       </button>
       <h1>Ergebnisse</h1>
       <p className="muted small">„Teilen“ öffnet das iOS-Teilen-Menü. Dort „In Dateien sichern“ und den Ordner FITCORE-Eingang (iCloud Drive oder OneDrive) wählen.</p>
+      {broken > 0 && (
+        <p className="error" role="alert">
+          {broken === 1 ? "Ein gespeichertes Ergebnis ist" : `${broken} gespeicherte Ergebnisse sind`} beschädigt und {broken === 1 ? "lässt" : "lassen"} sich nicht anzeigen oder teilen. Es wurde nichts
+          gelöscht, alle anderen Ergebnisse stehen hier.
+        </p>
+      )}
       {sorted.length === 0 && <p>Noch keine Ergebnisse. Nach einem Training auf „Training beenden“ tippen, dann steht das Ergebnis hier zum Teilen.</p>}
       <ul className="results">
         {sorted.map(({ result: r, sentAt }) => (
