@@ -8,7 +8,7 @@ Neue Ideen landen hier und werden erst nach Zustimmung umgesetzt.
 | 2 | ~~Kurze Workout-IDs~~ → umgesetzt (Entscheidung 24) | – |
 | 3 | `zod/mini` im Player statt voller Zod-Version | Player-JS 341 KB (104 KB gzip), Zod ist neben React ein großer Teil |
 | 4 | ~~Dependabot für npm und GitHub Actions~~ → umgesetzt in `.github/dependabot.yml` | – |
-| 4a | Typprüfung und Tests auch für Pull Requests in GitHub Actions | Sie laufen bisher nur nach dem Merge auf `main`; Dependabot-PRs kommen sonst ungetestet an |
+| 4a | ~~Typprüfung und Tests auch für Pull Requests in GitHub Actions~~ → umgesetzt in `.github/workflows/tests.yml` | – |
 | 5 | Eigene Subdomain oder Cloudflare Pages für den Player | Alle Pages-Projekte unter `seb-nsu.github.io` teilen Speicher und Service-Worker-Ursprung; außerdem kein `frame-ancestors` per `<meta>` möglich |
 | 6 | ~~Bilder der Free Exercise DB ins Studio holen~~ → verworfen, Rechte an den Fotos ungeklärt; stattdessen eigene Zeichnungen (Entscheidung 25) | – |
 | 7 | Prüfen der Übungen direkt im Studio (Werte ändern, „geprüft“ setzen, schreibt `korrekturen.json`) | Phase 2 prüft über die JSON-Datei; 700 Übungen von Hand sind mühsam |

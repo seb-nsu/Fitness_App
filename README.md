@@ -17,6 +17,7 @@ Rechner plant, Handy spielt ab.
 | `docs/Phase-0-Prompt.md` | Startprompt für die erste Claude-Code-Sitzung |
 | `docs/abnahme-phase-0.md` | Abnahme des Players auf dem iPhone (zum Ankreuzen) |
 | `docs/backlog.md` | Vorschläge, die noch nicht beauftragt sind |
+| `docs/OFFENE-FRAGEN.md` | Getroffene Annahmen, die noch zu bestätigen sind |
 | `shared/` | Typen und Zod-Schemata (Paket, Ergebnis, Studio-Dateien), Paket-Kodierung, Tests |
 | `player/` | iPhone-Player (Vite + React + TS), Service Worker, CSP |
 | `studio/` | Studio am Rechner (Vite + React + TS), Ordnerzugriff, Ergebnis-Import, Tests |
