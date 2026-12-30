@@ -45,11 +45,13 @@ Alle zehn sind in diesem Zug behoben und im Browser nachgeprüft.
 | 9 | Player verwirft falsche Eingaben still | Zeit „12.3“ oder Gewicht „12kg“: Ergebnis wird ohne diesen Wert gespeichert, ohne Meldung | behoben: Meldung am Feld, Speichern erst mit gültiger oder leerer Eingabe |
 | 10 | Player meldet „gespeichert“, obwohl der Speicher voll ist | Paket wäre nach dem Schließen weg | behoben: Meldung, dass das Paket nicht gespeichert ist |
 
-## Größere Lücken (nur Vorschlag, nicht umgesetzt)
+## Größere Lücken
 
-| Nr. | Lücke | Warum nicht klein |
-|---|---|---|
-| 11 | Studio: Beim Wechsel des Reiters gehen ungespeicherte Änderungen verloren (Orte, Einstellungen, erzeugtes Paket) | Entwürfe müssten über die Ansichten hinweg gehalten werden |
-| 12 | Player: „Zurück zum Training“ oder ein Neuladen leert das Ergebnisformular | Der Entwurf müsste in die gespeicherte Sitzung (Datenformat); enthält auch Gesundheitsangaben |
-| 13 | KI-Brücke: Verbietet der Browser die Zwischenablage, gibt es keinen anderen Weg an den Prompt | Braucht eine eigene Textanzeige |
-| 14 | Player: Ein einziges beschädigtes Ergebnis im Speicher lässt die ganze Liste leer erscheinen; das nächste Ergebnis überschreibt sie | Einzeln lesen und Beschädigtes sichern braucht eine Entscheidung zum Umgang damit |
+Nr. 11, 12 und 14 sind seit dem 30.12.2026 behoben, Nr. 13 ist nur ein Vorschlag.
+
+| Nr. | Lücke | Warum nicht klein | Stand |
+|---|---|---|---|
+| 11 | Studio: Beim Wechsel des Reiters gehen ungespeicherte Änderungen verloren (Orte, Einstellungen, erzeugtes Paket) | Entwürfe müssten über die Ansichten hinweg gehalten werden | behoben: Reiter werden nur ausgeblendet (`studio/src/drafts.tsx`). Ein Neuladen der Seite verwirft Entwürfe weiterhin |
+| 12 | Player: „Zurück zum Training“ oder ein Neuladen leert das Ergebnisformular | Der Entwurf müsste in die gespeicherte Sitzung (Datenformat); enthält auch Gesundheitsangaben | behoben: Entwurf liegt in der Sitzung und verschwindet mit ihr (`docs/OFFENE-FRAGEN.md` Nr. 2) |
+| 13 | KI-Brücke: Verbietet der Browser die Zwischenablage, gibt es keinen anderen Weg an den Prompt | Braucht eine eigene Textanzeige | offen |
+| 14 | Player: Ein einziges beschädigtes Ergebnis im Speicher lässt die ganze Liste leer erscheinen; das nächste Ergebnis überschreibt sie | Einzeln lesen und Beschädigtes sichern braucht eine Entscheidung zum Umgang damit | behoben: die übrigen erscheinen, Beschädigtes bleibt gespeichert und wird gemeldet (`docs/OFFENE-FRAGEN.md` Nr. 1) |

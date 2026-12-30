@@ -18,7 +18,7 @@ export class MemoryFolder implements Folder {
   }
 
   async listFiles(): Promise<FileInfo[]> {
-    return [...this.files].map(([name, text]) => ({ name, size: new TextEncoder().encode(text).length })).sort((a, b) => a.name.localeCompare(b.name));
+    return [...this.files.keys()].map((name) => ({ name })).sort((a, b) => a.name.localeCompare(b.name));
   }
   async listFolders(): Promise<string[]> {
     return [...this.folders.keys()].sort();

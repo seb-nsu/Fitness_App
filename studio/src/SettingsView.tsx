@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { workoutKinds } from "@fitcore/shared";
 import { kindLabels } from "@fitcore/shared/generator";
 import {
@@ -14,6 +14,7 @@ import {
   type SettingsFile,
 } from "@fitcore/shared/settings";
 import type { FileLoad } from "./profile.ts";
+import { useDraft } from "./drafts.tsx";
 import { numberError, useErrorsAfterLeaving } from "./errors.ts";
 import { Loading } from "./States.tsx";
 
@@ -76,10 +77,9 @@ export function SettingsView(props: { canWrite: boolean; settings: FileLoad<Sett
 }
 
 function Editor(props: { saved: SettingsFile; isNew: boolean; onSave: (file: SettingsFile) => Promise<void> }) {
-  const [draft, setDraft] = useState<SettingsFile>(props.saved);
+  const [draft, setDraft] = useDraft(props.saved);
   const [problem, setProblem] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
-  useEffect(() => setDraft(props.saved), [props.saved]);
 
   const urlOk = settingsFileSchema.shape.playerUrl.safeParse(draft.playerUrl).success;
   const { errors: urlErrors, reveal: revealUrl } = useErrorsAfterLeaving(urlOk ? [] : ["Bitte eine Adresse mit https:// eingeben"]);

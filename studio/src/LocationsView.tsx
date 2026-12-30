@@ -15,6 +15,7 @@ import {
   type PreferencesFile,
 } from "@fitcore/shared/profile";
 import type { FileLoad } from "./profile.ts";
+import { useDraft } from "./drafts.tsx";
 import { useErrorsAfterLeaving } from "./errors.ts";
 import { Loading } from "./States.tsx";
 
@@ -87,11 +88,10 @@ function Editor(props: {
   onSave: (file: LocationsFile) => Promise<void>;
 }) {
   const { saved, prefs, exercises, onSave } = props;
-  const [draft, setDraft] = useState<LocationsFile>(saved);
+  const [draft, setDraft] = useDraft(saved);
   const [current, setCurrent] = useState(saved.locations[0]!.id);
   const [confirmDelete, setConfirmDelete] = useState(false);
   const [saving, setSaving] = useState(false);
-  useEffect(() => setDraft(saved), [saved]);
 
   const dirty = JSON.stringify(draft) !== JSON.stringify(saved);
   const valid = locationsFileSchema.safeParse(draft);

@@ -3,7 +3,6 @@
 
 export interface FileInfo {
   name: string;
-  size: number;
 }
 
 export interface Folder {
@@ -84,11 +83,8 @@ export class HandleFolder implements Folder {
 
   async listFiles(): Promise<FileInfo[]> {
     const files: FileInfo[] = [];
-    for await (const entry of this.handle.values()) {
-      if (entry.kind !== "file") continue;
-      const file = await (entry as FileSystemFileHandle).getFile();
-      files.push({ name: entry.name, size: file.size });
-    }
+    // Names only: opening the files here would let a single unreadable one fail the whole list.
+    for await (const entry of this.handle.values()) if (entry.kind === "file") files.push({ name: entry.name });
     return files.sort((a, b) => a.name.localeCompare(b.name));
   }
 

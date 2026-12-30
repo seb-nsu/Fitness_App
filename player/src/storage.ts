@@ -9,6 +9,7 @@ const KEY = {
   pkg: `${PREFIX}package`,
   seen: `${PREFIX}seen-packages`,
   results: `${PREFIX}results`,
+  brokenResults: `${PREFIX}results-broken`,
   session: `${PREFIX}session`,
   settings: `${PREFIX}settings`,
 } as const;
@@ -57,23 +58,58 @@ export function importPackage(pkg: Package, { force = false } = {}): ImportOutco
 const storedResultSchema = z.object({ result: resultSchema, sentAt: z.string().nullable() });
 export type StoredResult = z.infer<typeof storedResultSchema>;
 
-export const loadResults = (): StoredResult[] => read(KEY.results, z.array(storedResultSchema)) ?? [];
+// One damaged entry must not hide or overwrite the others. Damaged entries are never deleted:
+// they stay in the list as they are, and a list that is no JSON array at all is set aside
+// before the next write. Annahme, siehe docs/OFFENE-FRAGEN.md Nr. 1.
+function readResults(): { ok: StoredResult[]; broken: unknown[]; unreadable: string | null } {
+  let raw: string | null = null;
+  try {
+    raw = localStorage.getItem(KEY.results);
+    if (raw === null) return { ok: [], broken: [], unreadable: null };
+    const list: unknown = JSON.parse(raw);
+    if (!Array.isArray(list)) return { ok: [], broken: [], unreadable: raw };
+    const ok: StoredResult[] = [];
+    const broken: unknown[] = [];
+    for (const entry of list) {
+      const parsed = storedResultSchema.safeParse(entry);
+      if (parsed.success) ok.push(parsed.data);
+      else broken.push(entry);
+    }
+    return { ok, broken, unreadable: null };
+  } catch {
+    return { ok: [], broken: [], unreadable: raw };
+  }
+}
+
+const setAside = (): string[] => read(KEY.brokenResults, z.array(z.string())) ?? [];
+
+/** Replaces the readable results and keeps everything else. false: nothing was changed. */
+function writeResults(change: (results: StoredResult[]) => StoredResult[]): boolean {
+  const { ok, broken, unreadable } = readResults();
+  if (unreadable !== null && !setAside().includes(unreadable) && !write(KEY.brokenResults, [...setAside(), unreadable])) return false;
+  return write(KEY.results, [...change(ok), ...broken]);
+}
+
+export const loadResults = (): StoredResult[] => readResults().ok;
+
+/** How many stored results cannot be shown. An unreadable list counts as one. */
+export function countBrokenResults(): number {
+  const { broken, unreadable } = readResults();
+  return broken.length + (unreadable === null ? 0 : 1) + setAside().length;
+}
 
 export function addResult(result: Result): boolean {
-  return write(KEY.results, [...loadResults(), { result, sentAt: null }]);
+  return writeResults((results) => [...results, { result, sentAt: null }]);
 }
 
 export function markResultSent(id: string): void {
-  write(
-    KEY.results,
-    loadResults().map((r) => (r.result.id === id ? { ...r, sentAt: new Date().toISOString() } : r)),
-  );
+  writeResults((results) => results.map((r) => (r.result.id === id ? { ...r, sentAt: new Date().toISOString() } : r)));
 }
 
 /** Drops sent results older than 30 days; open results stay until they are sent. */
 export function pruneResults(now = Date.now()): void {
-  const keep = loadResults().filter((r) => r.sentAt === null || now - Date.parse(r.sentAt) < 30 * 86_400_000);
-  write(KEY.results, keep);
+  const expired = (r: StoredResult) => r.sentAt !== null && now - Date.parse(r.sentAt) >= 30 * 86_400_000;
+  if (loadResults().some(expired)) writeResults((results) => results.filter((r) => !expired(r)));
 }
 
 // ---------- running session (crash safety) ----------
@@ -84,6 +120,25 @@ const timerStateSchema = z.object({
   pausedTotal: z.number(),
   stoppedAt: z.number().nullable(),
 });
+
+/**
+ * Result form as far as filled in. Only touched fields are kept, the others follow the session.
+ * Holds complaints and notes: stays on this device and goes away with the session
+ * (Annahme, siehe docs/OFFENE-FRAGEN.md Nr. 2).
+ */
+const formDraftSchema = z.object({
+  rounds: z.string().optional(),
+  reps: z.string().optional(),
+  time: z.string().optional(),
+  text: z.string().optional(),
+  rpe: z.number().int().min(1).max(10).optional(),
+  complaintArea: z.string().optional(),
+  complaintNote: z.string().optional(),
+  note: z.string().optional(),
+  /** "block.item" → load as typed */
+  kg: z.record(z.string(), z.string()).optional(),
+});
+export type FormDraft = z.infer<typeof formDraftSchema>;
 
 const sessionSchema = z.object({
   packageId: z.string(),
@@ -103,6 +158,8 @@ const sessionSchema = z.object({
     .object({ key: z.string().max(40), label: z.string().max(100), startedAt: z.number(), durationMs: z.number().positive().max(3_600_000), kind: z.enum(["rest", "work"]) })
     .nullable()
     .optional(),
+  /** A damaged form must not cost the session. */
+  form: formDraftSchema.optional().catch(undefined),
 });
 
 export type Session = z.infer<typeof sessionSchema> & { timers: Record<string, TimerState> };

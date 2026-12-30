@@ -109,6 +109,8 @@ function QrBox({ link }: { link: string }) {
 }
 
 export function PackageView(props: {
+  /** The tab is open. While hidden, the view keeps its state but reads nothing. */
+  active: boolean;
   canWrite: boolean;
   data: Folder | null;
   exercises: readonly Exercise[] | null;
@@ -144,10 +146,10 @@ export function PackageView(props: {
     if (!locations.some((l) => l.id === locId)) setLocId(locations[0]?.id ?? "");
   }, [locations, locId]);
 
-  // History facts (patterns come from the details files of earlier packages).
+  // History facts (patterns come from the details files of earlier packages), read again on every visit.
   useEffect(() => {
     let cancelled = false;
-    if (!props.data || !props.exercises) return;
+    if (!props.active || !props.data || !props.exercises) return;
     loadGeneratorHistory(props.data, props.history, props.exercises, Math.max(g.historyDays, 28), new Date()).then(
       (h) => {
         if (cancelled) return;
@@ -164,7 +166,7 @@ export function PackageView(props: {
     return () => {
       cancelled = true;
     };
-  }, [props.data, props.history, props.exercises, g.historyDays]);
+  }, [props.active, props.data, props.history, props.exercises, g.historyDays]);
 
   const location = locations.find((l) => l.id === locId);
   const win = g.windows[windowIndex] ?? g.windows[0]!;

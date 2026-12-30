@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { resultSchema, type Block, type Package, type PackageWorkout, type Result } from "@fitcore/shared";
 import { ItemRows } from "./Items.tsx";
 import { inputError, numberOrUndefined, parseTime, wholeOrUndefined, type InputKind } from "./inputs.ts";
-import { addResult, DEFAULT_REST_SEC, type Session, type Settings } from "./storage.ts";
+import { addResult, DEFAULT_REST_SEC, type FormDraft, type Session, type Settings } from "./storage.ts";
 import { completeSet, itemKey, resultItems, setsDone, shownItem, undoSet } from "./sets.ts";
 import { beep, keepScreenOn, onWakeLockStatus, speak, unlockAudio, type WakeLockStatus } from "./device.ts";
 import { blockSummary, kindLabel, timedFormat } from "./format.ts";
@@ -119,21 +119,36 @@ export function SessionView(props: {
     setClock(startClock(key, label, "work", seconds * 1000, Date.now()));
   };
 
-  const setTimer = (bi: number, t: TimerState) => props.onChange({ ...session, timers: { ...session.timers, [bi]: t } });
+  // Rounds and time counted after a look at the form win over what was typed there before.
+  const formWithout = (patch: { rounds?: undefined; time?: undefined }) => (session.form ? { form: { ...session.form, ...patch } } : {});
+  const setTimer = (bi: number, t: TimerState) =>
+    props.onChange({ ...session, timers: { ...session.timers, [bi]: t }, ...(t.stoppedAt !== null ? formWithout({ time: undefined }) : {}) });
 
   const onSwap = (key: string, alt: number | null) => {
     const swaps = { ...session.swaps };
     if (alt === null) delete swaps[key];
     else swaps[key] = alt;
-    props.onChange({ ...session, swaps });
+    // A load typed into the result form belongs to the exercise it was typed for.
+    const { [key]: _old, ...kg } = session.form?.kg ?? {};
+    void _old;
+    props.onChange({ ...session, swaps, ...(session.form ? { form: { ...session.form, kg } } : {}) });
   };
 
-  if (finishing) {
-    return <ResultForm pkg={props.pkg} workout={w} session={session} now={Date.now()} onBack={() => setFinishing(false)} onSaved={() => props.onEnd(true)} />;
-  }
-
+  // The training stays mounted behind the form, so loads and reps typed for the current set are still there.
   return (
-    <main className={flash ? `flash-${flash}` : ""}>
+    <>
+    {finishing && (
+      <ResultForm
+        pkg={props.pkg}
+        workout={w}
+        session={session}
+        now={Date.now()}
+        onForm={(form) => props.onChange({ ...session, form })}
+        onBack={() => setFinishing(false)}
+        onSaved={() => props.onEnd(true)}
+      />
+    )}
+    <main className={flash ? `flash-${flash}` : ""} hidden={finishing}>
       <div className="session-head">
         <h1>
           {kindLabel[w.kind].icon} {w.name}
@@ -155,7 +170,7 @@ export function SessionView(props: {
                 rounds={session.rounds}
                 settings={settings}
                 onState={(t) => setTimer(bi, t)}
-                onRounds={(r) => props.onChange({ ...session, rounds: r })}
+                onRounds={(r) => props.onChange({ ...session, rounds: r, ...formWithout({ rounds: undefined }) })}
               />
             )}
             {b.fmt === "sets" && (
@@ -186,6 +201,7 @@ export function SessionView(props: {
         Abbrechen ohne Ergebnis
       </button>
     </main>
+    </>
   );
 }
 
@@ -416,21 +432,32 @@ function mainTimed(w: PackageWorkout, session: Session) {
   return null;
 }
 
-function ResultForm(props: { pkg: Package; workout: PackageWorkout; session: Session; now: number; onBack: () => void; onSaved: () => void }) {
+export function ResultForm(props: {
+  pkg: Package;
+  workout: PackageWorkout;
+  session: Session;
+  now: number;
+  /** Every entry goes into the stored session: going back or a reload must not empty the form. */
+  onForm: (form: FormDraft) => void;
+  onBack: () => void;
+  onSaved: () => void;
+}) {
   const { workout: w, session } = props;
   const main = mainTimed(w, session);
   const forTimeSec =
     main?.cfg.fmt === "fortime" && main.t?.stoppedAt != null && elapsedMs(main.cfg, main.t, props.now) < main.cfg.capMs
       ? Math.round(elapsedMs(main.cfg, main.t, props.now) / 1000)
       : undefined;
-  const [rounds, setRounds] = useState(main?.cfg.fmt === "amrap" ? String(session.rounds) : "");
-  const [reps, setReps] = useState("");
-  const [timeText, setTimeText] = useState(forTimeSec !== undefined ? formatClock(forTimeSec * 1000) : "");
-  const [scoreText, setScoreText] = useState("");
-  const [rpe, setRpe] = useState(7);
-  const [complaintArea, setComplaintArea] = useState("");
-  const [complaintNote, setComplaintNote] = useState("");
-  const [note, setNote] = useState("");
+  const form = session.form ?? {};
+  const set = (patch: FormDraft) => props.onForm({ ...form, ...patch });
+  const rounds = form.rounds ?? (main?.cfg.fmt === "amrap" ? String(session.rounds) : "");
+  const reps = form.reps ?? "";
+  const timeText = form.time ?? (forTimeSec !== undefined ? formatClock(forTimeSec * 1000) : "");
+  const scoreText = form.text ?? "";
+  const rpe = form.rpe ?? 7;
+  const complaintArea = form.complaintArea ?? "";
+  const complaintNote = form.complaintNote ?? "";
+  const note = form.note ?? "";
   const [error, setError] = useState<string | null>(null);
   const [blocked, setBlocked] = useState(false);
   // Loads in timed blocks (sets are logged during the session): planned value, editable.
@@ -442,7 +469,7 @@ function ResultForm(props: { pkg: Package; workout: PackageWorkout; session: Ses
           return x.kg !== undefined ? [{ key: itemKey(bi, ii), name: x.n, kg: x.kg }] : [];
         }),
   );
-  const [kgText, setKgText] = useState<Record<string, string>>(() => Object.fromEntries(loaded.map((l) => [l.key, String(l.kg).replace(".", ",")])));
+  const kgText: Record<string, string> = Object.fromEntries(loaded.map((l) => [l.key, form.kg?.[l.key] ?? String(l.kg).replace(".", ",")]));
 
   const left = useLeft();
   const fields: [key: string, kind: InputKind, text: string][] = [
@@ -527,12 +554,12 @@ function ResultForm(props: { pkg: Package; workout: PackageWorkout; session: Ses
           <div className="row2">
             <label>
               Runden
-              <input inputMode="numeric" value={rounds} onChange={(e) => setRounds(e.target.value)} {...watch("rounds")} />
+              <input inputMode="numeric" value={rounds} onChange={(e) => set({ rounds: e.target.value })} {...watch("rounds")} />
               {fieldError("rounds")}
             </label>
             <label>
               + Wiederholungen
-              <input inputMode="numeric" value={reps} onChange={(e) => setReps(e.target.value)} {...watch("reps")} />
+              <input inputMode="numeric" value={reps} onChange={(e) => set({ reps: e.target.value })} {...watch("reps")} />
               {fieldError("reps")}
             </label>
           </div>
@@ -540,7 +567,7 @@ function ResultForm(props: { pkg: Package; workout: PackageWorkout; session: Ses
         {main?.cfg.fmt === "fortime" && (
           <label>
             Zeit (m:ss, leer wenn Zeitlimit erreicht)
-            <input inputMode="numeric" value={timeText} onChange={(e) => setTimeText(e.target.value)} placeholder="12:34" {...watch("time")} />
+            <input inputMode="numeric" value={timeText} onChange={(e) => set({ time: e.target.value })} placeholder="12:34" {...watch("time")} />
             {fieldError("time")}
           </label>
         )}
@@ -551,7 +578,7 @@ function ResultForm(props: { pkg: Package; workout: PackageWorkout; session: Ses
               <label key={l.key} className="kg-row">
                 <span>{l.name}</span>
                 <span>
-                  <input inputMode="decimal" value={kgText[l.key] ?? ""} onChange={(e) => setKgText({ ...kgText, [l.key]: e.target.value })} {...watch(l.key)} /> kg
+                  <input inputMode="decimal" value={kgText[l.key] ?? ""} onChange={(e) => set({ kg: { ...form.kg, [l.key]: e.target.value } })} {...watch(l.key)} /> kg
                   {fieldError(l.key)}
                 </span>
               </label>
@@ -560,25 +587,25 @@ function ResultForm(props: { pkg: Package; workout: PackageWorkout; session: Ses
         )}
         <label>
           Ergebnis als Text (optional)
-          <input value={scoreText} maxLength={200} onChange={(e) => setScoreText(e.target.value)} placeholder="z. B. 5×5 mit 12 kg" />
+          <input value={scoreText} maxLength={200} onChange={(e) => set({ text: e.target.value })} placeholder="z. B. 5×5 mit 12 kg" />
         </label>
         <label>
           Anstrengung (RPE): <strong>{rpe}</strong>
-          <input type="range" min={1} max={10} value={rpe} onChange={(e) => setRpe(Number(e.target.value))} />
+          <input type="range" min={1} max={10} value={rpe} onChange={(e) => set({ rpe: Number(e.target.value) })} />
         </label>
         <label>
           Beschwerden (Körperstelle, optional)
-          <input value={complaintArea} maxLength={60} onChange={(e) => setComplaintArea(e.target.value)} placeholder="z. B. Knie links" />
+          <input value={complaintArea} maxLength={60} onChange={(e) => set({ complaintArea: e.target.value })} placeholder="z. B. Knie links" />
         </label>
         {complaintArea.trim() && (
           <label>
             Beschwerden, Notiz
-            <input value={complaintNote} maxLength={300} onChange={(e) => setComplaintNote(e.target.value)} />
+            <input value={complaintNote} maxLength={300} onChange={(e) => set({ complaintNote: e.target.value })} />
           </label>
         )}
         <label>
           Notiz
-          <textarea value={note} maxLength={1000} rows={3} onChange={(e) => setNote(e.target.value)} />
+          <textarea value={note} maxLength={1000} rows={3} onChange={(e) => set({ note: e.target.value })} />
         </label>
         {blocked && wrong.length > 0 && (
           <p className="error" role="alert">

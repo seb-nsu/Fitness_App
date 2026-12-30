@@ -24,6 +24,7 @@ import {
   saveHandle,
   type FolderRole,
 } from "./handles.ts";
+import { KeptView } from "./drafts.tsx";
 import { LoadError, Loading, SlowHint, useSlow } from "./States.tsx";
 import { ExerciseBrowser } from "./ExerciseBrowser.tsx";
 import { LocationsView } from "./LocationsView.tsx";
@@ -51,6 +52,8 @@ interface FolderSlot {
 
 const EMPTY: FolderSlot = { handle: null, granted: false };
 const NO_ENTRIES: HistoryEntry[] = [];
+
+type View = "training" | "package" | "stats" | "exercises" | "locations" | "settings";
 
 function errorText(error: unknown): string {
   return error instanceof Error ? error.message : String(error);
@@ -89,7 +92,10 @@ function Studio() {
   const [report, setReport] = useState<ImportReport | null>(null);
   const [history, setHistory] = useState<HistoryLoad | null>(null);
   const [packageCount, setPackageCount] = useState(0);
-  const [view, setView] = useState<"training" | "package" | "stats" | "exercises" | "locations" | "settings">("training");
+  const [view, showView] = useState<View>("training");
+  const [visited, setVisited] = useState<ReadonlySet<View>>(new Set());
+  // Counts changes of the data folder: drafts belong to the folder they were made for.
+  const [folderNo, setFolderNo] = useState(0);
   const [settings, setSettings] = useState<FileLoad<SettingsFile> | null>(null);
   const [catalog, setCatalog] = useState<CatalogLoad | null>(null);
   const [locations, setLocations] = useState<FileLoad<LocationsFile> | null>(null);
@@ -99,6 +105,11 @@ function Studio() {
   useEffect(() => {
     loadCatalog().then(setCatalog, (e: unknown) => setCatalog({ ok: false, error: errorText(e) }));
   }, []);
+
+  const setView = (next: View) => {
+    showView(next);
+    setVisited((v) => new Set(v).add(next));
+  };
 
   const ready = data.granted && dataState === "ready";
   const canImport = ready && inbox.granted;
@@ -201,6 +212,7 @@ function Studio() {
       await saveHandle(role, handle);
       const slot = { handle, granted: await hasPermission(handle) };
       if (role === "data") {
+        if (!data.handle || !(await handle.isSameEntry(data.handle))) setFolderNo((n) => n + 1);
         setData(slot);
         if (slot.granted) await refreshData(handle);
       } else {
@@ -229,6 +241,7 @@ function Studio() {
   async function forget(role: FolderRole) {
     await forgetHandle(role);
     if (role === "data") {
+      setFolderNo((n) => n + 1);
       setData(EMPTY);
       setDataState(null);
       setHistory(null);
@@ -388,19 +401,20 @@ function Studio() {
         </p>
       )}
 
-      {view === "exercises" && (
+      <KeptView active={view === "exercises"} visited={visited.has("exercises")}>
         <ExerciseBrowser
           catalog={catalog}
           locations={locations?.state === "ok" ? locations.data.locations : []}
           prefs={prefs}
           onPref={ready && !prefsProblem ? storePreference : null}
         />
-      )}
+      </KeptView>
 
       {gate && view !== "exercises" && gate}
 
-      {view === "package" && !gate && (
+      <KeptView key={`package-${folderNo}`} active={view === "package" && !gate} visited={visited.has("package")}>
         <PackageView
+          active={view === "package" && !gate}
           canWrite={ready}
           data={ready ? dataFolder : null}
           exercises={catalog?.ok ? catalog.catalog.exercises : null}
@@ -412,7 +426,7 @@ function Studio() {
           history={history?.entries ?? NO_ENTRIES}
           onSaved={async () => dataFolder && setPackageCount(await countPackages(dataFolder))}
         />
-      )}
+      </KeptView>
 
       {view === "stats" && !gate && (
         <StatsView
@@ -424,9 +438,11 @@ function Studio() {
         />
       )}
 
-      {view === "settings" && !gate && <SettingsView canWrite={ready} settings={settings} onSave={storeSettings} />}
+      <KeptView key={`settings-${folderNo}`} active={view === "settings" && !gate} visited={visited.has("settings")}>
+        <SettingsView canWrite={ready} settings={settings} onSave={storeSettings} />
+      </KeptView>
 
-      {view === "locations" && !gate && (
+      <KeptView key={`locations-${folderNo}`} active={view === "locations" && !gate} visited={visited.has("locations")}>
         <LocationsView
           canWrite={ready}
           locations={locations}
@@ -434,7 +450,7 @@ function Studio() {
           exercises={catalog?.ok ? catalog.catalog.exercises : null}
           onSave={storeLocations}
         />
-      )}
+      </KeptView>
 
       <div className="stack" hidden={view !== "training"}>
 
@@ -589,7 +605,9 @@ function HistoryTable({ history }: { history: HistoryLoad }) {
     <section className="card">
       <h2>Historie</h2>
       {history.entries.length === 0 ? (
+        history.problems.length === 0 && (
         <p className="muted">Noch keine Trainings. Auf dem iPhone nach dem Training „Ergebnis teilen“ und im Eingangsordner sichern, dann hier „Jetzt einlesen“.</p>
+        )
       ) : (
         <table>
           <thead>
@@ -613,7 +631,10 @@ function HistoryTable({ history }: { history: HistoryLoad }) {
       )}
       {history.problems.length > 0 && (
         <details className="warn">
-          <summary>{history.problems.length} Dateien in der Historie nicht lesbar</summary>
+          <summary>
+            {history.problems.length === 1 ? "1 Datei" : `${history.problems.length} Dateien`} in der Historie nicht lesbar. {history.entries.length > 0 && "Die übrigen Trainings sind da. "}Es wurde
+            nichts gelöscht.
+          </summary>
           <ul>
             {history.problems.map((p) => (
               <li key={p.file}>
