@@ -60,7 +60,7 @@ describe("Progression im Generator", () => {
     const progression = new Map([[ref.id, { exerciseId: ref.id, finished: "2026-12-14T10:00:00Z", kg: 15, reps: [planned.r!, planned.r!, planned.r!], plannedReps: planned.r! }]]);
     const again = generatePackage({ ...base, progression });
     const w = again.workouts.find((x) => x.refs.some((r) => r.id === ref.id && x.workout.b[r.block]!.t === "strength"))!;
-    const r2 = w.refs.find((r) => r.id === ref.id)!;
+    const r2 = w.refs.find((r) => r.id === ref.id && w.workout.b[r.block]!.t === "strength")!;
     expect(w.workout.b[r2.block]!.x[r2.item]!.kg).toBe(20);
     expect(w.reasons.join(" ")).toMatch(/Progression/);
     // Switched off in the settings: no effect.

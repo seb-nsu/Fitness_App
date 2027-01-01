@@ -388,6 +388,20 @@ function pickKg(weights: readonly number[], share: number): number | undefined {
   return weights[Math.min(weights.length - 1, Math.max(0, Math.round((weights.length - 1) * share)))];
 }
 
+const START_HINT = "Gewicht wählen, mit dem 8 saubere Wdh. gehen";
+
+/**
+ * Cautious load for an exercise without a result so far. Not "the heaviest available": with a full rack that
+ * would be 100 kg on the first bench press. The phone lets you change it, and the next package builds on the result.
+ */
+export function startKg(ex: Exercise, weights: readonly number[]): number | undefined {
+  const small = isOverhead(ex) || ex.patterns.includes("Isolation");
+  const limit = ex.equipment.includes("barbell")
+    ? small || !isLower(ex) ? 20 : 40
+    : (small ? 8 : isLower(ex) ? 16 : 12) / (ex.implements === 2 && isLower(ex) ? 1.6 : 1);
+  return [...weights].reverse().find((w) => w <= limit) ?? weights[0];
+}
+
 interface Dose {
   item: Item;
   seconds: number;
@@ -406,7 +420,9 @@ export function itemCue(ex: Exercise, extra?: string): string | undefined {
 /** Work for one exercise, aimed at about workSec seconds. */
 function doseFor(ex: Exercise, loc: Location, workSec: number, kgShare: number, maxReps?: number): Dose {
   const m = ex.measure[0];
-  const kg = isLoaded(ex) ? pickKg(weightsFor(ex, loc), kgShare) : undefined;
+  const weights = weightsFor(ex, loc);
+  const picked = isLoaded(ex) ? pickKg(weights, kgShare) : undefined;
+  const kg = picked === undefined ? undefined : Math.min(picked, startKg(ex, weights)!);
   if (m === "distance") {
     // Distance work needs at least a minute to be worth the walk to the machine.
     const step = ex.equipment.includes("rower") ? 50 : 100;
@@ -466,6 +482,8 @@ interface MainPart {
   minutes: number;
   format?: GeneratorFormat;
   notes: string[];
+  /** Light sets of the strength exercises before the working sets; already part of `minutes`. */
+  light?: { block: Block; exercises: Exercise[] };
 }
 
 function chooseExercises(ctx: Ctx, kind: WorkoutKind, slots: Slot[], rng: Rng, opts: Omit<PickOptions, "slot" | "kind" | "chosen"> = {}): Exercise[] {
@@ -571,12 +589,12 @@ function strengthMain(ctx: Ctx, minutes: number, rng: Rng): MainPart {
       extra = "langsam, sauber";
     } else if (heaviest === undefined) {
       reps = 8;
-      extra = "Gewicht wählen, mit dem 8 saubere Wdh. gehen";
+      extra = START_HINT;
     } else if (heaviest <= 12 && ex.load === "high") {
       reps = 15;
       extra = "3 Sek. absenken";
-    } else if (heaviest <= 20) reps = 10;
-    else reps = 6;
+    } else if (startKg(ex, weights) === heaviest && heaviest <= 20) reps = 10;
+    else extra = START_HINT;
     const last = progressionFor(ctx, ex);
     let progressedKg: number | undefined;
     if (last && reps > 0) {
@@ -589,23 +607,31 @@ function strengthMain(ctx: Ctx, minutes: number, rng: Rng): MainPart {
     const cap = hingeCap(ctx, ex);
     if (cap !== undefined) reps = Math.min(reps, cap);
     reps = reps === 0 ? 0 : Math.max(5, reps);
+    // The hint names 8 reps, so it only fits that number.
+    if (extra === START_HINT && reps !== 8) extra = undefined;
     if (reps === 0) {
       items.push({ n: itemName(ex), s: 40, cue: itemCue(ex, extra) });
       setSec += 40 + TRANSITION_SEC;
     } else {
-      const kg = progressedKg ?? (isLoaded(ex) ? pickKg(weights, ex.patterns.includes("Isolation") || isOverhead(ex) ? 0.5 : 1) : undefined);
+      const kg = progressedKg ?? (isLoaded(ex) ? startKg(ex, weights) : undefined);
       items.push({ n: itemName(ex), r: reps, ...(kg ? { kg } : {}), cue: itemCue(ex, extra) });
       setSec += reps * secPerRep(ex) * (ex.unilateral ? 2 : 1) + TRANSITION_SEC;
+    }
+    if (isLoaded(ex) && !last && heaviest !== undefined && startKg(ex, weights)! < heaviest) {
+      notes.push(`${itemName(ex)}: noch kein Ergebnis, deshalb vorsichtiges Startgewicht`);
     }
     if (isLoaded(ex) && heaviest !== undefined && heaviest <= 12 && ex.load === "high") {
       notes.push(`${itemName(ex)}: schwerstes Gewicht ${heaviest} kg, deshalb mehr Wdh. und langsames Absenken`);
     }
   }
+  const light = warmupSets(ctx, chosen, items);
+  const lightMin = light ? light.minutes : 0;
+  minutes -= lightMin;
   const strengthMin = Math.min(minutes - 6, Math.max(12, Math.round(minutes * 0.65)));
   const sets = Math.max(3, Math.min(5, Math.floor((strengthMin * 60) / setSec)));
   const usedMin = Math.ceil((sets * setSec) / 60);
   const blocks: MainPart["blocks"] = [{ block: { t: "strength", fmt: "sets", rounds: sets, x: items }, exercises: chosen }];
-  let total = usedMin;
+  let total = lightMin + usedMin;
   // Finisher with what is left: short AMRAP without the patterns of the strength part.
   const rest = minutes - usedMin;
   if (rest >= 5) {
@@ -625,7 +651,7 @@ function strengthMain(ctx: Ctx, minutes: number, rng: Rng): MainPart {
       total += t.minutes;
     }
   }
-  return { blocks, minutes: total, notes };
+  return { blocks, minutes: total, notes, ...(light ? { light } : {}) };
 }
 
 function easyMain(ctx: Ctx, minutes: number, rng: Rng): MainPart {
@@ -647,18 +673,47 @@ function easyMain(ctx: Ctx, minutes: number, rng: Rng): MainPart {
   return { blocks, minutes: total, format: "emom", notes: [] };
 }
 
-function warmup(ctx: Ctx, kind: WorkoutKind, rng: Rng): { block: Block; exercises: Exercise[] } | undefined {
+/** Muscles the main part works: primary ones count fully, secondary ones a little. */
+function mainMuscles(main: readonly Exercise[]): (ex: Exercise) => number {
+  const primary = new Set(main.flatMap((ex) => ex.primaryMuscles));
+  const secondary = new Set(main.flatMap((ex) => ex.secondaryMuscles));
+  return (ex) => (ex.primaryMuscles.some((m) => primary.has(m)) ? 12 : ex.primaryMuscles.some((m) => secondary.has(m)) ? 2 : 1);
+}
+
+function warmup(ctx: Ctx, kind: WorkoutKind, main: readonly Exercise[], rng: Rng): { block: Block; exercises: Exercise[] } | undefined {
   const filter = (ex: Exercise) => ex.load === "low" && !isLoaded(ex) && !isMachineCardio(ex) && ex.difficulty !== "advanced";
   const slots: Slot[] = kind === "easy" ? ["mobility", "mobility", "core"] : ["cardio", "mobility", kind === "strength" ? "lower" : "core"];
-  const list = chooseExercises(ctx, kind, slots, rng, { filter });
+  const list = chooseExercises(ctx, kind, slots, rng, { filter, prefer: mainMuscles(main) });
   if (list.length === 0) return undefined;
   const x = list.map((ex) => doseFor(ex, ctx.input.location, 30, 0).item);
   return { block: { t: "warmup", rounds: 2, x }, exercises: list };
 }
 
-function cooldown(ctx: Ctx, kind: WorkoutKind, rng: Rng): { block: Block; exercises: Exercise[] } | undefined {
+const WARMUP_SET_HINT = "Aufwärmsatz, locker";
+
+/**
+ * One light set of each loaded strength exercise, about half the working load. A block of its own, so it never
+ * counts as a working set: results and progression only read the strength block.
+ */
+function warmupSets(ctx: Ctx, chosen: readonly Exercise[], items: readonly Item[]): { block: Block; exercises: Exercise[]; minutes: number } | undefined {
+  const x: Item[] = [];
+  const exercises: Exercise[] = [];
+  let sec = 0;
+  chosen.forEach((ex, i) => {
+    const kg = items[i]!.kg;
+    if (kg === undefined) return;
+    const light = [...weightsFor(ex, ctx.input.location)].reverse().find((w) => w <= kg * 0.65);
+    if (light === undefined) return;
+    x.push({ n: itemName(ex), r: 8, kg: light, cue: itemCue(ex, WARMUP_SET_HINT) });
+    exercises.push(ex);
+    sec += 8 * secPerRep(ex) * (ex.unilateral ? 2 : 1) + TRANSITION_SEC;
+  });
+  return x.length > 0 ? { block: { t: "warmup", rounds: 1, x }, exercises, minutes: Math.ceil(sec / 60) } : undefined;
+}
+
+function cooldown(ctx: Ctx, kind: WorkoutKind, main: readonly Exercise[], rng: Rng): { block: Block; exercises: Exercise[] } | undefined {
   const filter = (ex: Exercise) => ex.load === "low" && !isLoaded(ex) && !isJump(ex);
-  const list = chooseExercises(ctx, kind, ["stretch", "stretch"], rng, { filter });
+  const list = chooseExercises(ctx, kind, ["stretch", "stretch"], rng, { filter, prefer: mainMuscles(main) });
   if (list.length === 0) return undefined;
   return { block: { t: "cooldown", x: list.map((ex) => ({ n: itemName(ex), s: 45, cue: itemCue(ex) })) }, exercises: list };
 }
@@ -711,9 +766,9 @@ function generateWorkout(ctx: Ctx, slot: PlanSlot, format: GeneratorFormat, rng:
     ctx.used.set(ex.id, (ctx.used.get(ex.id) ?? 0) + 1);
     ctx.patternUse.set(ex.patterns[0]!, (ctx.patternUse.get(ex.patterns[0]!) ?? 0) + 1);
   }
-  const w = warmup(ctx, kind, rng);
-  const c = kind === "easy" && main.blocks.some((b) => b.block.t === "cooldown") ? undefined : cooldown(ctx, kind, rng);
-  const parts = [w, ...main.blocks, c].filter((p): p is { block: Block; exercises: Exercise[] } => !!p);
+  const w = warmup(ctx, kind, mainExercises, rng);
+  const c = kind === "easy" && main.blocks.some((b) => b.block.t === "cooldown") ? undefined : cooldown(ctx, kind, mainExercises, rng);
+  const parts = [w, main.light, ...main.blocks, c].filter((p): p is { block: Block; exercises: Exercise[] } => !!p);
 
   // Alternatives for the main exercises only.
   const refs: ItemRef[] = [];
@@ -731,7 +786,7 @@ function generateWorkout(ctx: Ctx, slot: PlanSlot, format: GeneratorFormat, rng:
       const seconds = item.s ?? (item.m ? item.m / metresPerSec(ex) : (item.r ?? 10) * secPerRep(ex) * (ex.unilateral ? 2 : 1));
       const share = item.kg !== undefined ? Math.max(0, weightsFor(ex, input.location).indexOf(item.kg)) / Math.max(1, weightsFor(ex, input.location).length - 1) : 0.35;
       const alt = alts.map((a) => {
-        const d = doseFor(a, input.location, seconds, share, hingeCap(ctx, a)).item;
+        const d = withLastKg(ctx, a, doseFor(a, input.location, seconds, share, hingeCap(ctx, a))).item;
         return { n: d.n, ...(d.r !== undefined ? { r: d.r } : {}), ...(d.s !== undefined ? { s: d.s } : {}), ...(d.m !== undefined ? { m: d.m } : {}), ...(d.kg !== undefined ? { kg: d.kg } : {}) };
       });
       return { ...item, alt };
@@ -772,10 +827,10 @@ function generateWorkout(ctx: Ctx, slot: PlanSlot, format: GeneratorFormat, rng:
 function makeCtx(input: GeneratorInput, pool: Pool, history: HistoryAnalysis, others: readonly GeneratedWorkout[]): Ctx {
   const ctx: Ctx = { input, pool, history, used: new Map(), patternUse: new Map() };
   for (const w of others) {
-    for (const r of w.refs) {
-      const ex = pool.byId.get(r.id);
-      if (!ex) continue;
-      ctx.used.set(r.id, (ctx.used.get(r.id) ?? 0) + 1);
+    // A warm-up set repeats its strength exercise, that is still one use.
+    for (const id of new Set(w.refs.map((r) => r.id))) {
+      if (!pool.byId.has(id)) continue;
+      ctx.used.set(id, (ctx.used.get(id) ?? 0) + 1);
     }
     for (const p of w.patterns) ctx.patternUse.set(p, (ctx.patternUse.get(p) ?? 0) + 1);
   }

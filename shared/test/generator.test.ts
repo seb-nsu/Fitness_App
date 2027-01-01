@@ -16,6 +16,7 @@ import {
   regenerateWorkout,
   safetyCounters,
   seededRng,
+  startKg,
   timePlan,
   toDetails,
   toPackage,
@@ -170,6 +171,69 @@ describe("Paket", () => {
         if (byId.get(r.id)!.equipment.includes("dumbbell")) expect(item.kg).toBeUndefined();
         if (byId.get(r.id)!.equipment.includes("kettlebell") && item.kg !== undefined) expect(item.kg).toBe(8);
       });
+  });
+});
+
+describe("Startgewicht und Aufwärmen", () => {
+  const gym = structuredClone(defaultLocations().locations.find((l) => l.id === "fitnessstudio") ?? defaultLocations().locations[0]!);
+  const BARS = [20, 30, 40, 50, 60, 80, 100];
+  const HANDS = [2, 4, 6, 8, 10, 12, 14, 16, 20, 24, 30, 40];
+  gym.equipment = [
+    { key: "dumbbell", weightsKg: HANDS },
+    { key: "kettlebell", weightsKg: [8, 12, 16, 24, 32] },
+    { key: "barbell", weightsKg: BARS },
+    { key: "bench" },
+  ];
+  const packages = ["g1", "g2", "g3", "g4"].map((seed) => generatePackage(input({ seed, location: gym, window: [45, 60] })));
+  const all = packages.flatMap((p) => p.workouts);
+
+  it("beginnt ohne Vorergebnis vorsichtig statt mit dem schwersten Gewicht", () => {
+    const loaded = (pattern: string, equipment: string) =>
+      catalog.find((e) => e.equipment.includes(equipment as never) && e.patterns.includes(pattern as never) && !isOverhead(e) && e.implements !== 2)!;
+    expect(startKg(loaded("Squat", "barbell"), BARS)).toBe(40);
+    expect(startKg(loaded("Push", "barbell"), BARS)).toBe(20);
+    expect(startKg(loaded("Squat", "dumbbell"), HANDS)).toBe(16);
+    expect(startKg(loaded("Isolation", "dumbbell"), HANDS)).toBe(8);
+    // Only heavier ones there: the lightest of them. None known: no suggestion.
+    expect(startKg(loaded("Isolation", "dumbbell"), [15, 20])).toBe(15);
+    expect(startKg(loaded("Isolation", "dumbbell"), [])).toBeUndefined();
+    for (const w of all)
+      for (const r of w.refs) {
+        const item = w.workout.b[r.block]!.x[r.item]!;
+        if (item.kg !== undefined) expect(item.kg).toBeLessThanOrEqual(40);
+        for (const a of item.alt ?? []) if (a.kg !== undefined) expect(a.kg).toBeLessThanOrEqual(40);
+      }
+  });
+
+  it("legt vor die Kraftsätze einen leichteren Aufwärmsatz, der nicht als Kraftsatz zählt", () => {
+    const strength = all.filter((w) => w.workout.kind === "strength");
+    let seen = 0;
+    for (const w of strength) {
+      const at = w.workout.b.findIndex((b) => b.t === "strength");
+      const light = w.workout.b[at - 1]!;
+      if (light.rounds !== 1) continue;
+      seen++;
+      expect(light.t).toBe("warmup");
+      for (const x of light.x) {
+        const main = w.workout.b[at]!.x.find((y) => y.n === x.n)!;
+        expect(x.kg!).toBeLessThanOrEqual(main.kg! * 0.65);
+        expect(x.cue).toContain("Aufwärmsatz");
+      }
+    }
+    expect(seen).toBeGreaterThan(strength.length / 2);
+    for (const w of all.filter((x) => x.workout.kind !== "strength")) expect(w.workout.b.some((b) => b.t === "warmup" && b.rounds === 1)).toBe(false);
+  });
+
+  it("Warm-up und Cool-down passen meist zu den Muskeln des Hauptteils", () => {
+    const share = (t: string) => {
+      const hits = all.filter((w) => {
+        const main = new Set(w.refs.filter((r) => ["metcon", "strength"].includes(w.workout.b[r.block]!.t)).flatMap((r) => byId.get(r.id)!.primaryMuscles));
+        return w.refs.some((r) => w.workout.b[r.block]!.t === t && w.workout.b[r.block]!.rounds !== 1 && byId.get(r.id)!.primaryMuscles.some((m) => main.has(m)));
+      });
+      return hits.length / all.length;
+    };
+    expect(share("warmup")).toBeGreaterThan(0.8);
+    expect(share("cooldown")).toBeGreaterThan(0.8);
   });
 });
 
