@@ -1,4 +1,4 @@
-import { z } from "zod";
+import { z } from "./zod.ts";
 import { EXERCISE_ID, patternLabels, patterns, type Exercise, type Pattern } from "./exercise.ts";
 import { WEIGHTED_EQUIPMENT, availableExercises, weightsFor, type Location, type PreferencesFile } from "./profile.ts";
 import { packageSchema, workoutKinds, type Block, type Item, type Package, type PackageWorkout } from "./schema.ts";
@@ -674,8 +674,9 @@ function easyMain(ctx: Ctx, minutes: number, rng: Rng): MainPart {
 }
 
 /** Muscles the main part works: primary ones count fully, secondary ones a little. */
-function mainMuscles(main: readonly Exercise[]): (ex: Exercise) => number {
-  const primary = new Set(main.flatMap((ex) => ex.primaryMuscles));
+function mainMuscles(main: readonly Exercise[], covered: readonly Exercise[] = []): (ex: Exercise) => number {
+  const done = new Set(covered.flatMap((ex) => ex.primaryMuscles));
+  const primary = new Set(main.flatMap((ex) => ex.primaryMuscles).filter((m) => !done.has(m)));
   const secondary = new Set(main.flatMap((ex) => ex.secondaryMuscles));
   return (ex) => (ex.primaryMuscles.some((m) => primary.has(m)) ? 12 : ex.primaryMuscles.some((m) => secondary.has(m)) ? 2 : 1);
 }
@@ -713,7 +714,13 @@ function warmupSets(ctx: Ctx, chosen: readonly Exercise[], items: readonly Item[
 
 function cooldown(ctx: Ctx, kind: WorkoutKind, main: readonly Exercise[], rng: Rng): { block: Block; exercises: Exercise[] } | undefined {
   const filter = (ex: Exercise) => ex.load === "low" && !isLoaded(ex) && !isJump(ex);
-  const list = chooseExercises(ctx, kind, ["stretch", "stretch"], rng, { filter, prefer: mainMuscles(main) });
+  const list: Exercise[] = [];
+  for (let i = 0; i < 2; i++) {
+    // Real stretches before mobility drills, the second one for a muscle the first one leaves out.
+    const fits = mainMuscles(main, list);
+    const ex = pickExercise(ctx, { slot: "stretch", kind, chosen: list, filter, prefer: (e) => fits(e) * (e.patterns.includes("Stretch") ? 8 : 1) }, rng);
+    if (ex) list.push(ex);
+  }
   if (list.length === 0) return undefined;
   return { block: { t: "cooldown", x: list.map((ex) => ({ n: itemName(ex), s: 45, cue: itemCue(ex) })) }, exercises: list };
 }

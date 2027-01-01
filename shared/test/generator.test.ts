@@ -234,6 +234,9 @@ describe("Startgewicht und Aufwärmen", () => {
     };
     expect(share("warmup")).toBeGreaterThan(0.8);
     expect(share("cooldown")).toBeGreaterThan(0.8);
+    // Mostly real stretches, not mobility drills.
+    const cool = all.flatMap((w) => w.refs.filter((r) => w.workout.b[r.block]!.t === "cooldown" && w.workout.kind !== "easy").map((r) => byId.get(r.id)!));
+    expect(cool.filter((e) => e.patterns.includes("Stretch")).length / cool.length).toBeGreaterThan(0.6);
   });
 });
 
