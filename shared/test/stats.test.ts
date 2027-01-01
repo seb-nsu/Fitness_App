@@ -128,6 +128,8 @@ describe("Statistik", () => {
   it("Gewichtsverlauf und geschätztes 1RM (nur bis 12 Wdh.)", () => {
     expect(estimated1rm(100, 5)).toBe(116.7);
     expect(estimated1rm(20, 15)).toBeUndefined();
+    // One rep is the max itself, not 3 % more.
+    expect(estimated1rm(100, 1)).toBe(100);
     const prog = exerciseProgress(performedExercises(input));
     const row = prog.find((g) => g.key === "row")!;
     expect(row.points.map((x) => x.kg)).toEqual([14, 12]);

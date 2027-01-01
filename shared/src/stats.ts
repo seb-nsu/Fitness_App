@@ -167,9 +167,10 @@ export function performedExercises(input: StatsInput): Performed[] {
   return out.sort((a, b) => a.finished.localeCompare(b.finished));
 }
 
-/** Estimated one-rep max (Epley), only for 1–12 reps; no max testing needed. */
+/** Estimated one-rep max (Epley), only for 1–12 reps; no max testing needed. One rep is the max itself. */
 export function estimated1rm(kg: number, reps: number): number | undefined {
   if (!(kg > 0) || reps < 1 || reps > 12) return undefined;
+  if (reps === 1) return kg;
   return Math.round(kg * (1 + reps / 30) * 10) / 10;
 }
 
