@@ -43,6 +43,7 @@ Voraussetzung: Node ≥ 22.18 und pnpm (`corepack enable`).
 ```
 pnpm install
 pnpm test            # Vitest in shared/, player/ und studio/
+pnpm test:e2e        # baut beides und prüft die Oberfläche im Browser (Playwright, axe)
 pnpm typecheck
 pnpm dev:player      # Player lokal (ohne CSP und Service Worker)
 pnpm build:player    # player/dist mit CSP und sw.js
@@ -67,7 +68,7 @@ Beim Start liest das Studio den Eingang automatisch ein. Übernommene Dateien la
 
 ## Stand
 
-Phase 0 (Player) abgeschlossen und auf GitHub Pages. Phase 1 (Studio-Gerüst, Datenordner, Ergebnis-Import aus OneDrive) gebaut. Phase 2 (Übungskatalog, 710 Übungen, Reiter „Übungen“) gemergt. Phase 3 (Orte, Equipment, Gewichte, Vorlieben, Reiter „Orte“) gemergt. Phase 4 (Generator, Reiter „Paket“ und „Einstellungen“) gemergt. Phase 5 (QR-Code im Studio, Player: Kraftsätze mit Pausen-Timer, Zeit-Übungen mit Countdown, kg und Wdh. im Ergebnis) gebaut. Phase 6 (Reiter „Statistik“: Kalender, Ziel-Mix Ist/Soll, Gewichtsverlauf mit geschätztem 1RM, Rekorde, Volumen je Muskel, genutzte Alternativen; Bestwert im Paket) gebaut. v1.1 (Workout-Editor, Doppelprogression, KI-Brücke im Reiter „Paket“) gebaut.
+Phase 0 (Player) abgeschlossen und auf GitHub Pages. Phase 1 (Studio-Gerüst, Datenordner, Ergebnis-Import aus OneDrive) gebaut. Phase 2 (Übungskatalog, 718 Übungen, Reiter „Übungen“) gemergt. Phase 3 (Orte, Equipment, Gewichte, Vorlieben, Reiter „Orte“) gemergt. Phase 4 (Generator, Reiter „Paket“ und „Einstellungen“) gemergt. Phase 5 (QR-Code im Studio, Player: Kraftsätze mit Pausen-Timer, Zeit-Übungen mit Countdown, kg und Wdh. im Ergebnis) gebaut. Phase 6 (Reiter „Statistik“: Kalender, Ziel-Mix Ist/Soll, Gewichtsverlauf mit geschätztem 1RM, Rekorde, Volumen je Muskel, genutzte Alternativen; Bestwert im Paket) gebaut. v1.1 (Workout-Editor, Doppelprogression, KI-Brücke im Reiter „Paket“) gebaut. Seit 01.01.2027: vorsichtiges Startgewicht, Aufwärmsatz, passendes Warm-up und Cool-down, Muskel-Filter und Muskelkarte, Verlauf ohne Gewicht, neue Bestleistungen, Oberflächentest.
 
 ### v1.1 im Reiter „Paket“
 
