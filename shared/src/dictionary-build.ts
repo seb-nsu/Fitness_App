@@ -1,4 +1,4 @@
-import { z } from "zod";
+import { z } from "./zod.ts";
 import { EXERCISE_ID, type Exercise } from "./exercise.ts";
 import { itemCue, itemName } from "./generator.ts";
 

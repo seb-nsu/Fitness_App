@@ -1,4 +1,4 @@
-import { z } from "zod";
+import { z } from "./zod.ts";
 
 // Exercise catalogue (studio only, never sent to the phone). Built by tools/build-exercises.ts
 // from data/quellen/ into data/uebungen/uebungen.json. See docs/Datenformate.md.

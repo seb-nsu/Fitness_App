@@ -8,3 +8,6 @@ dist/
 eingang/
 # Erzeugt von tools/make-link.ts
 examples/out/
+# Berichte von Playwright
+test-results/
+playwright-report/

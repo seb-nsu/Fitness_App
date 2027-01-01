@@ -15,7 +15,7 @@ import {
   type ExerciseProgress,
 } from "@fitcore/shared/stats";
 import type { Folder } from "./folder.ts";
-import { MuscleMap } from "./MuscleMap.tsx";
+import { MuscleMap, sets } from "./MuscleMap.tsx";
 import { LoadError } from "./States.tsx";
 import { loadDetails, loadPackages } from "./packages.ts";
 
@@ -154,7 +154,7 @@ export function StatsView(props: {
             <>
               <MuscleMap volume={volume} onMuscle={props.onMuscle} />
               <Bars
-                rows={volume.map((v) => ({ label: muscleLabels[v.muscle], value: v.sets, text: `${v.sets.toLocaleString("de-DE")} Sätze`, onClick: () => props.onMuscle(v.muscle) }))}
+                rows={volume.map((v) => ({ label: muscleLabels[v.muscle], value: v.sets, text: sets(v.sets), onClick: () => props.onMuscle(v.muscle) }))}
                 max={volume[0]!.sets}
               />
             </>

@@ -32,7 +32,7 @@ const BACK: [Muscle, string][] = [
   ["Calves", "M34.500 151c-3 10-2 22 2 32l4.500-.5c3-10 3.500-22 1.500-31.500z"],
 ];
 
-const sets = (n: number) => `${n.toLocaleString("de-DE")} Sätze`;
+export const sets = (n: number) => `${n.toLocaleString("de-DE")} ${n === 1 ? "Satz" : "Sätze"}`;
 
 function Figure(props: { x: number; label: string; shapes: [Muscle, string][]; volume: ReadonlyMap<Muscle, number>; max: number; onMuscle: (m: Muscle) => void }) {
   return (
@@ -55,7 +55,7 @@ function Figure(props: { x: number; label: string; shapes: [Muscle, string][]; v
           </g>
         );
       })}
-      <text x={50} y={214} textAnchor="middle">
+      <text x={50} y={223} textAnchor="middle">
         {props.label}
       </text>
     </g>
@@ -68,7 +68,7 @@ export function MuscleMap(props: { volume: readonly { muscle: Muscle; sets: numb
   const max = Math.max(1, ...volume.values());
   return (
     <figure className="muscle-map">
-      <svg viewBox="0 0 210 218" role="img" aria-label="Muskelkarte von vorn und hinten, Zahlen stehen in den Balken daneben">
+      <svg viewBox="0 0 210 228" role="img" aria-label="Muskelkarte von vorn und hinten, Zahlen stehen in den Balken daneben">
         <Figure x={0} label="vorn" shapes={FRONT} volume={volume} max={max} onMuscle={props.onMuscle} />
         <Figure x={110} label="hinten" shapes={BACK} volume={volume} max={max} onMuscle={props.onMuscle} />
       </svg>

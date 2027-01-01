@@ -224,9 +224,9 @@ button.show-drawing:hover, button.show-drawing[aria-expanded="true"] { color: va
 
 /* Muskelkarte und Bestleistungen */
 .muscle-map { margin: 0 0 16px; }
-.muscle-map svg { display: block; width: 100%; max-height: 340px; }
+.muscle-map svg { display: block; width: 100%; max-height: 360px; }
 .muscle-map text { fill: var(--muted); font-size: 8px; }
-.map-body path { fill: var(--bg); }
+.map-body path { fill: color-mix(in srgb, var(--line) 55%, var(--card)); }
 .map-muscle { stroke: var(--card); stroke-width: 1; cursor: pointer; }
 .map-muscle:hover { stroke: var(--text); }
 .muscle-map figcaption { display: flex; align-items: center; justify-content: center; gap: 8px; }
@@ -235,3 +235,4 @@ button.bar-label { padding: 0; border: none; border-radius: 2px; text-align: lef
 button.bar-label:hover { color: var(--accent); }
 .bests { margin: 8px 0; padding: 10px 14px; border: 1px solid var(--ok); border-radius: 8px; }
 .bests strong { color: var(--ok); }
+button.row-name { padding: 0; border: none; border-radius: 2px; text-align: left; white-space: normal; }

@@ -1,4 +1,4 @@
-import { z } from "zod";
+import { z } from "./zod.ts";
 import { equipmentLabels, type Exercise } from "./exercise.ts";
 import { emptyWorkout, fromEditable, type EditItem, type EditWorkout } from "./editor.ts";
 import { itemFor, kindLabels, usableExercises, type GeneratedWorkout, type ItemEnv } from "./generator.ts";

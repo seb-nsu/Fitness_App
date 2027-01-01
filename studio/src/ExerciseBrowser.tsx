@@ -176,7 +176,10 @@ function Browser(props: ProfileProps & {
               {shown.map((e) => (
                 <tr key={e.id} className={e.id === selected ? "selected" : undefined} onClick={() => setSelected(e.id)}>
                   <td>
-                    {e.nameDe}
+                    {/* The whole row reacts to the mouse, the button makes it work with the keyboard. */}
+                    <button className="row-name" aria-pressed={e.id === selected} onClick={() => setSelected(e.id)}>
+                      {e.nameDe}
+                    </button>
                     {prefs.exercises[e.id]?.preference === "favorite" && " ⭐"}
                     {e.id.startsWith("own-") && <span className="tag">eigen</span>}
                   </td>

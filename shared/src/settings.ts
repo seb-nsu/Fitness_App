@@ -1,4 +1,4 @@
-import { z } from "zod";
+import { z } from "./zod.ts";
 import { blockFormats, workoutKinds } from "./schema.ts";
 
 // Studio settings in the data folder (einstellungen.json). Starting values follow Konzept-v3:

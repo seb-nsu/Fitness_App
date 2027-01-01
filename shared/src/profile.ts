@@ -1,4 +1,4 @@
-import { z } from "zod";
+import { z } from "./zod.ts";
 import { equipmentKeys, EXERCISE_ID, type EquipmentKey, type Exercise } from "./exercise.ts";
 
 // Personal training profile in the studio's data folder (never in this public repo, Entscheidung 18):
