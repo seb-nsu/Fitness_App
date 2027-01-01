@@ -176,7 +176,8 @@ export function estimated1rm(kg: number, reps: number): number | undefined {
 
 export interface ProgressPoint {
   finished: string;
-  kg: number;
+  /** Missing for exercises without a load: progress is then the reps. */
+  kg?: number;
   bestReps?: number;
   e1rm?: number;
 }
@@ -184,26 +185,76 @@ export interface ProgressPoint {
 export interface ExerciseProgress {
   key: string;
   name: string;
+  /** What the chart shows: the load, or the best reps if the exercise was never done with one. */
+  unit: "kg" | "reps";
   points: ProgressPoint[];
   maxKg: number;
+  maxReps: number;
   bestE1rm?: number;
 }
 
-/** Load history per exercise (by catalogue id, otherwise by name). Only entries with a load. */
+const progressKey = (p: Performed) => p.exerciseId ?? `name:${p.name}`;
+const bestRepsOf = (p: Performed) => (p.reps?.length ? Math.max(...p.reps) : undefined);
+
+/** History per exercise (by catalogue id, otherwise by name): loads, or reps where there is no load. */
 export function exerciseProgress(performed: readonly Performed[]): ExerciseProgress[] {
   const map = new Map<string, ExerciseProgress>();
+  const loaded = new Set(performed.filter((p) => p.kg !== undefined).map(progressKey));
   for (const p of performed) {
-    if (p.kg === undefined) continue;
-    const key = p.exerciseId ?? `name:${p.name}`;
-    const g = map.get(key) ?? { key, name: p.name, points: [], maxKg: 0 };
-    const bestReps = p.reps?.length ? Math.max(...p.reps) : undefined;
-    const e1rm = bestReps !== undefined ? estimated1rm(p.kg, bestReps) : undefined;
-    g.points.push({ finished: p.finished, kg: p.kg, ...(bestReps !== undefined ? { bestReps } : {}), ...(e1rm !== undefined ? { e1rm } : {}) });
-    g.maxKg = Math.max(g.maxKg, p.kg);
+    const key = progressKey(p);
+    const unit = loaded.has(key) ? "kg" : "reps";
+    const bestReps = bestRepsOf(p);
+    if (unit === "kg" ? p.kg === undefined : !bestReps) continue;
+    const g: ExerciseProgress = map.get(key) ?? { key, name: p.name, unit, points: [], maxKg: 0, maxReps: 0 };
+    const e1rm = p.kg !== undefined && bestReps !== undefined ? estimated1rm(p.kg, bestReps) : undefined;
+    g.points.push({ finished: p.finished, ...(p.kg !== undefined ? { kg: p.kg } : {}), ...(bestReps !== undefined ? { bestReps } : {}), ...(e1rm !== undefined ? { e1rm } : {}) });
+    g.maxKg = Math.max(g.maxKg, p.kg ?? 0);
+    g.maxReps = Math.max(g.maxReps, bestReps ?? 0);
     if (e1rm !== undefined) g.bestE1rm = Math.max(g.bestE1rm ?? 0, e1rm);
     map.set(key, g);
   }
   return [...map.values()].sort((a, b) => b.points.length - a.points.length || a.name.localeCompare(b.name, "de"));
+}
+
+export interface PersonalBest {
+  resultId: string;
+  name: string;
+  kg?: number;
+  reps: number;
+  /** The best performance before. */
+  before: { kg?: number; reps: number };
+}
+
+/** 1 = a is better, -1 = b is better, 0 = equal or not comparable (few heavy reps against many light ones). */
+function comparePerformance(a: { kg?: number; reps: number }, b: { kg?: number; reps: number }): number {
+  const [ka, kb] = [a.kg ?? 0, b.kg ?? 0];
+  if (ka === kb) return Math.sign(a.reps - b.reps);
+  const [ea, eb] = [estimated1rm(ka, a.reps), estimated1rm(kb, b.reps)];
+  if (ea !== undefined && eb !== undefined) return Math.sign(ea - eb);
+  if (ka > kb && a.reps >= b.reps) return 1;
+  if (kb > ka && b.reps >= a.reps) return -1;
+  return 0;
+}
+
+/**
+ * New personal bests in the given results, each against everything done before it. Needs logged reps; the very
+ * first time is no best, and a result that arrives late is only compared with what came before it.
+ */
+export function newBests(performed: readonly Performed[], resultIds: ReadonlySet<string>): PersonalBest[] {
+  const out: PersonalBest[] = [];
+  const done = new Map<string, { kg?: number; reps: number }[]>();
+  for (const p of [...performed].sort((a, b) => a.finished.localeCompare(b.finished))) {
+    const reps = bestRepsOf(p);
+    if (!reps) continue;
+    const now = { ...(p.kg !== undefined ? { kg: p.kg } : {}), reps };
+    const earlier = done.get(progressKey(p)) ?? [];
+    if (resultIds.has(p.resultId) && earlier.length > 0 && earlier.every((e) => comparePerformance(now, e) > 0)) {
+      const before = earlier.reduce((best, e) => (comparePerformance(e, best) > 0 ? e : best));
+      out.push({ resultId: p.resultId, name: p.name, ...now, before });
+    }
+    done.set(progressKey(p), [...earlier, now]);
+  }
+  return out;
 }
 
 // ---------- Workout records ----------

@@ -11,6 +11,7 @@ import {
   exerciseProgress,
   mixActualVsTarget,
   muscleVolume,
+  newBests,
   performedExercises,
   summary,
   swapUsage,
@@ -136,6 +137,30 @@ describe("Statistik", () => {
     expect(row.maxKg).toBe(14);
     expect(row.bestE1rm).toBe(18.7);
     expect(prog.find((g) => g.key === "swing")!.points).toHaveLength(3);
+  });
+
+  it("Verlauf ohne Gewicht über die besten Wiederholungen", () => {
+    const squat = exerciseProgress(performedExercises(input)).find((g) => g.key === "bodyweight-squat")!;
+    expect(squat).toMatchObject({ unit: "reps", maxReps: 15 });
+    expect(squat.points).toEqual([{ finished: "2026-12-14T18:00:00", bestReps: 15 }]);
+    // Nothing logged and no load: no history.
+    expect(exerciseProgress(performedExercises(input)).some((g) => g.key === "burpee")).toBe(false);
+  });
+
+  it("neue Bestleistung nur gegen Früheres, nie beim ersten Mal", () => {
+    const p = (resultId: string, day: number, reps: number[] | undefined, kg?: number, exerciseId = "x") => ({
+      finished: `2026-12-${String(day).padStart(2, "0")}T10:00:00Z`, resultId, exerciseId, name: "X", block: "strength" as const, ...(reps ? { reps } : {}), ...(kg !== undefined ? { kg } : {}),
+    });
+    const first = p("a", 1, [8, 8], 20);
+    expect(newBests([first], new Set(["a"]))).toEqual([]);
+    expect(newBests([first, p("b", 2, [6], 24)], new Set(["b"]))).toEqual([{ resultId: "b", name: "X", kg: 24, reps: 6, before: { kg: 20, reps: 8 } }]);
+    expect(newBests([first, p("b", 2, [8], 20)], new Set(["b"]))).toEqual([]); // equal
+    expect(newBests([first, p("b", 2, undefined, 40)], new Set(["b"]))).toEqual([]); // no reps logged
+    expect(newBests([first, p("b", 2, [20], 16)], new Set(["b"]))).toEqual([]); // not comparable
+    // Without a load the reps count.
+    expect(newBests([p("a", 1, [10], undefined, "push-up"), p("b", 2, [12], undefined, "push-up")], new Set(["b"]))).toMatchObject([{ reps: 12, before: { reps: 10 } }]);
+    // A late file: later trainings do not matter, and only the imported results are reported.
+    expect(newBests([first, p("b", 2, [10], 20), p("c", 3, [12], 20)], new Set(["b"]))).toHaveLength(1);
   });
 
   it("Rekorde je Workout: meiste AMRAP-Runden, schnellste Zeit", () => {

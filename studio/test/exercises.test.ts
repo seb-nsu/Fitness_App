@@ -38,6 +38,19 @@ describe("Übungskatalog im Studio", () => {
   });
 });
 
+describe("Filter nach Muskel", () => {
+  it("findet Haupt- und Nebenmuskeln, Hauptmuskeln zuerst", () => {
+    const load = parseCatalog(text);
+    if (!load.ok) throw new Error(load.error);
+    const hits = filterExercises(load.catalog.exercises, { ...EMPTY_FILTER, muscle: "Calves" });
+    const main = hits.map((e) => e.primaryMuscles.includes("Calves"));
+    expect(main).toContain(true);
+    expect(main).toContain(false);
+    expect(main.lastIndexOf(true)).toBeLessThan(main.indexOf(false));
+    expect(hits.every((e) => [...e.primaryMuscles, ...e.secondaryMuscles].includes("Calves"))).toBe(true);
+  });
+});
+
 describe("Filter nach Ort und Vorliebe", () => {
   const load = parseCatalog(text);
   if (!load.ok) throw new Error(load.error);

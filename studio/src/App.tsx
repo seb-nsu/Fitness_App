@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { ExercisePref, LocationsFile, PreferencesFile } from "@fitcore/shared/profile";
+import type { Muscle } from "@fitcore/shared/exercise";
+import { newBests, performedExercises, type PersonalBest } from "@fitcore/shared/stats";
 import type { HistoryEntry } from "@fitcore/shared";
 import { HandleFolder } from "./folder.ts";
 import {
@@ -33,6 +35,7 @@ import { SettingsView } from "./SettingsView.tsx";
 import { StatsView } from "./StatsView.tsx";
 import { applyDesign, loadSettings, saveSettings } from "./settings.ts";
 import { defaultSettings, type SettingsFile } from "@fitcore/shared/settings";
+import { loadDetails, loadPackages } from "./packages.ts";
 import { loadCatalog, type CatalogLoad } from "./exercises.ts";
 import {
   EMPTY_PREFERENCES,
@@ -90,6 +93,8 @@ function Studio() {
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
   const [report, setReport] = useState<ImportReport | null>(null);
+  const [bests, setBests] = useState<PersonalBest[]>([]);
+  const [askMuscle, setAskMuscle] = useState<{ muscle: Muscle } | null>(null);
   const [history, setHistory] = useState<HistoryLoad | null>(null);
   const [packageCount, setPackageCount] = useState(0);
   const [view, showView] = useState<View>("training");
@@ -158,8 +163,12 @@ function Studio() {
       setError(null);
       try {
         const dataFolder = new HandleFolder(dataHandle);
-        setReport(await importResults(new HandleFolder(inboxHandle), dataFolder));
-        setHistory(await loadHistory(dataFolder));
+        const done = await importResults(new HandleFolder(inboxHandle), dataFolder);
+        setBests([]);
+        setReport(done);
+        const loadedHistory = await loadHistory(dataFolder);
+        setHistory(loadedHistory);
+        setBests(await findBests(dataFolder, loadedHistory.entries, done));
       } catch (e) {
         setError(`Einlesen fehlgeschlagen: ${errorText(e)}`);
       } finally {
@@ -404,6 +413,7 @@ function Studio() {
       <KeptView active={view === "exercises"} visited={visited.has("exercises")}>
         <ExerciseBrowser
           catalog={catalog}
+          ask={askMuscle}
           locations={locations?.state === "ok" ? locations.data.locations : []}
           prefs={prefs}
           onPref={ready && !prefsProblem ? storePreference : null}
@@ -435,6 +445,10 @@ function Studio() {
           history={history?.entries ?? NO_ENTRIES}
           exercises={catalog?.ok ? catalog.catalog.exercises : null}
           settings={activeSettings}
+          onMuscle={(muscle) => {
+            setAskMuscle({ muscle });
+            setView("exercises");
+          }}
         />
       )}
 
@@ -517,7 +531,7 @@ function Studio() {
             </button>
           </div>
           {importSlow && <SlowHint />}
-          {report && <ImportSummary report={report} />}
+          {report && <ImportSummary report={report} bests={bests} />}
         </section>
       )}
 
@@ -574,7 +588,22 @@ function FolderRow(props: {
   );
 }
 
-function ImportSummary({ report }: { report: ImportReport }) {
+/** Personal bests in the results just read. They are an extra: if a package cannot be read, there are none. */
+async function findBests(data: HandleFolder, entries: readonly HistoryEntry[], report: ImportReport): Promise<PersonalBest[]> {
+  const ids = new Set(report.outcomes.flatMap((o) => (o.status === "imported" ? [o.entry.result.id] : [])));
+  if (ids.size === 0) return [];
+  try {
+    const packageIds = entries.map((e) => e.result.packageId);
+    const [packages, details] = await Promise.all([loadPackages(data, packageIds), loadDetails(data, packageIds)]);
+    return newBests(performedExercises({ entries, packages, details, catalog: new Map() }), ids);
+  } catch {
+    return [];
+  }
+}
+
+const performanceText = (p: { kg?: number; reps: number }) => (p.kg !== undefined ? `${p.kg.toLocaleString("de-DE")} kg × ${p.reps}` : `${p.reps} Wdh.`);
+
+function ImportSummary({ report, bests }: { report: ImportReport; bests: readonly PersonalBest[] }) {
   const total = report.outcomes.length;
   if (total === 0) return <p className="muted">Keine neuen Ergebnisdateien im Eingang.</p>;
   return (
@@ -585,6 +614,18 @@ function ImportSummary({ report }: { report: ImportReport }) {
         {report.rejected > 0 && `, ${report.rejected} fehlerhaft`}
         {report.failed > 0 && `, ${report.failed} nicht lesbar`}.
       </p>
+      {bests.length > 0 && (
+        <div className="bests">
+          <strong>{bests.length === 1 ? "Neue Bestleistung" : `${bests.length} neue Bestleistungen`}</strong>
+          <ul>
+            {bests.map((b, i) => (
+              <li key={i}>
+                {b.name}: {performanceText(b)} <span className="muted">(bisher {performanceText(b.before)})</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
       <ul>
         {report.outcomes.map((o) => (
           <li key={o.file} className={o.status === "imported" ? "" : o.status === "duplicate" ? "muted" : "warn"}>
