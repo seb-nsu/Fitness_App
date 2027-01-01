@@ -51,6 +51,8 @@ function amount(x: { r?: number; s?: number; m?: number; cal?: number; kg?: numb
 
 export function blockTitle(b: Block): string {
   const base = { warmup: "Warm-up", strength: "Kraft", metcon: "Metcon", cooldown: b.rounds ? "Mobility" : "Cool-down" }[b.t];
+  // One light set of each strength exercise before the working sets.
+  if (b.t === "warmup" && b.rounds === 1 && b.x.every((x) => x.kg !== undefined)) return "Aufwärmsätze";
   if (b.fmt === "amrap") return `AMRAP ${b.cap}′`;
   if (b.fmt === "emom") return `EMOM ${b.cap}′`;
   if (b.fmt === "fortime") return `For Time · ${b.rounds} Runden, max. ${b.cap}′`;

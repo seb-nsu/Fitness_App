@@ -5,7 +5,7 @@
 // add own exercises → derive maintained fields by rule → link easier/harder/alternatives →
 // apply manual corrections → validate.
 
-import { z } from "zod";
+import { z } from "./zod.ts";
 import {
   difficulties,
   equipmentKeys,

@@ -8,7 +8,8 @@
   },
   "scripts": {
     "test": "pnpm -r test",
-    "typecheck": "pnpm -r typecheck && tsc -p tools",
+    "test:e2e": "pnpm build:player && pnpm build:studio && playwright test --trace off",
+    "typecheck": "pnpm -r typecheck && tsc -p tools && tsc -p e2e",
     "build:player": "pnpm --filter @fitcore/player build",
     "dev:player": "pnpm --filter @fitcore/player dev",
     "studio": "pnpm --filter @fitcore/studio start",
@@ -18,9 +19,11 @@
     "build:uebungen": "node tools/build-exercises.ts"
   },
   "devDependencies": {
-    "qrcode": "^1.5.4",
-    "@types/qrcode": "^1.5.5",
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "1.63.0",
     "@types/node": "^26.6.12",
+    "@types/qrcode": "^1.5.5",
+    "qrcode": "^1.5.4",
     "typescript": "^7.1.2"
   }
 }

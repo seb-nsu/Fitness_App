@@ -5,6 +5,7 @@ import {
   type EquipmentKey,
   type Exercise,
   type ExerciseCatalog,
+  type Muscle,
   type Pattern,
 } from "@fitcore/shared/exercise";
 import { checkExercise, type ExercisePreference, type Location, type PreferencesFile } from "@fitcore/shared/profile";
@@ -38,6 +39,8 @@ export async function loadCatalog(): Promise<CatalogLoad> {
 export interface ExerciseFilter {
   query: string;
   pattern: Pattern | "";
+  /** Main or secondary muscle; the ones with it as main muscle come first. */
+  muscle: Muscle | "";
   equipment: EquipmentKey | "";
   difficulty: Exercise["difficulty"] | "";
   /** Only exercises that work without floor contact / without jumping (office). */
@@ -58,6 +61,7 @@ export interface FilterContext {
 export const EMPTY_FILTER: ExerciseFilter = {
   query: "",
   pattern: "",
+  muscle: "",
   equipment: "",
   difficulty: "",
   noFloor: false,
@@ -84,11 +88,13 @@ export function filterExercises(list: readonly Exercise[], f: ExerciseFilter, ct
   const words = fold(f.query).split(/\s+/).filter(Boolean);
   const location = f.location ? ctx.locations?.find((l) => l.id === f.location) : undefined;
   const prefs = ctx.prefs ?? {};
-  return list.filter((e) => {
+  const muscle = f.muscle;
+  const hits = list.filter((e) => {
     if (location && !checkExercise(e, location, prefs[e.id]).ok) return false;
     if (f.preference === "mastered" && !prefs[e.id]?.mastered) return false;
     if (f.preference && f.preference !== "mastered" && (prefs[e.id]?.preference ?? "normal") !== f.preference) return false;
     if (f.pattern && !e.patterns.includes(f.pattern)) return false;
+    if (muscle && !e.primaryMuscles.includes(muscle) && !e.secondaryMuscles.includes(muscle)) return false;
     if (f.equipment && !e.equipment.includes(f.equipment)) return false;
     if (f.difficulty && e.difficulty !== f.difficulty) return false;
     if (f.noFloor && e.floor) return false;
@@ -99,6 +105,9 @@ export function filterExercises(list: readonly Exercise[], f: ExerciseFilter, ct
     const hay = fold([e.nameDe, e.nameEn, e.id, ...e.aliases].join(" "));
     return words.every((w) => hay.includes(w));
   });
+  if (!muscle) return hits;
+  const main = (e: Exercise) => e.primaryMuscles.includes(muscle);
+  return [...hits.filter(main), ...hits.filter((e) => !main(e))];
 }
 
 export function sortByGermanName(list: readonly Exercise[]): Exercise[] {

@@ -221,3 +221,18 @@ nav.tabs { flex-wrap: wrap; }
 .block .drawing { margin: 6px 0 10px; }
 button.show-drawing { display: inline; padding: 0; border: none; border-radius: 2px; color: inherit; text-align: left; white-space: normal; text-decoration: underline dotted; text-underline-offset: 3px; }
 button.show-drawing:hover, button.show-drawing[aria-expanded="true"] { color: var(--accent); }
+
+/* Muskelkarte und Bestleistungen */
+.muscle-map { margin: 0 0 16px; }
+.muscle-map svg { display: block; width: 100%; max-height: 360px; }
+.muscle-map text { fill: var(--muted); font-size: 8px; }
+.map-body path { fill: color-mix(in srgb, var(--line) 55%, var(--card)); }
+.map-muscle { stroke: var(--card); stroke-width: 1; cursor: pointer; }
+.map-muscle:hover { stroke: var(--text); }
+.muscle-map figcaption { display: flex; align-items: center; justify-content: center; gap: 8px; }
+.map-scale { width: 80px; height: 8px; border-radius: 4px; background: linear-gradient(to right, color-mix(in srgb, var(--accent) 25%, var(--line)), var(--accent)); }
+button.bar-label { padding: 0; border: none; border-radius: 2px; text-align: left; text-decoration: underline dotted; text-underline-offset: 3px; }
+button.bar-label:hover { color: var(--accent); }
+.bests { margin: 8px 0; padding: 10px 14px; border: 1px solid var(--ok); border-radius: 8px; }
+.bests strong { color: var(--ok); }
+button.row-name { padding: 0; border: none; border-radius: 2px; text-align: left; white-space: normal; }

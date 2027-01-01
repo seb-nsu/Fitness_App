@@ -711,6 +711,14 @@
     ["yates-row","Yates Row im Obergriff"],
     ["z-press","Z Press"],
     ["zercher-squat","Zercher Squat"],
-    ["zottman-curl","Zottman-Curl"]
+    ["zottman-curl","Zottman-Curl"],
+    ["own-calf-stretch-wall","Wadendehnung an der Wand","je Seite · Hinteres Bein gestreckt, Ferse bleibt am Boden, Hüfte nach vorn schieben"],
+    ["own-childs-pose","Kindhaltung","Gesäß auf die Fersen, Arme weit nach vorn, ruhig ausatmen"],
+    ["own-cross-body-shoulder-stretch","Schulterdehnung vor der Brust","je Seite · Gestreckten Arm vor die Brust ziehen, Schulter bleibt tief"],
+    ["own-doorway-chest-stretch","Brustdehnung im Türrahmen","Unterarme an den Rahmen, Ellbogen auf Schulterhöhe, Brust nach vorn schieben"],
+    ["own-figure-four-stretch","Gesäßdehnung in Rückenlage","je Seite · Knöchel auf das andere Knie legen, Oberschenkel heranziehen, Kopf bleibt liegen"],
+    ["own-overhead-triceps-stretch","Trizepsdehnung über Kopf","je Seite · Hand zwischen die Schulterblätter, mit der anderen Hand den Ellbogen sanft ziehen"],
+    ["own-standing-hamstring-stretch","Dehnung der Beinrückseite im Stand","je Seite · Vorderes Bein gestreckt auf der Ferse, Hüfte zurück, Rücken gerade"],
+    ["own-standing-quad-stretch","Oberschenkeldehnung im Stand","je Seite · Ferse zum Gesäß ziehen, Knie bleiben nebeneinander, Becken aufrichten"]
   ]
 }

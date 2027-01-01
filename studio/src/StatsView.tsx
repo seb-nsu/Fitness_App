@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import type { HistoryEntry, Package } from "@fitcore/shared";
-import { muscleLabels, type Exercise } from "@fitcore/shared/exercise";
+import { muscleLabels, type Exercise, type Muscle } from "@fitcore/shared/exercise";
 import { kindLabels, type PackageDetails } from "@fitcore/shared/generator";
 import type { SettingsFile } from "@fitcore/shared/settings";
 import {
@@ -15,6 +15,7 @@ import {
   type ExerciseProgress,
 } from "@fitcore/shared/stats";
 import type { Folder } from "./folder.ts";
+import { MuscleMap, sets } from "./MuscleMap.tsx";
 import { LoadError } from "./States.tsx";
 import { loadDetails, loadPackages } from "./packages.ts";
 
@@ -30,6 +31,8 @@ export function StatsView(props: {
   history: readonly HistoryEntry[];
   exercises: readonly Exercise[] | null;
   settings: SettingsFile;
+  /** Show the exercises for a muscle. */
+  onMuscle: (m: Muscle) => void;
 }) {
   const [files, setFiles] = useState<{ packages: Map<string, Package>; details: Map<string, PackageDetails> } | null>(null);
   const [failed, setFailed] = useState<string | null>(null);
@@ -117,8 +120,8 @@ export function StatsView(props: {
       </div>
 
       <section className="card">
-        <h2>Gewichtsverlauf</h2>
-        {!files ? <p className="muted">Lade Pakete …</p> : progress.length === 0 ? <p className="muted">Noch keine Übungen mit Gewicht.</p> : <Progress list={progress} />}
+        <h2>Verlauf je Übung</h2>
+        {!files ? <p className="muted">Lade Pakete …</p> : progress.length === 0 ? <p className="muted">Noch keine Übungen mit Gewicht oder protokollierten Wiederholungen.</p> : <Progress list={progress} />}
       </section>
 
       <div className="split-even">
@@ -148,9 +151,15 @@ export function StatsView(props: {
           {volume.length === 0 ? (
             <p className="muted">Nur für Pakete aus dem Generator (mit Übungs-IDs).</p>
           ) : (
-            <Bars rows={volume.map((v) => ({ label: muscleLabels[v.muscle], value: v.sets, text: `${v.sets.toLocaleString("de-DE")} Sätze` }))} max={volume[0]!.sets} />
+            <>
+              <MuscleMap volume={volume} onMuscle={props.onMuscle} />
+              <Bars
+                rows={volume.map((v) => ({ label: muscleLabels[v.muscle], value: v.sets, text: sets(v.sets), onClick: () => props.onMuscle(v.muscle) }))}
+                max={volume[0]!.sets}
+              />
+            </>
           )}
-          <p className="muted small">Sätze laut Protokoll, sonst 1 je Übung; Nebenmuskeln zählen halb.</p>
+          <p className="muted small">Sätze laut Protokoll, sonst 1 je Übung; Nebenmuskeln zählen halb. Klick auf einen Muskel zeigt die Übungen dazu.</p>
         </section>
       </div>
 
@@ -218,12 +227,18 @@ function Calendar(props: { history: readonly HistoryEntry[]; now: Date }) {
   );
 }
 
-function Bars(props: { rows: { label: string; value: number; marker?: number; text: string }[]; max: number }) {
+function Bars(props: { rows: { label: string; value: number; marker?: number; text: string; onClick?: () => void }[]; max: number }) {
   return (
     <div className="bars">
       {props.rows.map((r) => (
         <div key={r.label} className="bar-row" title={`${r.label}: ${r.text}`}>
-          <span className="bar-label">{r.label}</span>
+          {r.onClick ? (
+            <button className="bar-label" onClick={r.onClick}>
+              {r.label}
+            </button>
+          ) : (
+            <span className="bar-label">{r.label}</span>
+          )}
           <span className="bar-track">
             <span className="bar-fill" style={{ width: `${(r.value / props.max) * 100}%` }} />
             {r.marker !== undefined && <span className="bar-marker" style={{ left: `${(r.marker / props.max) * 100}%` }} />}
@@ -245,7 +260,10 @@ function Progress({ list }: { list: ExerciseProgress[] }) {
   const times = pts.map((p) => Date.parse(p.finished));
   const t0 = Math.min(...times);
   const t1 = Math.max(...times);
-  const vmax = Math.max(...pts.map((p) => p.kg)) * 1.1;
+  const inKg = g.unit === "kg";
+  const values = pts.map((p) => (inKg ? p.kg : p.bestReps) ?? 0);
+  const show = (v: number) => (inKg ? kg(v) : `${v} Wdh.`);
+  const vmax = Math.max(...values) * 1.1;
   const x = (t: number) => pad.l + (t1 === t0 ? (W - pad.l - pad.r) / 2 : ((t - t0) / (t1 - t0)) * (W - pad.l - pad.r));
   const y = (v: number) => pad.t + (1 - v / vmax) * (H - pad.t - pad.b);
   const ticks = [0, vmax / 2, vmax].map((v) => Math.round(v));
@@ -263,11 +281,11 @@ function Progress({ list }: { list: ExerciseProgress[] }) {
           </select>
         </label>
         <span className="muted">
-          Höchstes Gewicht {kg(g.maxKg)}
+          {inKg ? `Höchstes Gewicht ${kg(g.maxKg)}` : `Meiste Wiederholungen ${g.maxReps}`}
           {g.bestE1rm !== undefined && ` · geschätztes 1RM ${kg(g.bestE1rm)}`}
         </span>
       </div>
-      <svg className="chart" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Gewichtsverlauf ${g.name}`}>
+      <svg className="chart" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`${inKg ? "Gewichtsverlauf" : "Beste Wiederholungen"} ${g.name}`}>
         {ticks.map((v) => (
           <g key={v}>
             <line className="grid" x1={pad.l} x2={W - pad.r} y1={y(v)} y2={y(v)} />
@@ -276,13 +294,13 @@ function Progress({ list }: { list: ExerciseProgress[] }) {
             </text>
           </g>
         ))}
-        <polyline className="series" points={pts.map((p, i) => `${x(times[i]!)},${y(p.kg)}`).join(" ")} />
+        <polyline className="series" points={pts.map((_, i) => `${x(times[i]!)},${y(values[i]!)}`).join(" ")} />
         {pts.map((p, i) => (
           <g key={i}>
-            <circle className="hit" cx={x(times[i]!)} cy={y(p.kg)} r={12}>
-              <title>{`${shortDate(p.finished)}: ${kg(p.kg)}${p.bestReps !== undefined ? ` × ${p.bestReps}` : ""}${p.e1rm !== undefined ? ` (1RM ≈ ${kg(p.e1rm)})` : ""}`}</title>
+            <circle className="hit" cx={x(times[i]!)} cy={y(values[i]!)} r={12}>
+              <title>{`${shortDate(p.finished)}: ${show(values[i]!)}${inKg && p.bestReps !== undefined ? ` × ${p.bestReps}` : ""}${p.e1rm !== undefined ? ` (1RM ≈ ${kg(p.e1rm)})` : ""}`}</title>
             </circle>
-            <circle className="dot" cx={x(times[i]!)} cy={y(p.kg)} r={4} />
+            <circle className="dot" cx={x(times[i]!)} cy={y(values[i]!)} r={4} />
           </g>
         ))}
         <text className="axis" x={pad.l} y={H - 6}>
@@ -300,18 +318,18 @@ function Progress({ list }: { list: ExerciseProgress[] }) {
           <thead>
             <tr>
               <th>Datum</th>
-              <th>Gewicht</th>
+              {inKg && <th>Gewicht</th>}
               <th>Beste Wdh.</th>
-              <th>1RM geschätzt</th>
+              {inKg && <th>1RM geschätzt</th>}
             </tr>
           </thead>
           <tbody>
             {pts.map((p, i) => (
               <tr key={i}>
                 <td>{shortDate(p.finished)}</td>
-                <td>{kg(p.kg)}</td>
+                {inKg && <td>{kg(p.kg ?? 0)}</td>}
                 <td>{p.bestReps ?? "–"}</td>
-                <td>{p.e1rm !== undefined ? kg(p.e1rm) : "–"}</td>
+                {inKg && <td>{p.e1rm !== undefined ? kg(p.e1rm) : "–"}</td>}
               </tr>
             ))}
           </tbody>

@@ -949,6 +949,243 @@
       "secondsPerRep": 2,
       "cueDe": "Fußsohlen zusammen, Arme über Kopf mitschwingen, vorn die Füße berühren",
       "descriptionDe": "CrossFit-Sit-up: Fußsohlen aneinander, Hände tippen hinter dem Kopf auf den Boden und vorn an die Füße."
+    },
+    {
+      "id": "own-calf-stretch-wall",
+      "nameDe": "Wadendehnung an der Wand",
+      "nameEn": "Wall Calf Stretch",
+      "aliases": [
+        "Calf Stretch"
+      ],
+      "patterns": [
+        "Stretch"
+      ],
+      "equipment": [
+        "wall"
+      ],
+      "difficulty": "beginner",
+      "unilateral": true,
+      "primaryMuscles": [
+        "Calves"
+      ],
+      "secondaryMuscles": [],
+      "met": 2.3,
+      "load": "low",
+      "measure": [
+        "time"
+      ],
+      "floor": false,
+      "cueDe": "Hinteres Bein gestreckt, Ferse bleibt am Boden, Hüfte nach vorn schieben",
+      "descriptionDe": "Im Ausfallstand an der Wand abstützen. Die Fußspitzen zeigen nach vorn. Das hintere Bein strecken, die Ferse in den Boden drücken und die Hüfte nach vorn schieben, bis es in der hinteren Wade zieht."
+    },
+    {
+      "id": "own-standing-quad-stretch",
+      "nameDe": "Oberschenkeldehnung im Stand",
+      "nameEn": "Standing Quad Stretch",
+      "aliases": [
+        "Quadrizeps-Dehnung"
+      ],
+      "patterns": [
+        "Stretch"
+      ],
+      "equipment": [
+        "bodyweight"
+      ],
+      "difficulty": "beginner",
+      "unilateral": true,
+      "primaryMuscles": [
+        "Quadriceps"
+      ],
+      "secondaryMuscles": [],
+      "met": 2.3,
+      "load": "low",
+      "measure": [
+        "time"
+      ],
+      "floor": false,
+      "cueDe": "Ferse zum Gesäß ziehen, Knie bleiben nebeneinander, Becken aufrichten",
+      "descriptionDe": "Auf einem Bein stehen, bei Bedarf irgendwo festhalten. Den anderen Fuß hinter dem Körper fassen und die Ferse zum Gesäß ziehen. Nicht ins Hohlkreuz gehen."
+    },
+    {
+      "id": "own-standing-hamstring-stretch",
+      "nameDe": "Dehnung der Beinrückseite im Stand",
+      "nameEn": "Standing Hamstring Stretch",
+      "aliases": [
+        "Beinbeuger-Dehnung"
+      ],
+      "patterns": [
+        "Stretch"
+      ],
+      "equipment": [
+        "bodyweight"
+      ],
+      "difficulty": "beginner",
+      "unilateral": true,
+      "primaryMuscles": [
+        "Hamstrings"
+      ],
+      "secondaryMuscles": [
+        "Calves"
+      ],
+      "met": 2.3,
+      "load": "low",
+      "measure": [
+        "time"
+      ],
+      "floor": false,
+      "cueDe": "Vorderes Bein gestreckt auf der Ferse, Hüfte zurück, Rücken gerade",
+      "descriptionDe": "Ein Bein gestreckt nach vorn auf die Ferse stellen. Das hintere Bein beugen, die Hüfte nach hinten schieben und den geraden Oberkörper vorneigen, bis es hinten im Oberschenkel zieht."
+    },
+    {
+      "id": "own-figure-four-stretch",
+      "nameDe": "Gesäßdehnung in Rückenlage",
+      "nameEn": "Supine Figure Four Stretch",
+      "aliases": [
+        "Figure Four",
+        "Piriformis-Dehnung"
+      ],
+      "patterns": [
+        "Stretch"
+      ],
+      "equipment": [
+        "bodyweight"
+      ],
+      "difficulty": "beginner",
+      "unilateral": true,
+      "primaryMuscles": [
+        "Glutes"
+      ],
+      "secondaryMuscles": [],
+      "met": 2.3,
+      "load": "low",
+      "measure": [
+        "time"
+      ],
+      "floor": true,
+      "cueDe": "Knöchel auf das andere Knie legen, Oberschenkel heranziehen, Kopf bleibt liegen",
+      "descriptionDe": "In Rückenlage einen Knöchel knapp über das Knie des anderen Beins legen. Mit beiden Händen hinter den unteren Oberschenkel greifen und ihn zur Brust ziehen, bis es im Gesäß zieht."
+    },
+    {
+      "id": "own-doorway-chest-stretch",
+      "nameDe": "Brustdehnung im Türrahmen",
+      "nameEn": "Doorway Chest Stretch",
+      "aliases": [
+        "Pec Stretch"
+      ],
+      "patterns": [
+        "Stretch"
+      ],
+      "equipment": [
+        "wall"
+      ],
+      "difficulty": "beginner",
+      "unilateral": false,
+      "primaryMuscles": [
+        "Chest"
+      ],
+      "secondaryMuscles": [
+        "Shoulders"
+      ],
+      "met": 2.3,
+      "load": "low",
+      "measure": [
+        "time"
+      ],
+      "floor": false,
+      "cueDe": "Unterarme an den Rahmen, Ellbogen auf Schulterhöhe, Brust nach vorn schieben",
+      "descriptionDe": "In einen Türrahmen stellen und beide Unterarme anlegen, die Ellbogen etwa auf Schulterhöhe. Einen kleinen Schritt nach vorn gehen und die Brust durch den Rahmen schieben, ohne ins Hohlkreuz zu fallen."
+    },
+    {
+      "id": "own-overhead-triceps-stretch",
+      "nameDe": "Trizepsdehnung über Kopf",
+      "nameEn": "Overhead Triceps Stretch",
+      "aliases": [
+        "Triceps Stretch"
+      ],
+      "patterns": [
+        "Stretch"
+      ],
+      "equipment": [
+        "bodyweight"
+      ],
+      "difficulty": "beginner",
+      "unilateral": true,
+      "primaryMuscles": [
+        "Triceps"
+      ],
+      "secondaryMuscles": [
+        "Shoulders"
+      ],
+      "met": 2.3,
+      "load": "low",
+      "measure": [
+        "time"
+      ],
+      "floor": false,
+      "cueDe": "Hand zwischen die Schulterblätter, mit der anderen Hand den Ellbogen sanft ziehen",
+      "descriptionDe": "Einen Arm über den Kopf heben und beugen, die Hand liegt zwischen den Schulterblättern. Mit der anderen Hand den Ellbogen sanft Richtung Kopf ziehen. Der Kopf bleibt aufrecht."
+    },
+    {
+      "id": "own-childs-pose",
+      "nameDe": "Kindhaltung",
+      "nameEn": "Child's Pose",
+      "aliases": [
+        "Kindeshaltung",
+        "Balasana"
+      ],
+      "patterns": [
+        "Stretch"
+      ],
+      "equipment": [
+        "bodyweight"
+      ],
+      "difficulty": "beginner",
+      "unilateral": false,
+      "primaryMuscles": [
+        "Back"
+      ],
+      "secondaryMuscles": [
+        "Lower Back",
+        "Shoulders"
+      ],
+      "met": 2.3,
+      "load": "low",
+      "measure": [
+        "time"
+      ],
+      "floor": true,
+      "cueDe": "Gesäß auf die Fersen, Arme weit nach vorn, ruhig ausatmen",
+      "descriptionDe": "Aus dem Vierfüßlerstand das Gesäß auf die Fersen sinken lassen. Die Arme bleiben lang nach vorn gestreckt, die Stirn geht Richtung Boden. Ruhig weiteratmen."
+    },
+    {
+      "id": "own-cross-body-shoulder-stretch",
+      "nameDe": "Schulterdehnung vor der Brust",
+      "nameEn": "Cross-Body Shoulder Stretch",
+      "aliases": [
+        "Shoulder Stretch"
+      ],
+      "patterns": [
+        "Stretch"
+      ],
+      "equipment": [
+        "bodyweight"
+      ],
+      "difficulty": "beginner",
+      "unilateral": true,
+      "primaryMuscles": [
+        "Shoulders"
+      ],
+      "secondaryMuscles": [
+        "Back"
+      ],
+      "met": 2.3,
+      "load": "low",
+      "measure": [
+        "time"
+      ],
+      "floor": false,
+      "cueDe": "Gestreckten Arm vor die Brust ziehen, Schulter bleibt tief",
+      "descriptionDe": "Einen Arm gestreckt vor die Brust führen. Mit dem anderen Arm am Oberarm heranziehen, bis es hinten in der Schulter zieht. Die Schulter nicht hochziehen."
     }
   ]
 }

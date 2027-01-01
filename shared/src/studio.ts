@@ -1,4 +1,4 @@
-import { z } from "zod";
+import { z } from "./zod.ts";
 import { packageSchema, resultSchema, workoutKinds } from "./schema.ts";
 
 // Files the studio keeps in its data folder (a private folder or repo, separate from this public code repo).

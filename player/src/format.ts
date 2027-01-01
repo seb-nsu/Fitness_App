@@ -49,6 +49,8 @@ export function prescription(item: Item | Alternative): string {
 }
 
 export function blockSummary(block: Block): string {
+  // One light set of each strength exercise before the working sets.
+  if (block.t === "warmup" && block.rounds === 1 && block.x.every((i) => i.kg !== undefined)) return "Aufwärmsätze";
   const parts = [blockLabel[block.t]];
   if (block.fmt && block.fmt !== "sets") parts.push(formatLabel[block.fmt]);
   if (block.cap) parts.push(`${block.cap} Min.`);

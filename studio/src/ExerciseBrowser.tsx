@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
   difficulties,
   difficultyLabels,
@@ -6,12 +6,14 @@ import {
   levelLabels,
   measureLabels,
   muscleLabels,
+  muscles,
   patternLabels,
   patterns,
   spaceLabels,
   type EquipmentKey,
   type Exercise,
   type ExerciseCatalog,
+  type Muscle,
 } from "@fitcore/shared/exercise";
 import {
   checkExercise,
@@ -38,10 +40,14 @@ interface ProfileProps {
   onPref: ((id: string, pref: ExercisePref) => Promise<void>) | null;
 }
 
-export function ExerciseBrowser(props: { catalog: CatalogLoad | null } & ProfileProps) {
+/** `ask`: show the exercises for a muscle, for example after a click on the muscle map. A new object asks again. */
+export function ExerciseBrowser(props: { catalog: CatalogLoad | null; ask: { muscle: Muscle } | null } & ProfileProps) {
   const [filter, setFilter] = useState<ExerciseFilter>(EMPTY_FILTER);
   const [selected, setSelected] = useState<string | null>(null);
   const load = props.catalog;
+  useEffect(() => {
+    if (props.ask) setFilter({ ...EMPTY_FILTER, muscle: props.ask.muscle });
+  }, [props.ask]);
 
   if (!load) return <Loading what="Übungen" hint="Läuft das Studio noch? Sonst neu starten und die Seite neu laden." />;
   if (!load.ok) return <CatalogError reason={load.error} />;
@@ -90,6 +96,16 @@ function Browser(props: ProfileProps & {
                 {patternLabels[p]}
               </option>
             ))}
+          </select>
+          <select value={filter.muscle} onChange={(e) => set({ muscle: e.target.value as ExerciseFilter["muscle"] })} aria-label="Muskel">
+            <option value="">Alle Muskeln</option>
+            {[...muscles]
+              .sort((a, b) => muscleLabels[a].localeCompare(muscleLabels[b], "de"))
+              .map((m) => (
+                <option key={m} value={m}>
+                  {muscleLabels[m]}
+                </option>
+              ))}
           </select>
           <select value={filter.equipment} onChange={(e) => set({ equipment: e.target.value as ExerciseFilter["equipment"] })} aria-label="Equipment">
             <option value="">Alles Equipment</option>
@@ -160,7 +176,10 @@ function Browser(props: ProfileProps & {
               {shown.map((e) => (
                 <tr key={e.id} className={e.id === selected ? "selected" : undefined} onClick={() => setSelected(e.id)}>
                   <td>
-                    {e.nameDe}
+                    {/* The whole row reacts to the mouse, the button makes it work with the keyboard. */}
+                    <button className="row-name" aria-pressed={e.id === selected} onClick={() => setSelected(e.id)}>
+                      {e.nameDe}
+                    </button>
                     {prefs.exercises[e.id]?.preference === "favorite" && " ⭐"}
                     {e.id.startsWith("own-") && <span className="tag">eigen</span>}
                   </td>

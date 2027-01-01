@@ -19,3 +19,11 @@ Neue Ideen landen hier und werden erst nach Zustimmung umgesetzt.
 | 12 | Workout-Arten Hybrid und Intervalle/Tabata mit eigenem Timer im Player | Hybrid steht im Mix auf 0; Player zeitet bisher AMRAP, EMOM, For Time |
 | 13 | QR-Grenze (Version 25) als Einstellung | Seit Entscheidung 23 passen auch 12 Workouts meist (Version 21–25); nur noch für Pakete mit vielen freien Texten interessant |
 | 14 | WOD-Archiv und NexoWOD-Import (eigene/archivierte WODs speichern und ins Paket holen) | Roadmap v1.1, auf Sebastians Wunsch (16.12.2026) zunächst nur Editor, Progression, KI-Brücke |
+| 15 | ~~Vorsichtiges Startgewicht~~ → umgesetzt (Entscheidung 26) | – |
+| 16 | ~~Warm-up und Cool-down passend zum Hauptteil~~ → umgesetzt (Entscheidung 27) | – |
+| 17 | ~~Dehnübungen ohne Gerät~~ → umgesetzt, acht Übungen in `eigene.json` | – |
+| 18 | ~~Aufwärmsatz bei Kraft mit Gewicht~~ → umgesetzt (Entscheidung 28) | – |
+| 19 | ~~Muskel-Filter und Muskelkarte~~ → umgesetzt in den Reitern „Übungen“ und „Statistik“ | – |
+| 20 | ~~Fortschritt auch ohne Gewicht~~ → umgesetzt, dazu neue Bestleistungen beim Einlesen | – |
+| 21 | ~~1RM bei einer Wiederholung~~ → umgesetzt | – |
+| 22 | ~~Automatischer Oberflächentest~~ → umgesetzt in `e2e/` (`pnpm test:e2e`, auch im Pull Request) | – |
