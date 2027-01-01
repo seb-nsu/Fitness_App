@@ -6284,7 +6284,71 @@ make("towel-doorframe-row", 2.8, [-28, 8, 122, 118], (t) => {
   return { ...body, legs: [straightLeg(body.hip, [58, FLAT], 96)], arms: [{ hand, bend: [-1, 0] }], cushion: [[80, 44], hand] };
 }, { rig: [[[82, 14], [82, GROUND]], [[80, 44], [84, 44]]] });
 
+// Own stretches without equipment
+make("own-calf-stretch-wall", 5, [-8, 10, 92, 116], (t) => {
+  const go = pulse(t, 0.06, 0.34, 0.7, 0.95);
+  const x = mix(33, 39, go);
+  const rear: P = [14, FLAT];
+  const body = upper([x, rear[1] - Math.sqrt(45.6 ** 2 - (x - rear[0]) ** 2)], mix(12, 20, go), mix(8, 12, go));
+  return { ...body, legs: [flat(rear), flat([47, FLAT])], arms: [{ hand: [66, 47], bend: DOWN }] };
+}, { rig: [[[68, 14], [68, GROUND]]] });
+make("own-standing-quad-stretch", 5, [-6, 12, 88, 114], (t) => {
+  const up = pulse(t, 0.05, 0.3, 0.74, 0.97);
+  const body = upper(STAND, 0, 0);
+  const knee = polar(body.hip, L.thigh, mix(3, -12, up));
+  const shank = mix(-3, -172, up);
+  const ankle = polar(knee, L.shin - 0.1, shank);
+  const foot = mix(90, -150, up ** 1.6);
+  const hold = ease(0.14, 0.3, t) - ease(0.74, 0.9, t);
+  return { ...body, legs: [{ ankle, foot, knee }, flat([38, FLAT])], arms: [{ hand: reach(body.shoulder, mixP(polar(body.shoulder, 27, -3), polar(ankle, 3.5, foot), hold), ARM), bend: LEFT }, handsOnHips(body.hip)] };
+}, { steps: 36 });
+make("own-standing-hamstring-stretch", 5, [-22, 12, 108, 114], (t) => {
+  const back = pulse(t, 0.06, 0.32, 0.72, 0.94);
+  const body = upper(mixP([34, 71], [21, 82], back), mix(4, 44, back), mix(3, 36, back));
+  return { ...body, legs: [flat([28, FLAT]), { ankle: mixP([48, FLAT], [54, 113.4], back), foot: mix(90, 132, back) }], arms: [{ hand: reach(body.shoulder, plus(body.hip, mix(5, 14, back), mix(-3, 6, back)), ARM), bend: LEFT }] };
+});
+make("own-figure-four-stretch", 5, [-4, 62, 108, 64], (t) => {
+  const pull = pulse(t, 0.06, 0.34, 0.7, 0.95);
+  const hip: P = [58, 112];
+  const shoulder: P = [30, 112];
+  const knee = polar(hip, L.thigh, mix(140, 190, pull));
+  const ankle = polar(knee, L.shin - 0.1, mix(27, 98, pull));
+  const crossed = plus(mixP(hip, knee, 0.88), 1.5, -1.5);
+  // The crossed knee points at the viewer, so this leg is short in the picture.
+  const near: Leg = { ankle: crossed, foot: mix(150, 200, pull), knee: plus(mixP(hip, crossed, 0.45), 7, 3) };
+  return { hip, shoulder, head: [16.5, 112], legs: [near, { ankle, foot: mix(90, 168, pull), knee }], arms: [{ hand: reach(shoulder, plus(mixP(hip, knee, 0.55), 1, 0), ARM), bend: UP }] };
+});
+make("own-childs-pose", 6, [-10, 66, 102, 60], (t) => {
+  const back = pulse(t, 0.06, 0.34, 0.72, 0.95);
+  const knee: P = [30, 114.6];
+  const hip = polar(knee, L.thigh - 0.1, mix(180, 241, back));
+  const shoulder = polar(hip, L.torso, mix(93, 82, back));
+  return { hip, shoulder, head: plus(shoulder, 12.2, mix(-3, 3.5, back)), arch: mix(0, 4, back), legs: [{ ankle: [7.2, 114.6], foot: -86, knee }], arms: [{ hand: reach(shoulder, [64, PALM], ARM), bend: [0, -1] }] };
+});
+
 // Seen from the front
+makeFront("own-doorway-chest-stretch", 5, [-8, 10, 96, 116], (t) => {
+  const go = pulse(t, 0.06, 0.34, 0.7, 0.95);
+  const body = trunk([MID, mix(70, 72.5, go)], 0, mix(L.torso, 26.5, go));
+  return { ...body, legs: [{ ankle: [MID - 7, FLAT] }, { ankle: [MID + 7, mix(FLAT, 114, go)] }], arms: both((s) => { const elbow: P = [MID + s * 21.8, 43.5]; return { elbow, hand: plus(elbow, s * 0.6, -13.8) }; }) };
+}, { rig: [[[MID - 24, 12], [MID - 24, GROUND]], [[MID + 24, 12], [MID + 24, GROUND]]] });
+makeFront("own-overhead-triceps-stretch", 5, [-4, 4, 88, 122], (t) => {
+  const pull = pulse(t, 0.06, 0.34, 0.7, 0.95);
+  const body = trunk([MID, 69.6], mix(0, -4, pull), L.torso, 0);
+  const from = shoulderJoint(body, 1);
+  const elbow = polar(from, 13.9, mix(150, 184, pull));
+  const hand = reach(elbow, plus(body.shoulder, mix(5, 2.5, pull), mix(-4, 0, pull)), 13.8);
+  return { ...body, legs: standing(6), arms: [{ hand: plus(elbow, -1, 0.5), bend: [-1, -1] }, { elbow, hand }], behind: 1 };
+});
+makeFront("own-cross-body-shoulder-stretch", 5, [-6, 12, 96, 114], (t) => {
+  const over = pulse(t, 0.04, 0.24, 0.78, 0.97);
+  const pull = pulse(t, 0.24, 0.4, 0.66, 0.78);
+  const body = trunk([MID, 69.6]);
+  const [left, right] = both((s) => shoulderJoint(body, s));
+  const hand = mixP(mixP(polar(right, 27, 50), plus(body.shoulder, 6, 12), ease(0, 0.6, over)), [mix(24.5, 22.5, pull), mix(47, 44.5, pull)], ease(0.4, 1, over));
+  const hold = mixP(polar(left, 26, -12), plus(mixP(right, hand, 0.55), 0, 2), over);
+  return { ...body, legs: standing(6), arms: [{ hand: hold, bend: [-1, 1] }, straightArm(right, hand)] };
+}, { steps: 32 });
 makeFront("standing-wall-shoulder-opening-stretch", 5, [-14, 10, 104, 116], (t) => {
   const turn = pulse(t, 0.06, 0.34, 0.7, 0.95);
   const body = trunk([mix(36, 42, turn), 69.8], mix(0, 5, turn), L.torso, mix(0, 14, turn));
